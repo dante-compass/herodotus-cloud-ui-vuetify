@@ -1,5 +1,13 @@
 # @herodotus/components
 
+## 3.1.35
+
+### Patch Changes
+
+- 升级依赖包，重新编译库。
+- Updated dependencies
+  - @herodotus/core@3.1.35
+
 ## 3.1.34
 
 ### Patch Changes

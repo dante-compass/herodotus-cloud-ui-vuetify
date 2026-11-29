@@ -589,7 +589,7 @@ onUnmounted(() => {
 });
 </script>
 
-<style>
+<style lang="scss" scoped>
 .threads-container {
   position: fixed;
   width: 100%;

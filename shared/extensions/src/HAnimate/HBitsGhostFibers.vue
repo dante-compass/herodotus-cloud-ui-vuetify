@@ -1196,7 +1196,7 @@ watch(settings, () => {
 });
 </script>
 
-<style>
+<style lang="scss" scoped>
 .ghost-fibers-container {
   position: fixed;
   width: 100%;

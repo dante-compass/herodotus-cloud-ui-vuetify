@@ -664,7 +664,7 @@ onUnmounted(() => {
 });
 </script>
 
-<style>
+<style lang="scss" scoped>
 .galaxy-container {
   position: fixed;
   width: 100%;
