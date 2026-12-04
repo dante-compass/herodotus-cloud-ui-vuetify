@@ -1,5 +1,5 @@
 import { RawAxiosRequestHeaders, AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError, InternalAxiosRequestConfig } from '../plugins';
-import { ContentTypeEnum } from '../../enums';
+import { RequestBodyEnum } from '../../enums';
 /**
  * Herodotus Cloud 后端 API 响应统一实体定义
  */
@@ -56,7 +56,7 @@ export interface HttpClientOptions {
  * Http 请求选项
  */
 export interface HttpRequestOptions {
-    contentType: ContentTypeEnum;
+    requestBody: RequestBodyEnum;
     prohibitRepeatRequests?: boolean;
     isTransformResponse?: boolean;
     errorMessageMode?: HttpErrorMessageMode;

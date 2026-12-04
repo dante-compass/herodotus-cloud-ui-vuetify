@@ -8,8 +8,7 @@ import type {
 } from "@/declarations";
 import type { AxiosHttpResult, Conditions, Pageable, Page } from "@herodotus/core";
 
-import { HttpConfig, AbstractService } from "@herodotus/core";
-import { ContentTypeEnum } from "@/enums";
+import { HttpConfig, AbstractService, RequestBodyEnum } from "@herodotus/core";
 
 class SysOrganizationService extends AbstractService<SysOrganizationEntity> {
   private static instance: SysOrganizationService;
@@ -101,7 +100,7 @@ class SysEmployeeService extends AbstractService<SysEmployeeEntity> {
 
   public authorizeUser(data: any): Promise<AxiosHttpResult<SysEmployeeEntity>> {
     return this.getConfig().getHttp().put(this.getBaseAddress(), data, {
-      contentType: ContentTypeEnum.URL_ENCODED,
+      requestBody: RequestBodyEnum.FORM_URLENCODED,
     });
   }
 }

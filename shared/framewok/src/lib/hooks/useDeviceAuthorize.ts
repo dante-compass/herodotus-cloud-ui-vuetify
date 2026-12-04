@@ -2,7 +2,7 @@ import type { ShallowRef, Ref } from "vue";
 import type { PingResponse } from "@/declarations";
 
 import { shallowRef, ref } from "vue";
-import { ContentTypeEnum } from "@herodotus/core";
+import { RequestBodyEnum } from "@herodotus/core";
 import { SecurityApiResources } from "../api";
 
 export default function useDeviceAuthorize(
@@ -48,7 +48,7 @@ export default function useDeviceAuthorize(
     SecurityApiResources.getInstance()
       .oauth2()
       .deviceCodeFlow(deviceCode.value, clientId.value, clientSecret.value, scope, {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
         withToken: false,
       })
       .then((response) => {

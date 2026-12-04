@@ -1,5 +1,5 @@
 import { AxiosHttpResult, AxiosInstanceHooks, AxiosRequestConfig, HttpRequestOptions } from '../../../declarations';
-import { ContentTypeEnum } from '../../../enums';
+import { RequestBodyEnum } from '../../../enums';
 /**
  * @description:  axios module
  */
@@ -56,7 +56,7 @@ export declare class Axios {
      * @returns
      */
     get<T = any, D = any>(url: string, params?: {}, options?: {
-        contentType: ContentTypeEnum;
+        requestBody: RequestBodyEnum;
     }): Promise<AxiosHttpResult<T>>;
     /**
      * POST
@@ -73,7 +73,7 @@ export declare class Axios {
      * @returns
      */
     post<T = any, D = any>(url: string, data: D, options?: {
-        contentType: ContentTypeEnum;
+        requestBody: RequestBodyEnum;
     }, config?: AxiosRequestConfig<D>): Promise<AxiosHttpResult<T>>;
     /**
      * POST
@@ -88,7 +88,7 @@ export declare class Axios {
      * @returns
      */
     postWithParams<T = any, D = any>(url: string, params: Record<string, any>, data?: D, options?: {
-        contentType: ContentTypeEnum;
+        requestBody: RequestBodyEnum;
     }, config?: AxiosRequestConfig<D>): Promise<AxiosHttpResult<T>>;
     /**
      * PUT。更新操作。
@@ -105,7 +105,7 @@ export declare class Axios {
      * @returns 响应数据
      */
     put<T = any, D = any>(url: string, data: D, options?: {
-        contentType: ContentTypeEnum;
+        requestBody: RequestBodyEnum;
     }, config?: AxiosRequestConfig<D>): Promise<AxiosHttpResult<T>>;
     /**
      * PUT。更新操作。
@@ -122,7 +122,7 @@ export declare class Axios {
      * @returns 响应数据
      */
     putWithParams<T = any, D = any>(url: string, params: Record<string, any>, data?: D, options?: {
-        contentType: ContentTypeEnum;
+        requestBody: RequestBodyEnum;
     }, config?: AxiosRequestConfig<D>): Promise<AxiosHttpResult<T>>;
     /**
      * DELETE。删除操作
@@ -137,7 +137,7 @@ export declare class Axios {
      * @returns 响应数据
      */
     delete<T = any, D = any>(url: string, data?: D, options?: {
-        contentType: ContentTypeEnum;
+        requestBody: RequestBodyEnum;
     }): Promise<AxiosHttpResult<T>>;
     /**
      * DELETE。删除操作
@@ -154,6 +154,6 @@ export declare class Axios {
      * @returns 响应数据
      */
     deleteWithParams<T = any, D = any>(url: string, params: Record<string, any>, data?: D, options?: {
-        contentType: ContentTypeEnum;
+        requestBody: RequestBodyEnum;
     }): Promise<AxiosHttpResult<T>>;
 }

@@ -11,8 +11,7 @@ import type {
 } from "@/declarations";
 import type { AxiosHttpResult, Elements } from "@herodotus/core";
 
-import { ContentTypeEnum } from "@/enums";
-import { HttpConfig, AbstractService } from "@herodotus/core";
+import { HttpConfig, AbstractService, RequestBodyEnum } from "@herodotus/core";
 
 class SysPermissionService extends AbstractService<SysPermissionEntity> {
   private static instance: SysPermissionService;
@@ -99,7 +98,7 @@ class SysUserService extends AbstractService<SysUserEntity> {
       this.getChangePasswordAddress(),
       { userId, password },
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
     );
   }

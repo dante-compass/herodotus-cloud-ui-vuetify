@@ -13,7 +13,7 @@ import type {
   HttpResult,
 } from "@/declarations";
 
-import { ContentTypeEnum, HttpMethodEnum } from "@/enums";
+import { RequestBodyEnum, HttpMethodEnum, MediaTypes } from "@/enums";
 
 import axios from "axios";
 import qs from "qs";
@@ -144,27 +144,27 @@ export class Axios {
     }
   }
 
-  private createHttpHeaderPolicy<D = any>(contentType: ContentTypeEnum): HttpHeaderPolicy {
+  private createHttpHeaderPolicy<D = any>(contentType: RequestBodyEnum): HttpHeaderPolicy {
     switch (contentType) {
-      case ContentTypeEnum.URL_ENCODED:
+      case RequestBodyEnum.FORM_URLENCODED:
         return {
           headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Type": MediaTypes[RequestBodyEnum.FORM_URLENCODED],
           },
           dataConvert: (data: D) => {
             return qs.stringify(data, { arrayFormat: "brackets" });
           },
         };
-      case ContentTypeEnum.MULTI_PART:
+      case RequestBodyEnum.FORM_DATA:
         return {
-          headers: { "Content-Type": "multipart/form-data" },
+          headers: { "Content-Type": MediaTypes[RequestBodyEnum.FORM_DATA] },
           dataConvert: (data: D) => {
             return data;
           },
         };
       default:
         return {
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": MediaTypes[RequestBodyEnum.JSON] },
           dataConvert: (data: D) => {
             return JSON.stringify(data);
           },
@@ -190,7 +190,7 @@ export class Axios {
     }
 
     // 3. 合并 headers
-    const effectiveHeaders = this.createHttpHeaderPolicy(effectiveOptions.contentType);
+    const effectiveHeaders = this.createHttpHeaderPolicy(effectiveOptions.requestBody);
     if (effectiveConfig.headers) {
       effectiveConfig.headers = merge(effectiveConfig.headers, effectiveHeaders.headers);
     } else {
@@ -277,7 +277,7 @@ export class Axios {
   public get<T = any, D = any>(
     url: string,
     params = {},
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
       url,
@@ -306,7 +306,7 @@ export class Axios {
   public post<T = any, D = any>(
     url: string,
     data: D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -336,7 +336,7 @@ export class Axios {
     url: string,
     params: Record<string, any>,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -368,7 +368,7 @@ export class Axios {
   public put<T = any, D = any>(
     url: string,
     data: D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -400,7 +400,7 @@ export class Axios {
     url: string,
     params: Record<string, any>,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -430,7 +430,7 @@ export class Axios {
   public delete<T = any, D = any>(
     url: string,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
       url,
@@ -460,7 +460,7 @@ export class Axios {
     url: string,
     params: Record<string, any>,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
       url,

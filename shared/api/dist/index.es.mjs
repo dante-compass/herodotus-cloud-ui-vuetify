@@ -1,4 +1,4 @@
-import { AbstractService as e, ContentTypeEnum as t, HttpConfig as n, Service as r } from "@herodotus/core";
+import { AbstractService as e, HttpConfig as t, RequestBodyEnum as n, Service as r } from "@herodotus/core";
 // src/enums/application.ts
 var i = /* @__PURE__ */ function(e) {
 	return e[e.OTHERS = 0] = "OTHERS", e[e.MAN = 1] = "MAN", e[e.WOMAN = 2] = "WOMAN", e;
@@ -149,13 +149,13 @@ var i = /* @__PURE__ */ function(e) {
 	getBaseAddress() {
 		return this.getConfig().getUpms() + "/hr/department";
 	}
-}, _ = class n extends e {
+}, _ = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
 	}
 	static getInstance(e) {
-		return this.instance ??= new n(e), this.instance;
+		return this.instance ??= new t(e), this.instance;
 	}
 	getBaseAddress() {
 		return this.getConfig().getUpms() + "/hr/employee";
@@ -183,7 +183,7 @@ var i = /* @__PURE__ */ function(e) {
 		return this.getConfig().getHttp().post(this.getAllocatableAddress(), e);
 	}
 	authorizeUser(e) {
-		return this.getConfig().getHttp().put(this.getBaseAddress(), e, { contentType: t.URL_ENCODED });
+		return this.getConfig().getHttp().put(this.getBaseAddress(), e, { requestBody: n.FORM_URLENCODED });
 	}
 }, v = class t extends e {
 	static instance;
@@ -224,13 +224,13 @@ var i = /* @__PURE__ */ function(e) {
 	fetchByRoleCode(e) {
 		return this.getConfig().getHttp().get(this.getRoleCodePath(e));
 	}
-}, x = class n extends e {
+}, x = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
 	}
 	static getInstance(e) {
-		return this.instance ??= new n(e), this.instance;
+		return this.instance ??= new t(e), this.instance;
 	}
 	getBaseAddress() {
 		return this.getConfig().getUpms() + "/security/user";
@@ -247,11 +247,11 @@ var i = /* @__PURE__ */ function(e) {
 	fetchByUsername(e) {
 		return this.getConfig().getHttp().get(this.getUsernamePath(e));
 	}
-	changePassword(e, n) {
+	changePassword(e, t) {
 		return this.getConfig().getHttp().put(this.getChangePasswordAddress(), {
 			userId: e,
-			password: n
-		}, { contentType: t.URL_ENCODED });
+			password: t
+		}, { requestBody: n.FORM_URLENCODED });
 	}
 }, S = class t extends e {
 	static instance;
@@ -394,13 +394,13 @@ var i = /* @__PURE__ */ function(e) {
 	findAllByCertificateCategory(e) {
 		return this.getConfig().getHttp().get(this.getCategoryAddress(), { certificateCategory: e });
 	}
-}, A = class n extends e {
+}, A = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
 	}
 	static getInstance(e) {
-		return this.instance ??= new n(e), this.instance;
+		return this.instance ??= new t(e), this.instance;
 	}
 	getBaseAddress() {
 		return this.getConfig().getManage() + "/manage/pki/certificate-file";
@@ -408,10 +408,10 @@ var i = /* @__PURE__ */ function(e) {
 	getDownloadAddress() {
 		return this.getBaseAddress() + "/download";
 	}
-	download(e, n) {
-		return n ? this.getConfig().getHttp().post(this.getDownloadAddress(), e, { contentType: t.JSON }, {
+	download(e, t) {
+		return t ? this.getConfig().getHttp().post(this.getDownloadAddress(), e, { requestBody: n.JSON }, {
 			responseType: "blob",
-			onDownloadProgress: n
+			onDownloadProgress: t
 		}) : this.getConfig().getHttp().post(this.getDownloadAddress(), e);
 	}
 }, j = class t extends e {
@@ -470,13 +470,13 @@ var i = /* @__PURE__ */ function(e) {
 	deleteDialogueById(e) {
 		return this.getConfig().getHttp().delete(this.getDeleteDialoguePath(e));
 	}
-}, F = class n extends e {
+}, F = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
 	}
 	static getInstance(e) {
-		return this.instance ??= new n(e), this.instance;
+		return this.instance ??= new t(e), this.instance;
 	}
 	getBaseAddress() {
 		return this.getConfig().getMsg() + "/message/notification";
@@ -485,7 +485,7 @@ var i = /* @__PURE__ */ function(e) {
 		return this.getBaseAddress() + "/all-read";
 	}
 	setAllRead(e) {
-		return this.getConfig().getHttp().put(this.getAllReadAddress(), { userId: e }, { contentType: t.URL_ENCODED });
+		return this.getConfig().getHttp().put(this.getAllReadAddress(), { userId: e }, { requestBody: n.FORM_URLENCODED });
 	}
 }, I = class e {
 	static instance;
@@ -578,18 +578,18 @@ var i = /* @__PURE__ */ function(e) {
 	delete(e) {
 		return this.getConfig().getHttp().delete(this.getBaseAddress(), e);
 	}
-	upload(e, n, r) {
+	upload(e, t, r) {
 		let i = new FormData();
-		return i.append("file", n), i.append("bucketName", e), r ? this.getConfig().getHttp().post(this.getUploadAddress(), i, { contentType: t.MULTI_PART }, { onUploadProgress: r }) : this.getConfig().getHttp().post(this.getUploadAddress(), i, { contentType: t.MULTI_PART });
+		return i.append("file", t), i.append("bucketName", e), r ? this.getConfig().getHttp().post(this.getUploadAddress(), i, { requestBody: n.FORM_DATA }, { onUploadProgress: r }) : this.getConfig().getHttp().post(this.getUploadAddress(), i, { requestBody: n.FORM_DATA });
 	}
-	download(e, n) {
-		return n ? this.getConfig().getHttp().post(this.getDownloadAddress(), e, { contentType: t.JSON }, {
+	download(e, t) {
+		return t ? this.getConfig().getHttp().post(this.getDownloadAddress(), e, { requestBody: n.JSON }, {
 			responseType: "blob",
-			onDownloadProgress: n
+			onDownloadProgress: t
 		}) : this.getConfig().getHttp().post(this.getDownloadAddress(), e);
 	}
 	display(e) {
-		return this.getConfig().getHttp().post(this.getDisplayAddress(), e, { contentType: t.JSON }, { responseType: "blob" });
+		return this.getConfig().getHttp().post(this.getDisplayAddress(), e, { requestBody: n.JSON }, { responseType: "blob" });
 	}
 	batchDelete(e) {
 		return this.getConfig().getHttp().delete(this.getMultiDeleteAddress(), e);
@@ -899,8 +899,8 @@ var i = /* @__PURE__ */ function(e) {
 	taskExecutionHistory() {
 		return M.getInstance(this.config);
 	}
-}, X = (e, t) => {
-	let r = new n(e, t);
+}, X = (e, n) => {
+	let r = new t(e, n);
 	return Y.getInstance(r);
 };
-export { Y as ApiResources, L as BucketService, t as ContentTypeEnum, H as DeviceService, N as DialogueContactService, P as DialogueDetailService, O as ExtendedTaskService, i as GenderEnum, J as MqttAccountService, q as MqttAuthorityService, K as MqttCategoryService, z as MultipartUploadService, a as NotificationCategoryEnum, F as NotificationService, o as OAuth2ApplicationService, c as OAuth2AuthorizationService, d as OAuth2CredentialRecordService, u as OAuth2InterfaceAuditService, f as OAuth2PersistentTokenService, p as OAuth2ResourceService, s as OAuth2ScopeService, m as OAuth2SupportedScopeService, l as OAuth2UserLoggingService, R as ObjectService, A as PkiCertificateFileService, k as PkiCertificateService, B as ProductCategoryService, V as ProductService, D as SocialBindingService, S as SysAttributeService, C as SysDefaultRoleService, g as SysDepartmentService, E as SysDictionaryService, w as SysElementService, v as SysEmployeeAllocatableService, _ as SysEmployeeService, h as SysOrganizationService, y as SysPermissionService, b as SysRoleService, T as SysTenantDataSourceService, x as SysUserService, j as TaskDefinitionService, M as TaskExecutionHistoryService, W as TslArgumentService, G as TslFunctionService, U as TslUnitService, I as WebSocketMessageService, X as createApi };
+export { Y as ApiResources, L as BucketService, H as DeviceService, N as DialogueContactService, P as DialogueDetailService, O as ExtendedTaskService, i as GenderEnum, J as MqttAccountService, q as MqttAuthorityService, K as MqttCategoryService, z as MultipartUploadService, a as NotificationCategoryEnum, F as NotificationService, o as OAuth2ApplicationService, c as OAuth2AuthorizationService, d as OAuth2CredentialRecordService, u as OAuth2InterfaceAuditService, f as OAuth2PersistentTokenService, p as OAuth2ResourceService, s as OAuth2ScopeService, m as OAuth2SupportedScopeService, l as OAuth2UserLoggingService, R as ObjectService, A as PkiCertificateFileService, k as PkiCertificateService, B as ProductCategoryService, V as ProductService, D as SocialBindingService, S as SysAttributeService, C as SysDefaultRoleService, g as SysDepartmentService, E as SysDictionaryService, w as SysElementService, v as SysEmployeeAllocatableService, _ as SysEmployeeService, h as SysOrganizationService, y as SysPermissionService, b as SysRoleService, T as SysTenantDataSourceService, x as SysUserService, j as TaskDefinitionService, M as TaskExecutionHistoryService, W as TslArgumentService, G as TslFunctionService, U as TslUnitService, I as WebSocketMessageService, X as createApi };

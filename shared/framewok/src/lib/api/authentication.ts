@@ -10,10 +10,9 @@ import type {
 import type { SocialSource, AccessPrincipal, WebAuthnAuthenticate, OAuth2ClientRegistration } from "@/declarations";
 
 import {
-  ContentTypeEnum,
+  RequestBodyEnum,
   AuthorizationGrantTypeEnum,
   AuthorizationTokenEnum,
-  BuildInScopeEnum,
   ClientAuthenticationMethodEnum,
 } from "@herodotus/core";
 
@@ -120,7 +119,7 @@ export class OAuth2ApiService {
         accessToken: token,
       },
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
       {
         headers: {
@@ -137,7 +136,7 @@ export class OAuth2ApiService {
         token: token,
       },
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
       {
         headers: {
@@ -157,7 +156,7 @@ export class OAuth2ApiService {
       this.getOAuth2TokenAddress(),
       this.createOAuth2Data(AuthorizationGrantTypeEnum.REFRESH_TOKEN, { refresh_token: refreshToken }, oidc),
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
       {
         headers: {
@@ -178,7 +177,7 @@ export class OAuth2ApiService {
       this.getOAuth2TokenAddress(),
       this.createOAuth2Data(AuthorizationGrantTypeEnum.PASSWORD, { username: username, password: password }, oidc),
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
       {
         headers: {
@@ -253,7 +252,7 @@ export class OAuth2ApiService {
         oidc,
       ),
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
       {
         headers: {
@@ -293,7 +292,7 @@ export class OAuth2ApiService {
       }),
       isEmpty(options)
         ? {
-            contentType: ContentTypeEnum.URL_ENCODED,
+            requestBody: RequestBodyEnum.FORM_URLENCODED,
           }
         : options,
     );
@@ -326,7 +325,7 @@ export class OAuth2ApiService {
       }),
       isEmpty(options)
         ? {
-            contentType: ContentTypeEnum.URL_ENCODED,
+            requestBody: RequestBodyEnum.FORM_URLENCODED,
           }
         : options,
     );
@@ -354,7 +353,7 @@ export class OAuth2ApiService {
       { ...this.createClientData(clientId, clientSecret, scope) },
       isEmpty(options)
         ? {
-            contentType: ContentTypeEnum.URL_ENCODED,
+            requestBody: RequestBodyEnum.FORM_URLENCODED,
           }
         : options,
     );
@@ -375,7 +374,7 @@ export class OAuth2ApiService {
         oidc,
       ),
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
       {
         headers: {
@@ -400,7 +399,7 @@ export class OAuth2ApiService {
         oidc,
       ),
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
       {
         headers: {
@@ -421,7 +420,7 @@ export class OAuth2ApiService {
       this.createOAuth2Data(AuthorizationGrantTypeEnum.WEBAUTHN_CREDENTIALS, {}, oidc),
       { ...publicKey },
       {
-        contentType: ContentTypeEnum.JSON,
+        requestBody: RequestBodyEnum.JSON,
       },
       {
         headers: {
@@ -451,7 +450,7 @@ export class OAuth2ApiService {
       },
       isEmpty(options)
         ? {
-            contentType: ContentTypeEnum.JSON,
+            requestBody: RequestBodyEnum.JSON,
           }
         : options,
       config,
@@ -478,7 +477,7 @@ export class OAuth2ApiService {
       },
       isEmpty(options)
         ? {
-            contentType: ContentTypeEnum.JSON,
+            requestBody: RequestBodyEnum.JSON,
           }
         : options,
       config,

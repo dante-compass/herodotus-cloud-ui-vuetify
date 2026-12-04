@@ -9,8 +9,7 @@ import type {
   TaskExecutionHistoryEntity,
 } from "@/declarations";
 
-import { HttpConfig, AbstractService } from "@herodotus/core";
-import { ContentTypeEnum } from "@/enums";
+import { HttpConfig, AbstractService, RequestBodyEnum } from "@herodotus/core";
 
 class PkiCertificateService extends AbstractService<PkiCertificateRequest, PkiCertificateResponse> {
   private static instance: PkiCertificateService;
@@ -83,7 +82,7 @@ class PkiCertificateFileService extends AbstractService<PkiCertificateFileReques
         .post<
           Blob,
           any
-        >(this.getDownloadAddress(), request, { contentType: ContentTypeEnum.JSON }, { responseType: "blob", onDownloadProgress: onProgress });
+        >(this.getDownloadAddress(), request, { requestBody: RequestBodyEnum.JSON }, { responseType: "blob", onDownloadProgress: onProgress });
     } else {
       return this.getConfig().getHttp().post<Blob, any>(this.getDownloadAddress(), request);
     }
