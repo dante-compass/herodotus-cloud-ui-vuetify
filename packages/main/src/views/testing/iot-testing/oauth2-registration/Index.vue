@@ -83,31 +83,31 @@
 </template>
 
 <script setup lang="ts">
-import type { JSONDataType } from "@/composables/declarations";
-import type { AccessTokenResponse } from "@herodotus/core";
-import type { OAuth2ClientRegistration } from "@herodotus/framework";
+import type { JSONDataType } from '@/composables/declarations';
+import type { AccessTokenResponse } from '@herodotus/core';
+import type { OAuth2ClientRegistration } from '@herodotus/framework';
 
-import { BuildInScopeEnum, ContentTypeEnum } from "@herodotus/core";
-import { SecurityApiResources } from "@herodotus/framework";
+import { BuildInScopeEnum, RequestBodyEnum } from '@herodotus/core';
+import { SecurityApiResources } from '@herodotus/framework';
 
-import { HTestingCard, HTestingHttpResponse, HTestingHttpResponseLayout } from "../../components";
+import { HTestingCard, HTestingHttpResponse, HTestingHttpResponseLayout } from '../../components';
 
 defineOptions({
-  name: "HDeviceRegistration",
+  name: 'HDeviceRegistration',
   components: { HTestingHttpResponse, HTestingHttpResponseLayout, HTestingCard },
 });
 
 const step = shallowRef(1);
-const items = ["第一步：验证产品信息", "第二步：设备动态注册", "第三步：验证新客户端"];
+const items = ['第一步：验证产品信息', '第二步：设备动态注册', '第三步：验证新客户端'];
 
 const responseResults = ref({}) as Ref<JSONDataType>;
 
-const productKey = shallowRef("apktestadd");
-const productSecret = shallowRef("9f3026f4beddf8d29f3026f4beddf8d2");
-const productAccessToken = shallowRef("");
-const deviceName = shallowRef("");
-const deviceSecret = shallowRef("");
-const deviceAccessToken = shallowRef("");
+const productKey = shallowRef('apktestadd');
+const productSecret = shallowRef('9f3026f4beddf8d29f3026f4beddf8d2');
+const productAccessToken = shallowRef('');
+const deviceName = shallowRef('');
+const deviceSecret = shallowRef('');
+const deviceAccessToken = shallowRef('');
 
 /**
  * 获取 "initial" Access token
@@ -116,7 +116,7 @@ const onInitialAccessToken = () => {
   SecurityApiResources.getInstance()
     .oauth2()
     .clientCredentialsFlow(productKey.value, productSecret.value, BuildInScopeEnum.CLIENT_CREATE, {
-      contentType: ContentTypeEnum.URL_ENCODED,
+      requestBody: RequestBodyEnum.FORM_URLENCODED,
       withToken: false,
     })
     .then((response) => {
@@ -138,16 +138,16 @@ const onDynamicRegistration = () => {
     .oauth2()
     .clientRegistrationFlow(
       productKey.value,
-      "aaaaaa",
-      ["http://192.168.101.10:8847"],
+      'aaaaaa',
+      ['http://192.168.101.10:8847'],
       BuildInScopeEnum.EMAIL,
       {
-        contentType: ContentTypeEnum.JSON,
+        requestBody: RequestBodyEnum.JSON,
         withToken: false,
       },
       {
         headers: {
-          Authorization: "Bearer " + productAccessToken.value,
+          Authorization: 'Bearer ' + productAccessToken.value,
         },
       },
     )
@@ -166,7 +166,7 @@ const onNewClientSignIn = () => {
   SecurityApiResources.getInstance()
     .oauth2()
     .clientCredentialsFlow(deviceName.value, deviceSecret.value, BuildInScopeEnum.EMAIL, {
-      contentType: ContentTypeEnum.URL_ENCODED,
+      requestBody: RequestBodyEnum.FORM_URLENCODED,
       withToken: false,
     })
     .then((response) => {

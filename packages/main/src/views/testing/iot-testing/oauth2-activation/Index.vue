@@ -66,33 +66,33 @@
   </v-row>
 </template>
 <script setup lang="ts">
-import type { JSONDataType } from "@/composables/declarations";
-import type { DeviceAuthorizationResponse } from "@herodotus/core";
+import type { JSONDataType } from '@/composables/declarations';
+import type { DeviceAuthorizationResponse } from '@herodotus/core';
 
-import { BuildInScopeEnum, ContentTypeEnum } from "@herodotus/core";
-import { SecurityApiResources, useDeviceAuthorize } from "@herodotus/framework";
+import { BuildInScopeEnum, RequestBodyEnum } from '@herodotus/core';
+import { SecurityApiResources, useDeviceAuthorize } from '@herodotus/framework';
 
-import { HTestingCard, HTestingHttpResponse, HTestingHttpResponseLayout } from "../../components";
+import { HTestingCard, HTestingHttpResponse, HTestingHttpResponseLayout } from '../../components';
 
 defineOptions({
-  name: "HDeviceActivation",
+  name: 'HDeviceActivation',
   components: { HTestingCard, HTestingHttpResponse, HTestingHttpResponseLayout },
 });
 
 const responseResults = ref({}) as Ref<JSONDataType>;
 
-const productKey = shallowRef("apktestadd");
-const deviceName = shallowRef("aaaaaa");
-const deviceSecret = shallowRef("x6wCVTloFOygT_ilYqD96CBJ7hEFoT2K5JnYZQcL8rxBEE11ITKPuyZOSa6grEIO");
+const productKey = shallowRef('apktestadd');
+const deviceName = shallowRef('aaaaaa');
+const deviceSecret = shallowRef('x6wCVTloFOygT_ilYqD96CBJ7hEFoT2K5JnYZQcL8rxBEE11ITKPuyZOSa6grEIO');
 
 const clientId = computed(() => {
-  return productKey.value + "." + deviceName.value;
+  return productKey.value + '.' + deviceName.value;
 });
 
-const userCode = shallowRef("");
-const deviceCode = shallowRef("");
-const verificationUriComplete = shallowRef("");
-const verificationUri = shallowRef("");
+const userCode = shallowRef('');
+const deviceCode = shallowRef('');
+const verificationUriComplete = shallowRef('');
+const verificationUri = shallowRef('');
 const expiresIn = shallowRef(0);
 
 /**
@@ -102,7 +102,7 @@ const onDeviceAuthorization = () => {
   SecurityApiResources.getInstance()
     .oauth2()
     .deviceAuthorizationFlow(clientId.value, deviceSecret.value, BuildInScopeEnum.EMAIL, {
-      contentType: ContentTypeEnum.URL_ENCODED,
+      requestBody: RequestBodyEnum.FORM_URLENCODED,
       withToken: false,
     })
     .then((response) => {
@@ -143,13 +143,13 @@ watch(
 
 watch(isFailed, (newValue) => {
   if (newValue) {
-    console.log("failed");
+    console.log('failed');
   }
 });
 
 watch(isSuccess, (newValue) => {
   if (newValue) {
-    console.log("success");
+    console.log('success');
   }
 });
 </script>
