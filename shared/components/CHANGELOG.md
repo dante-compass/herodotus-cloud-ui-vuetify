@@ -1,5 +1,13 @@
 # @herodotus/components
 
+## 3.1.40
+
+### Patch Changes
+
+- [重构] 前端共享模块提取 Content Type 通用定义及常量
+- Updated dependencies
+  - @herodotus/core@3.1.40
+
 ## 3.1.39
 
 ### Patch Changes

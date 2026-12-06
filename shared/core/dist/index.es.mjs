@@ -29,11 +29,13 @@ var f = /* @__PURE__ */ function(e) {
 }({}), re = typeof window < "u", v = {
 	[h.FORM_DATA]: "multipart/form-data",
 	[h.FORM_URLENCODED]: "application/x-www-form-urlencoded",
-	[h.JSON]: "application/json"
+	[h.JSON]: "application/json",
+	[h.XML]: "application/xml"
 }, y = {
 	[h.FORM_DATA]: { "Content-Type": v[h.FORM_DATA] },
 	[h.FORM_URLENCODED]: { "Content-Type": v[h.FORM_URLENCODED] },
-	[h.JSON]: { "Content-Type": v[h.JSON] }
+	[h.JSON]: { "Content-Type": v[h.JSON] },
+	[h.XML]: { "Content-Type": v[h.XML] }
 }, b = /* @__PURE__ */ new Map(), x = (e) => {
 	let n = "";
 	return e && (n = typeof e == "string" ? e : e instanceof URLSearchParams ? e.toString() : typeof e == "object" ? t.stringify(e, { sort: (e, t) => e.localeCompare(t) }) : String(e)), n;
