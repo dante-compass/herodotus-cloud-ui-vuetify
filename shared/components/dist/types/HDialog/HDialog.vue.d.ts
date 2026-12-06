@@ -27,6 +27,7 @@ declare const __VLS_base: import('vue').DefineComponent<__VLS_PublicProps, {}, {
     onCancel?: (() => any) | undefined;
     onConfirm?: (() => any) | undefined;
 }>, {
+    modelValue: boolean;
     maxWidth: string | number;
     loading: boolean;
     closed: boolean;

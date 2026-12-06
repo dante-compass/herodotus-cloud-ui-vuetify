@@ -1,4 +1,4 @@
-import { AxiosHttpResult, AxiosInstanceHooks, AxiosRequestConfig, HttpRequestOptions } from '../../../declarations';
+import { AxiosInstance, AxiosHttpResult, AxiosInstanceHooks, AxiosRequestConfig, HttpRequestOptions } from '../../../declarations';
 import { RequestBodyEnum } from '../../../enums';
 /**
  * @description:  axios module
@@ -13,7 +13,7 @@ export declare class Axios {
     private getDefaultAxiosRequestConfig;
     private getDefaultRequestOptions;
     private getAxiosInstanceHooks;
-    private getAxiosInstance;
+    getAxiosInstance(): AxiosInstance;
     private setupInterceptors;
     /**
      * 把当前请求的 options 与全局 options 整合获得一个完整的 options

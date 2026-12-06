@@ -1,5 +1,13 @@
 # @herodotus/framework
 
+## 3.1.38
+
+### Patch Changes
+
+- [重构] 前端共享模块将 Axios 定义中，将 getAxiosInstance() 方法修改为 public 方便大屏使用
+- Updated dependencies
+  - @herodotus/core@3.1.38
+
 ## 3.1.37
 
 ### Patch Changes

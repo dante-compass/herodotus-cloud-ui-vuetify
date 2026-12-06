@@ -11,15 +11,15 @@ import type {
   HttpRequestOptions,
   HttpRequestPolicy,
   HttpResult,
-} from "@/declarations";
+} from '@/declarations';
 
-import { RequestBodyEnum, HttpMethodEnum, MediaTypes } from "@/enums";
+import { RequestBodyEnum, HttpMethodEnum, MediaTypes } from '@/enums';
 
-import axios from "axios";
-import qs from "qs";
+import axios from 'axios';
+import qs from 'qs';
 
-import { AxiosCanceler } from "./canceler";
-import { merge, isEmpty, isFunction } from "lodash-es";
+import { AxiosCanceler } from './canceler';
+import { merge, isEmpty, isFunction } from 'lodash-es';
 
 /**
  * @description:  axios module
@@ -57,7 +57,7 @@ export class Axios {
     return this.axiosInstanceHooks;
   }
 
-  private getAxiosInstance(): AxiosInstance {
+  public getAxiosInstance(): AxiosInstance {
     return this.axiosInstance;
   }
 
@@ -93,7 +93,9 @@ export class Axios {
     // Response result interceptor processing
     this.getAxiosInstance().interceptors.response.use(
       (response: AxiosResponse<any>) => {
-        response && axiosCanceler.removePending(response.config);
+        if (response) {
+          axiosCanceler.removePending(response.config);
+        }
         return responseInterceptors(response);
       },
       (error: AxiosError) => {
@@ -131,7 +133,7 @@ export class Axios {
         // return Object.keys(params)
         //   .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`)
         //   .join('&');
-        return qs.stringify(params, { arrayFormat: "brackets" });
+        return qs.stringify(params, { arrayFormat: 'brackets' });
       },
     };
 
@@ -149,22 +151,22 @@ export class Axios {
       case RequestBodyEnum.FORM_URLENCODED:
         return {
           headers: {
-            "Content-Type": MediaTypes[RequestBodyEnum.FORM_URLENCODED],
+            'Content-Type': MediaTypes[RequestBodyEnum.FORM_URLENCODED],
           },
           dataConvert: (data: D) => {
-            return qs.stringify(data, { arrayFormat: "brackets" });
+            return qs.stringify(data, { arrayFormat: 'brackets' });
           },
         };
       case RequestBodyEnum.FORM_DATA:
         return {
-          headers: { "Content-Type": MediaTypes[RequestBodyEnum.FORM_DATA] },
+          headers: { 'Content-Type': MediaTypes[RequestBodyEnum.FORM_DATA] },
           dataConvert: (data: D) => {
             return data;
           },
         };
       default:
         return {
-          headers: { "Content-Type": MediaTypes[RequestBodyEnum.JSON] },
+          headers: { 'Content-Type': MediaTypes[RequestBodyEnum.JSON] },
           dataConvert: (data: D) => {
             return JSON.stringify(data);
           },
