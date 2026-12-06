@@ -15,9 +15,3 @@ export enum RequestBodyEnum {
   HTML = "html",
   XML = "xml",
 }
-
-export const MediaTypes = {
-  [RequestBodyEnum.FORM_DATA]: "multipart/form-data",
-  [RequestBodyEnum.FORM_URLENCODED]: "application/x-www-form-urlencoded",
-  [RequestBodyEnum.JSON]: "application/json",
-};

@@ -13,7 +13,9 @@ import type {
   HttpResult,
 } from '@/declarations';
 
-import { RequestBodyEnum, HttpMethodEnum, MediaTypes } from '@/enums';
+import { RequestBodyEnum, HttpMethodEnum } from '@/enums';
+
+import { ContentTypes } from '@/constants';
 
 import axios from 'axios';
 import qs from 'qs';
@@ -150,23 +152,21 @@ export class Axios {
     switch (contentType) {
       case RequestBodyEnum.FORM_URLENCODED:
         return {
-          headers: {
-            'Content-Type': MediaTypes[RequestBodyEnum.FORM_URLENCODED],
-          },
+          headers: ContentTypes[RequestBodyEnum.FORM_URLENCODED],
           dataConvert: (data: D) => {
             return qs.stringify(data, { arrayFormat: 'brackets' });
           },
         };
       case RequestBodyEnum.FORM_DATA:
         return {
-          headers: { 'Content-Type': MediaTypes[RequestBodyEnum.FORM_DATA] },
+          headers: ContentTypes[RequestBodyEnum.FORM_DATA],
           dataConvert: (data: D) => {
             return data;
           },
         };
       default:
         return {
-          headers: { 'Content-Type': MediaTypes[RequestBodyEnum.JSON] },
+          headers: ContentTypes[RequestBodyEnum.JSON],
           dataConvert: (data: D) => {
             return JSON.stringify(data);
           },
