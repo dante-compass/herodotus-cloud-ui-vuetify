@@ -7,7 +7,7 @@ import type {
   InternalAxiosRequestConfig,
 } from "../plugins";
 
-import { ContentTypeEnum } from "@/enums";
+import { RequestBodyEnum } from "@/enums";
 /**
  * Herodotus Cloud 后端 API 响应统一实体定义
  */
@@ -60,7 +60,7 @@ export interface HttpClientOptions {
  */
 export interface HttpRequestOptions {
   // 指定当前请求的 ContentType 类型
-  contentType: ContentTypeEnum;
+  requestBody: RequestBodyEnum;
   // 禁止重复发送请求
   prohibitRepeatRequests?: boolean;
   // 是否转换响应结果

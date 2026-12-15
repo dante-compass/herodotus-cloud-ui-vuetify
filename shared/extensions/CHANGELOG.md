@@ -1,5 +1,47 @@
 # @herodotus/extensions
 
+## 3.2.0
+
+### Minor Changes
+
+- v4.2.0.0 版本发布
+
+## 3.1.40
+
+### Patch Changes
+
+- [重构] 前端共享模块提取 Content Type 通用定义及常量
+
+## 3.1.39
+
+### Patch Changes
+
+- [重构] 前端共享模块提取 Content Type 通用定义及常量
+
+## 3.1.38
+
+### Patch Changes
+
+- [重构] 前端共享模块将 Axios 定义中，将 getAxiosInstance() 方法修改为 public 方便大屏使用
+
+## 3.1.37
+
+### Patch Changes
+
+- [重构] 前端 ContentTypeEnum 定义修改为 RequestBodyEnum 以避免产生歧义，同时增加常用 RequestBody 类型
+
+## 3.1.36
+
+### Patch Changes
+
+- [重构] 前端 ContentTypeEnum 定义修改为 RequestBodyEnum 以避免产生歧义，同时增加常用 RequestBody 类型
+
+## 3.1.35
+
+### Patch Changes
+
+- 升级依赖包，重新编译库。
+
 ## 3.1.34
 
 ### Patch Changes

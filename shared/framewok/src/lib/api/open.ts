@@ -1,4 +1,4 @@
-import type { HttpConfig, AxiosHttpResult } from '@herodotus/core';
+import type { HttpConfig, AxiosHttpResult } from "@herodotus/core";
 import type {
   Coordinate,
   CaptchaResource,
@@ -6,10 +6,10 @@ import type {
   Verification,
   Session,
   SignInErrorStatus,
-} from '@/declarations';
+} from "@/declarations";
 
-import { ContentTypeEnum } from '@herodotus/core';
-import { CaptchaCategoryEnum } from '@/declarations';
+import { RequestBodyEnum } from "@herodotus/core";
+import { CaptchaCategoryEnum } from "@/declarations";
 
 export class OpenApiService {
   // 静态私有实例引用
@@ -29,8 +29,8 @@ export class OpenApiService {
     return this.instance;
   }
 
-  public createSession(sessionId = ''): Promise<AxiosHttpResult<Session>> {
-    const SECURE_SESSION = this.config.getUaa() + '/open/identity/session';
+  public createSession(sessionId = ""): Promise<AxiosHttpResult<Session>> {
+    const SECURE_SESSION = this.config.getUaa() + "/open/identity/session";
     return this.config.getHttp().post(SECURE_SESSION, {
       clientId: this.config.getClientId(),
       clientSecret: this.config.getClientSecret(),
@@ -38,8 +38,8 @@ export class OpenApiService {
     });
   }
 
-  public exchange(sessionId = '', publicKey: string): Promise<AxiosHttpResult<string>> {
-    const SECURE_EXCHANGE = this.config.getUaa() + '/open/identity/exchange';
+  public exchange(sessionId = "", publicKey: string): Promise<AxiosHttpResult<string>> {
+    const SECURE_EXCHANGE = this.config.getUaa() + "/open/identity/exchange";
     return this.config.getHttp().post(SECURE_EXCHANGE, {
       publicKey: publicKey,
       sessionId: sessionId,
@@ -47,14 +47,14 @@ export class OpenApiService {
   }
 
   public getPrompt(username: string): Promise<AxiosHttpResult<SignInErrorStatus>> {
-    const SECURE_PROMPT = this.config.getUaa() + '/open/identity/prompt';
+    const SECURE_PROMPT = this.config.getUaa() + "/open/identity/prompt";
     return this.config.getHttp().post(SECURE_PROMPT, {
       username: username,
     });
   }
 
   public createCaptcha(sessionId: string, type: string): Promise<AxiosHttpResult<CaptchaResource>> {
-    const SECURE_CAPTCHA = this.config.getUaa() + '/open/captcha';
+    const SECURE_CAPTCHA = this.config.getUaa() + "/open/captcha";
     return this.config.getHttp().get(SECURE_CAPTCHA, {
       identity: sessionId,
       category: type,
@@ -62,13 +62,13 @@ export class OpenApiService {
   }
 
   public verifyCaptcha(identity: string, category: string, data: CaptchaData): Promise<AxiosHttpResult<boolean>> {
-    const SECURE_CAPTCHA = this.config.getUaa() + '/open/captcha';
+    const SECURE_CAPTCHA = this.config.getUaa() + "/open/captcha";
     const verify: Verification = {
       identity: identity,
       category: category,
       coordinate: { x: 0, y: 0 },
       coordinates: [],
-      characters: '',
+      characters: "",
     };
 
     if (category === CaptchaCategoryEnum.WORD_CLICK) {
@@ -83,20 +83,20 @@ export class OpenApiService {
   }
 
   public createVerificationCode(mobile: string): Promise<AxiosHttpResult<string>> {
-    const SECURE_VERIFICATION_CODE = this.config.getUpms() + '/open/identity/verification-code';
+    const SECURE_VERIFICATION_CODE = this.config.getUpms() + "/open/identity/verification-code";
     return this.config.getHttp().post(
       SECURE_VERIFICATION_CODE,
       {
         mobile: mobile,
       },
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
     );
   }
 
   public getSocialList(): Promise<AxiosHttpResult<Record<string, string>>> {
-    const SECURE_SOCIAL_LIST = this.config.getUpms() + '/open/identity/sources';
+    const SECURE_SOCIAL_LIST = this.config.getUpms() + "/open/identity/sources";
     return this.config.getHttp().get(SECURE_SOCIAL_LIST);
   }
 }

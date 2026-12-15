@@ -11,15 +11,17 @@ import type {
   HttpRequestOptions,
   HttpRequestPolicy,
   HttpResult,
-} from "@/declarations";
+} from '@/declarations';
 
-import { ContentTypeEnum, HttpMethodEnum } from "@/enums";
+import { RequestBodyEnum, HttpMethodEnum } from '@/enums';
 
-import axios from "axios";
-import qs from "qs";
+import { ContentTypes } from '@/constants';
 
-import { AxiosCanceler } from "./canceler";
-import { merge, isEmpty, isFunction } from "lodash-es";
+import axios from 'axios';
+import qs from 'qs';
+
+import { AxiosCanceler } from './canceler';
+import { merge, isEmpty, isFunction } from 'lodash-es';
 
 /**
  * @description:  axios module
@@ -57,7 +59,7 @@ export class Axios {
     return this.axiosInstanceHooks;
   }
 
-  private getAxiosInstance(): AxiosInstance {
+  public getAxiosInstance(): AxiosInstance {
     return this.axiosInstance;
   }
 
@@ -93,7 +95,9 @@ export class Axios {
     // Response result interceptor processing
     this.getAxiosInstance().interceptors.response.use(
       (response: AxiosResponse<any>) => {
-        response && axiosCanceler.removePending(response.config);
+        if (response) {
+          axiosCanceler.removePending(response.config);
+        }
         return responseInterceptors(response);
       },
       (error: AxiosError) => {
@@ -131,7 +135,7 @@ export class Axios {
         // return Object.keys(params)
         //   .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key])}`)
         //   .join('&');
-        return qs.stringify(params, { arrayFormat: "brackets" });
+        return qs.stringify(params, { arrayFormat: 'brackets' });
       },
     };
 
@@ -144,27 +148,25 @@ export class Axios {
     }
   }
 
-  private createHttpHeaderPolicy<D = any>(contentType: ContentTypeEnum): HttpHeaderPolicy {
+  private createHttpHeaderPolicy<D = any>(contentType: RequestBodyEnum): HttpHeaderPolicy {
     switch (contentType) {
-      case ContentTypeEnum.URL_ENCODED:
+      case RequestBodyEnum.FORM_URLENCODED:
         return {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
+          headers: ContentTypes[RequestBodyEnum.FORM_URLENCODED],
           dataConvert: (data: D) => {
-            return qs.stringify(data, { arrayFormat: "brackets" });
+            return qs.stringify(data, { arrayFormat: 'brackets' });
           },
         };
-      case ContentTypeEnum.MULTI_PART:
+      case RequestBodyEnum.FORM_DATA:
         return {
-          headers: { "Content-Type": "multipart/form-data" },
+          headers: ContentTypes[RequestBodyEnum.FORM_DATA],
           dataConvert: (data: D) => {
             return data;
           },
         };
       default:
         return {
-          headers: { "Content-Type": "application/json" },
+          headers: ContentTypes[RequestBodyEnum.JSON],
           dataConvert: (data: D) => {
             return JSON.stringify(data);
           },
@@ -190,7 +192,7 @@ export class Axios {
     }
 
     // 3. 合并 headers
-    const effectiveHeaders = this.createHttpHeaderPolicy(effectiveOptions.contentType);
+    const effectiveHeaders = this.createHttpHeaderPolicy(effectiveOptions.requestBody);
     if (effectiveConfig.headers) {
       effectiveConfig.headers = merge(effectiveConfig.headers, effectiveHeaders.headers);
     } else {
@@ -277,7 +279,7 @@ export class Axios {
   public get<T = any, D = any>(
     url: string,
     params = {},
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
       url,
@@ -306,7 +308,7 @@ export class Axios {
   public post<T = any, D = any>(
     url: string,
     data: D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -336,7 +338,7 @@ export class Axios {
     url: string,
     params: Record<string, any>,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -368,7 +370,7 @@ export class Axios {
   public put<T = any, D = any>(
     url: string,
     data: D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -400,7 +402,7 @@ export class Axios {
     url: string,
     params: Record<string, any>,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
     config?: AxiosRequestConfig<D>,
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
@@ -430,7 +432,7 @@ export class Axios {
   public delete<T = any, D = any>(
     url: string,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
       url,
@@ -460,7 +462,7 @@ export class Axios {
     url: string,
     params: Record<string, any>,
     data = {} as D,
-    options = { contentType: ContentTypeEnum.JSON },
+    options = { requestBody: RequestBodyEnum.JSON },
   ): Promise<AxiosHttpResult<T>> {
     return this.process<T, D>(
       url,

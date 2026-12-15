@@ -1,7 +1,7 @@
-import type { AxiosHttpResult, Conditions, Domain, Page, Pageable, Tree } from '@/declarations';
-import { ContentTypeEnum } from '@/enums';
-import { HttpConfig } from './config';
-import { isEmpty } from 'lodash-es';
+import type { AxiosHttpResult, Conditions, Domain, Page, Pageable, Tree } from "@/declarations";
+import { RequestBodyEnum } from "@/enums";
+import { HttpConfig } from "./config";
+import { isEmpty } from "lodash-es";
 
 export abstract class Service {
   private config: HttpConfig;
@@ -17,7 +17,7 @@ export abstract class Service {
   }
 
   protected getParamPath(path: string, param: string): string {
-    return path + '/' + param;
+    return path + "/" + param;
   }
 
   protected getIdPath(id: string): string {
@@ -27,15 +27,15 @@ export abstract class Service {
 
 export abstract class AbstractService<I extends Domain, O extends Domain = I> extends Service {
   private getConditionAddress(): string {
-    return this.getBaseAddress() + '/condition';
+    return this.getBaseAddress() + "/condition";
   }
 
   private getListAddress(): string {
-    return this.getBaseAddress() + '/list';
+    return this.getBaseAddress() + "/list";
   }
 
   public getTreeAddress(): string {
-    return this.getBaseAddress() + '/tree';
+    return this.getBaseAddress() + "/tree";
   }
 
   public fetch(params = {}): Promise<AxiosHttpResult<O>> {
@@ -69,7 +69,7 @@ export abstract class AbstractService<I extends Domain, O extends Domain = I> ex
 
   public assign(data: any): Promise<AxiosHttpResult<O>> {
     return this.getConfig().getHttp().put(this.getBaseAddress(), data, {
-      contentType: ContentTypeEnum.URL_ENCODED,
+      requestBody: RequestBodyEnum.FORM_URLENCODED,
     });
   }
 }

@@ -29,8 +29,7 @@ import type {
 } from "@/declarations";
 import type { AxiosHttpResult, AxiosProgressEvent } from "@herodotus/core";
 
-import { Service, HttpConfig } from "@herodotus/core";
-import { ContentTypeEnum } from "@/enums";
+import { Service, HttpConfig, RequestBodyEnum } from "@herodotus/core";
 
 class BucketService extends Service {
   private static instance: BucketService;
@@ -153,10 +152,10 @@ class ObjectService extends Service {
         .post<
           PutObjectResult,
           FormData
-        >(this.getUploadAddress(), formData, { contentType: ContentTypeEnum.MULTI_PART }, { onUploadProgress: onProgress });
+        >(this.getUploadAddress(), formData, { requestBody: RequestBodyEnum.FORM_DATA }, { onUploadProgress: onProgress });
     } else {
       return this.getConfig().getHttp().post<PutObjectResult, FormData>(this.getUploadAddress(), formData, {
-        contentType: ContentTypeEnum.MULTI_PART,
+        requestBody: RequestBodyEnum.FORM_DATA,
       });
     }
   }
@@ -171,7 +170,7 @@ class ObjectService extends Service {
         .post<
           Blob,
           any
-        >(this.getDownloadAddress(), request, { contentType: ContentTypeEnum.JSON }, { responseType: "blob", onDownloadProgress: onProgress });
+        >(this.getDownloadAddress(), request, { requestBody: RequestBodyEnum.JSON }, { responseType: "blob", onDownloadProgress: onProgress });
     } else {
       return this.getConfig().getHttp().post<Blob, any>(this.getDownloadAddress(), request);
     }
@@ -183,7 +182,7 @@ class ObjectService extends Service {
       .post<
         Blob,
         any
-      >(this.getDisplayAddress(), request, { contentType: ContentTypeEnum.JSON }, { responseType: "blob" });
+      >(this.getDisplayAddress(), request, { requestBody: RequestBodyEnum.JSON }, { responseType: "blob" });
   }
 
   public batchDelete(request: DeleteObjectsArgument): Promise<AxiosHttpResult<DeleteObjectsResult>> {

@@ -1,4 +1,4 @@
-import { AuthorizationGrantTypeEnum as e, AuthorizationTokenEnum as t, ClientAuthenticationMethodEnum as n, ContentTypeEnum as r, SM2Utils as i, SM4Utils as a, Service as o, ThemeModeEnum as s, changeSwalTheme as c, moment as l, notify as u, toast as d } from "@herodotus/core";
+import { AuthorizationGrantTypeEnum as e, AuthorizationTokenEnum as t, ClientAuthenticationMethodEnum as n, RequestBodyEnum as r, SM2Utils as i, SM4Utils as a, Service as o, ThemeModeEnum as s, changeSwalTheme as c, moment as l, notify as u, toast as d } from "@herodotus/core";
 import { computed as f, ref as p, shallowRef as m, watch as h } from "vue";
 import { dropRight as g, endsWith as _, findIndex as v, has as ee, isEmpty as y, join as te, merge as b, remove as x, split as ne } from "lodash-es";
 import { watchDebounced as S } from "@vueuse/core";
@@ -316,19 +316,19 @@ var G = class e {
 		return y(t) || b(r, t), n && b(r, { scope: "openid" }), r;
 	}
 	signOut(e, t = "", n = "") {
-		return this.config.getHttp().put(this.getOAuth2SignOutAddress(), { accessToken: e }, { contentType: r.URL_ENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
+		return this.config.getHttp().put(this.getOAuth2SignOutAddress(), { accessToken: e }, { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
 	}
 	revoke(e, t = "", n = "") {
-		return this.config.getHttp().post(this.getOAuth2RevokeAddress(), { token: e }, { contentType: r.URL_ENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
+		return this.config.getHttp().post(this.getOAuth2RevokeAddress(), { token: e }, { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
 	}
 	refreshTokenFlow(t, n = !1, i = "", a = "") {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.REFRESH_TOKEN, { refresh_token: t }, n), { contentType: r.URL_ENCODED }, { headers: { Authorization: this.createBasicHeader(i, a) } });
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.REFRESH_TOKEN, { refresh_token: t }, n), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(i, a) } });
 	}
 	passwordFlow(t, n, i = !1, a = "", o = "") {
 		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.PASSWORD, {
 			username: t,
 			password: n
-		}, i), { contentType: r.URL_ENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
+		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
 	}
 	createAuthorizationCodeAddress(e, t = "") {
 		if (y(t)) {
@@ -348,35 +348,35 @@ var G = class e {
 			code: t,
 			state: i,
 			redirect_uri: n
-		}, a), { contentType: r.URL_ENCODED }, { headers: { Authorization: this.createBasicHeader(o, s) } });
+		}, a), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(o, s) } });
 	}
 	clientCredentialsFlow(t = "", n = "", i = "", a) {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.CLIENT_CREDENTIALS, { ...this.createClientData(t, n, i) }), y(a) ? { contentType: r.URL_ENCODED } : a);
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.CLIENT_CREDENTIALS, { ...this.createClientData(t, n, i) }), y(a) ? { requestBody: r.FORM_URLENCODED } : a);
 	}
 	deviceCodeFlow(t, n = "", i = "", a = "", o) {
 		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.DEVICE_CODE, {
 			device_code: t,
 			...this.createClientData(n, i, a)
-		}), y(o) ? { contentType: r.URL_ENCODED } : o);
+		}), y(o) ? { requestBody: r.FORM_URLENCODED } : o);
 	}
 	deviceAuthorizationFlow(e = "", t = "", n = "", i) {
-		return this.config.getHttp().post(this.getOAuth2DeviceAuthorizationAddress(), { ...this.createClientData(e, t, n) }, y(i) ? { contentType: r.URL_ENCODED } : i);
+		return this.config.getHttp().post(this.getOAuth2DeviceAuthorizationAddress(), { ...this.createClientData(e, t, n) }, y(i) ? { requestBody: r.FORM_URLENCODED } : i);
 	}
 	socialCredentialsFlowBySms(t, n, i = !1, a = "", o = "") {
 		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.SOCIAL_CREDENTIALS, {
 			mobile: t,
 			code: n,
 			source: O.SMS
-		}, i), { contentType: r.URL_ENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
+		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
 	}
 	socialCredentialsFlowByJustAuth(t, n, i = !1, a = "", o = "") {
 		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.SOCIAL_CREDENTIALS, {
 			...n,
 			source: t
-		}, i), { contentType: r.URL_ENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
+		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
 	}
 	webAuthnCredentialsFlow(t, n = !1, i = "", a = "") {
-		return this.config.getHttp().postWithParams(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.WEBAUTHN_CREDENTIALS, {}, n), { ...t }, { contentType: r.JSON }, { headers: { Authorization: this.createBasicHeader(i, a) } });
+		return this.config.getHttp().postWithParams(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.WEBAUTHN_CREDENTIALS, {}, n), { ...t }, { requestBody: r.JSON }, { headers: { Authorization: this.createBasicHeader(i, a) } });
 	}
 	oidcClientRegistrationFlow(t, i, a, o, s, c) {
 		return this.config.getHttp().post(this.getOIDCConnectRegisterAddress(), {
@@ -386,7 +386,7 @@ var G = class e {
 			redirect_uris: a,
 			scope: o,
 			token_endpoint_auth_method: n.CLIENT_SECRET_POST
-		}, y(s) ? { contentType: r.JSON } : s, c);
+		}, y(s) ? { requestBody: r.JSON } : s, c);
 	}
 	clientRegistrationFlow(t, i, a, o, s, c) {
 		return this.config.getHttp().post(this.getOAuth2RegisterAddress(), {
@@ -396,7 +396,7 @@ var G = class e {
 			redirect_uris: a,
 			scope: o,
 			token_endpoint_auth_method: n.CLIENT_SECRET_POST
-		}, y(s) ? { contentType: r.JSON } : s, c);
+		}, y(s) ? { requestBody: r.JSON } : s, c);
 	}
 }, pe = class e {
 	static instance = null;
@@ -448,7 +448,7 @@ var G = class e {
 	}
 	createVerificationCode(e) {
 		let t = this.config.getUpms() + "/open/identity/verification-code";
-		return this.config.getHttp().post(t, { mobile: e }, { contentType: r.URL_ENCODED });
+		return this.config.getHttp().post(t, { mobile: e }, { requestBody: r.FORM_URLENCODED });
 	}
 	getSocialList() {
 		let e = this.config.getUpms() + "/open/identity/sources";
@@ -941,7 +941,7 @@ function _e(e, t, n, i = "") {
 		e === "authorization_pending" ? d("Authorization pending, continuing to poll...") : e === "slow_down" ? (d("Slowing down..."), v()) : e === "token_expired" ? (d("Token expired, stopping..."), _(), c.value = !0) : e === "access_denied" && (d("Access denied, stopping..."), _(), c.value = !0);
 	}, h = () => {
 		J.getInstance().oauth2().deviceCodeFlow(e.value, t.value, n.value, i, {
-			contentType: r.URL_ENCODED,
+			requestBody: r.FORM_URLENCODED,
 			withToken: !1
 		}).then((e) => {
 			d("Authorization successful", !0), _(), s.value = !0, l.value = e;

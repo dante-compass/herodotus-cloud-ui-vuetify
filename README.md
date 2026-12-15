@@ -5,30 +5,31 @@
 ---
 
 <p align="center">
-    <a href="https://spring.io/projects/spring-boot" target="_blank"><img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-blue.svg?logo=springboot" alt="Spring Boot 4.1.3"></a>
-    <a href="https://spring.io/projects/spring-cloud" target="_blank"><img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-blue.svg?logo=springboot" alt="Spring Cloud 2025.1.5"></a>
+    <a href="https://spring.io/projects/spring-boot" target="_blank"><img src="https://img.shields.io/badge/Spring%20Boot-4.2.0-blue.svg?logo=springboot" alt="Spring Boot 4.2.0"></a>
+    <a href="https://spring.io/projects/spring-cloud" target="_blank"><img src="https://img.shields.io/badge/Spring%20Cloud-2026.0.0-blue.svg?logo=springboot" alt="Spring Cloud 2026.0.0"></a>
     <a href="https://github.com/alibaba/spring-cloud-alibaba" target="_blank"><img src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-blue.svg?logo=alibabadotcom" alt="Spring Cloud Alibaba 2025.1.0.0"></a>
     <a href="https://github.com/Tencent/spring-cloud-tencent" target="_blank"><img src="https://img.shields.io/badge/Spring%20Cloud%20Tencent-2.2.0.0--2025.1.1-blue.svg?logo=qq" alt="Spring Cloud Tencent 2.2.0.0-2025.1.1"></a>
-    <a href="https://spring.io/projects/spring-ai" target="_blank"><img src="https://img.shields.io/badge/Spring%20AI-2.0.3-blue.svg?logo=spring" alt="Spring AI 2.0.3"></a>
-    <a href="https://nacos.io/docs/latest/overview/" target="_blank"><img src="https://img.shields.io/badge/Nacos-3.3.0-brightgreen.svg?logo=alibabadotcom" alt="Nacos 3.3.0"></a>
+    <a href="https://spring.io/projects/spring-ai" target="_blank"><img src="https://img.shields.io/badge/Spring%20AI-2.1.0-blue.svg?logo=spring" alt="Spring AI 2.1.0"></a>
+    <a href="https://nacos.io/docs/latest/overview/" target="_blank"><img src="https://img.shields.io/badge/Nacos-3.3.1-brightgreen.svg?logo=alibabadotcom" alt="Nacos 3.3.1"></a>
 </p>
 <p align="center">
     <a href="https://my.oschina.net/pointerv" target="_blank"><img src="https://img.shields.io/badge/Author-%E7%A0%81%E5%8C%A0%E5%90%9B-orange" alt="码匠君"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg?logo=apache" alt="License Apache 2.0"></a>
-    <a href="https://github.com/dante-compass/herodotus-cloud-ui-vuetify" target="_blank"><img src="https://img.shields.io/badge/Version-4.1.3.0-blue.svg?logo=vuetify&logoColor=%231867C0" alt="Dante Cloud UI(New) 4.1.3.0"></a>
+    <a href="https://github.com/dante-compass/herodotus-cloud-ui-vuetify" target="_blank"><img src="https://img.shields.io/badge/Version-4.2.0.0-blue.svg?logo=vuetify&logoColor=%231867C0" alt="Dante Cloud UI(New) 4.2.0.0"></a>
     <a href="https://vuejs.org/" target="_blank"><img src="https://img.shields.io/badge/Vue-3.5-green.svg?logo=vue.js&logoColor=%234FC08D" alt="Vue 3.5"></a>
     <a href="https://vite.dev/" target="_blank"><img src="https://img.shields.io/badge/Vite-8-green.svg?logo=vite&logoColor=%239135FF" alt="Vue 8"></a>
     <a href="https://vuetifyjs.com/zh-Hans/" target="_blank"><img src="https://img.shields.io/badge/Vuetify-4-green.svg?logo=vuetify&logoColor=%231867C0" alt="Vuetify 4"></a>
-    <a href="https://github.com/dromara/dante-cloud" target="_blank"><img src="https://img.shields.io/badge/Dante%20Cloud-4.1.3.0-red.svg?logo=spring" alt="Dante Cloud 4.1.3.0"></a>
-    <a href="https://github.com/dante-compass/dante-engine" target="_blank"><img src="https://img.shields.io/badge/Dante%20Engine-4.1.3.0-red.svg?logo=spring" alt="Dante Engine 4.1.3.0"></a>
-    <a href="https://github.com/dante-compass/thingsbrain" target="_blank"><img src="https://img.shields.io/badge/ThingsBrain-4.1.3.0-red.svg?logo=spring" alt="ThingsBrain 4.1.3.0"></a>
-    <a href="https://github.com/dante-compass/dante-cloud-ui" target="_blank"><img src="https://img.shields.io/badge/Version-4.1.3.0-blue.svg?logo=quasar&logoColor=%23050A14" alt="Dante Cloud UI 4.1.3.0"></a>
+    <a href="https://github.com/dromara/dante-cloud" target="_blank"><img src="https://img.shields.io/badge/Dante%20Cloud-4.2.0.0-red.svg?logo=spring" alt="Dante Cloud 4.2.0.0"></a>
+    <a href="https://github.com/dante-compass/dante-engine" target="_blank"><img src="https://img.shields.io/badge/Dante%20Engine-4.2.0.0-red.svg?logo=spring" alt="Dante Engine 4.2.0.0"></a>
+    <a href="https://github.com/dante-compass/thingsbrain" target="_blank"><img src="https://img.shields.io/badge/ThingsBrain-4.2.0.0-red.svg?logo=spring" alt="ThingsBrain 4.2.0.0"></a>
+    <a href="https://github.com/dante-compass/dante-cloud-ui" target="_blank"><img src="https://img.shields.io/badge/Version-4.2.0.0-blue.svg?logo=quasar&logoColor=%23050A14" alt="Dante Cloud UI 4.2.0.0"></a>
     <a href="https://github.com/dante-compass/herodotus-cloud-ui-vuetify"><img src="https://img.shields.io/github/stars/dante-compass/herodotus-cloud-ui-vuetify.svg?label=Github%20Stars" alt="Github star"></a>
     <a href="https://github.com/dante-compass/herodotus-cloud-ui-vuetify"><img src="https://img.shields.io/github/forks/dante-compass/herodotus-cloud-ui-vuetify.svg?label=Github%20Forks" alt="Github fork"></a>
     <a href="https://gitee.com/dante-compass/herodotus-cloud-ui-vuetify"><img src="https://gitee.com/dante-compass/herodotus-cloud-ui-vuetify/badge/star.svg?theme=dark" alt="Gitee star"></a>
     <a href="https://gitee.com/dante-compass/herodotus-cloud-ui-vuetify"><img src="https://gitee.com/dante-compass/herodotus-cloud-ui-vuetify/badge/fork.svg?theme=dark" alt="Gitee fork"></a>
     <a href='https://atomgit.com/dante-compass/herodotus-cloud-ui-vuetify'><img src='https://atomgit.com/dromara/dante-compass/herodotus-cloud-ui-vuetify/star/badge.svg' alt='Atomgit star'></a>
     <a href="https://www.herodotus.cn"><img src="https://visitor-badge.laobi.icu/badge?page_id=dante-cloud&title=Total%20Visits" alt="Total Visits"></a>
+    <a href="https://hub.xerj.org/contributors/herodotus-ecosystem" target="_blank"><img src="https://hub.xerj.org/contributors/herodotus-ecosystem/badge.svg" alt="XERJ Corpus Hub contributor"></a>
 </p>
 <p align="center">
     <a href="https://atomgit.com/dromara/dante-cloud">Atomgit 仓库</a> &nbsp; | &nbsp;
@@ -359,7 +360,7 @@ docker buildx build --platform linux/amd64,linux/arm64  -t quay.io/herodotus-clo
 ```yaml
 services:
   ui:
-    image: herodotus/herodotus-cloud-ui:3.3.0.0
+    image: herodotus/herodotus-cloud-ui-vuetify:3.3.0.0
     container_name: herodotus-cloud-ui
     environment:
       HERODOTUS_SERVER_PROJECT: herodotus
@@ -369,7 +370,7 @@ services:
       HERODOTUS_OAUTH2_CLIENT_SECRET: a05fe1fc50ed42a4990c6c6fc4bec398
       HERODOTUS_OAUTH2_REDIRECT_URI: http://192.168.101.10:4000/authorization-code
     ports:
-      - "8888:8000"
+      - '8888:8000'
 ```
 
 #### 3. 参数说明
@@ -410,3 +411,12 @@ services:
 > 请根据实际部署情况修改这个值。该值需要与数据表 `oauth2_registered_client` 中对应 Client 的配置对应，否则将会出现参数错误无法登录。因为配置了缓存，所以不建议直接手动在数据库中修改这个值，修改了也不会马上生效。建议通过系统界面进行修改。
 
 **以上参数都是可选参数，仅在你在 Docker 已经打包完成，需要动态修改参数时使用。如果不设置这些环境变量，默认使用 `.env.production` 中的配置。**
+
+## [五]、分支说明
+
+| 分支名称 | 对应 Spring 生态版本                     | 对应 JDK 版本 | 用途               | 现状                                                         |
+| :------: | ---------------------------------------- | ------------- | ------------------ | ------------------------------------------------------------ |
+|  master  | Spring Boot 4.2 和 Spring Cloud 2026.0.0 | JDK 25        | 主要发布分支       | 推荐使用代码分支                                             |
+| develop  | Spring Boot 4.2 和 Spring Cloud 2026.0.0 | JDK 25        | Development 分支   | 新功能、ISSUE 均以此分支作为开发，发布后会 PR 至 master 分支 |
+|  4.1.X   | Spring Boot 4.1 和 Spring Cloud 2025.1.5 | JDK 25        | 历史版本           | 基于 Spring Boot 4.1 时代开发的代码分支，稳定可用            |
+|  4.0.X   | Spring Boot 4.0 和 Spring Cloud 2025.1.1 | JDK 25        | 历史版本，停止维护 | 基于 Spring Boot 4.0 时代开发的代码分支，稳定可用，不再维护  |

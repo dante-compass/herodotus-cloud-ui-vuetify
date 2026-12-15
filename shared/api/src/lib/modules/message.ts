@@ -1,8 +1,7 @@
 import type { DialogueContactEntity, DialogueDetailEntity, NotificationEntity } from "@/declarations";
 import type { AxiosHttpResult } from "@herodotus/core";
 
-import { ContentTypeEnum } from "@/enums";
-import { HttpConfig, AbstractService } from "@herodotus/core";
+import { HttpConfig, AbstractService, RequestBodyEnum } from "@herodotus/core";
 
 class DialogueContactService extends AbstractService<DialogueContactEntity> {
   private static instance: DialogueContactService;
@@ -77,7 +76,7 @@ class NotificationService extends AbstractService<NotificationEntity> {
       this.getAllReadAddress(),
       { userId },
       {
-        contentType: ContentTypeEnum.URL_ENCODED,
+        requestBody: RequestBodyEnum.FORM_URLENCODED,
       },
     );
   }

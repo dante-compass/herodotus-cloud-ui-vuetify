@@ -13,7 +13,7 @@
             <template #activator="{ props: tooltip }">
               <v-icon size="x-small" icon="mdi-progress-question" color="grey" v-bind="tooltip"></v-icon>
             </template>
-            <span>点击设置日期</span>
+            <span>{{ tooltip }}</span>
           </v-tooltip>
         </div>
       </div>
@@ -23,10 +23,10 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from "vue";
-import { VIcon, VBtn, VTooltip, VLabel, VMessages } from "vuetify/components";
+import { computed } from 'vue';
+import { VIcon, VBtn, VTooltip, VLabel, VMessages } from 'vuetify/components';
 
-defineOptions({ name: "HLabel", components: { VIcon, VBtn, VTooltip, VLabel, VMessages } });
+defineOptions({ name: 'HLabel', components: { VIcon, VBtn, VTooltip, VLabel, VMessages } });
 
 interface Props {
   required?: boolean;
