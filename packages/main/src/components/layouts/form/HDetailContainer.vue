@@ -1,5 +1,5 @@
 <template>
-  <v-card class="mx-auto" :title="title">
+  <v-card :title="title">
     <template #prepend>
       <h-icon-button icon="mdi-arrow-left-box" variant="text" @click="onCancel()"></h-icon-button>
     </template>
@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-defineOptions({ name: "HDetailContainer" });
+defineOptions({ name: 'HDetailContainer' });
 
 interface Props {
   title?: string;
@@ -30,6 +30,6 @@ const emit = defineEmits<{
 }>();
 
 const onCancel = async () => {
-  emit("cancel");
+  emit('cancel');
 };
 </script>

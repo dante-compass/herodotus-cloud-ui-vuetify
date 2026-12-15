@@ -1,5 +1,16 @@
 # @herodotus/framework
 
+## 3.2.0
+
+### Minor Changes
+
+- v4.2.0.0 版本发布
+
+### Patch Changes
+
+- Updated dependencies
+  - @herodotus/core@3.2.0
+
 ## 3.1.40
 
 ### Patch Changes

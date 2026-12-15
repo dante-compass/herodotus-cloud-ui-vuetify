@@ -17,5 +17,5 @@
 <script setup lang="ts">
 defineOptions({ name: 'SystemVersion' });
 
-const version = shallowRef('4.1.3.0');
+const version = shallowRef('4.2.0.0');
 </script>
