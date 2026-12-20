@@ -13,17 +13,16 @@ var e = [
 	"HTime",
 	"HTreeSelect"
 ];
-function t(t) {
-	return e.includes(t);
-}
-function n() {
+function t() {
 	return {
 		type: "component",
-		resolve: (e) => {
-			if (e.startsWith("H") && t(e)) {
-				let t = e, n = [];
+		resolve: (t) => {
+			if (t.startsWith("H") && function(t) {
+				return e.includes(t);
+			}(t)) {
+				let e = t, n = [];
 				return {
-					name: t,
+					name: e,
 					from: "@herodotus/components",
 					sideEffects: n.length > 0 ? n : void 0
 				};
@@ -31,4 +30,4 @@ function n() {
 		}
 	};
 }
-export { n as HerodotusComponentResolver, n as default };
+export { t as HerodotusComponentResolver, t as default };

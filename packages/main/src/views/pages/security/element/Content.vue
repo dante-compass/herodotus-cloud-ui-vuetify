@@ -20,6 +20,11 @@
     <v-text-field v-model="editedItem.name" label="Vue Component 名称 " placeholder="Vue Component 名称"></v-text-field>
     <v-text-field v-model="editedItem.title" label="显示标题" placeholder="请输入显示标题"></v-text-field>
     <h-mdi-icon-select v-model="editedItem.icon" label="显示图标" placeholder="输入图标名称..."></h-mdi-icon-select>
+    <h-mdi-icon-select
+      v-model="editedItem.activatedIcon"
+      label="激活图标"
+      placeholder="输入激活状态的图标名称..."
+    ></h-mdi-icon-select>
     <v-text-field
       v-model="editedItem.component"
       label="Vue Component 页面相对路径"
@@ -50,11 +55,11 @@
 </template>
 
 <script setup lang="ts">
-import type { SysElementEntity, SysElementConditions } from "@herodotus/api";
+import type { SysElementEntity, SysElementConditions } from '@herodotus/api';
 
-import { isEmpty } from "lodash-es";
-import { useTableItem, useTreeItem } from "@/composables/hooks";
-import { API, PAGE_NAME } from "@/configurations";
+import { isEmpty } from 'lodash-es';
+import { useTableItem, useTreeItem } from '@/composables/hooks';
+import { API, PAGE_NAME } from '@/configurations';
 
 defineOptions({ name: PAGE_NAME.SYS_ELEMENT_CONTENT });
 

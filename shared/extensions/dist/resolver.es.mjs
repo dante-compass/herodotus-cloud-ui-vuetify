@@ -7,17 +7,16 @@ var e = [
 	"HParticles",
 	"HSignInBackground"
 ];
-function t(t) {
-	return e.includes(t);
-}
-function n() {
+function t() {
 	return {
 		type: "component",
-		resolve: (e) => {
-			if (e.startsWith("H") && t(e)) {
-				let t = e, n = ["@herodotus/extensions/style.css"];
+		resolve: (t) => {
+			if (t.startsWith("H") && function(t) {
+				return e.includes(t);
+			}(t)) {
+				let e = t, n = ["@herodotus/extensions/style.css"];
 				return {
-					name: t,
+					name: e,
 					from: "@herodotus/extensions",
 					sideEffects: n.length > 0 ? n : void 0
 				};
@@ -25,4 +24,4 @@ function n() {
 		}
 	};
 }
-export { n as HerodotusExtensionResolver, n as default };
+export { t as HerodotusExtensionResolver, t as default };

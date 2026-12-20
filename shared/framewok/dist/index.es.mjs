@@ -1,30 +1,30 @@
 import { AuthorizationGrantTypeEnum as e, AuthorizationTokenEnum as t, ClientAuthenticationMethodEnum as n, RequestBodyEnum as r, SM2Utils as i, SM4Utils as a, Service as o, ThemeModeEnum as s, changeSwalTheme as c, moment as l, notify as u, toast as d } from "@herodotus/core";
 import { computed as f, ref as p, shallowRef as m, watch as h } from "vue";
-import { dropRight as g, endsWith as _, findIndex as v, has as ee, isEmpty as y, join as te, merge as b, remove as x, split as ne } from "lodash-es";
-import { watchDebounced as S } from "@vueuse/core";
-import { useRoute as re } from "vue-router";
-import { defineStore as C } from "pinia";
-import { jwtDecode as ie } from "jwt-decode";
-import { colord as w, extend as ae } from "colord";
-import oe from "colord/plugins/mix";
-import { Base64 as se } from "js-base64";
-import T from "pinia-plugin-persistedstate";
+import { dropRight as g, endsWith as _, findIndex as v, has as y, isEmpty as b, join as x, merge as S, remove as C, split as w } from "lodash-es";
+import { watchDebounced as ee } from "@vueuse/core";
+import { useRoute as T } from "vue-router";
+import { defineStore as E } from "pinia";
+import { jwtDecode as te } from "jwt-decode";
+import { colord as D, extend as ne } from "colord";
+import re from "colord/plugins/mix";
+import { Base64 as ie } from "js-base64";
+import ae from "pinia-plugin-persistedstate";
 // src/declarations/enums.ts
-var E = /* @__PURE__ */ function(e) {
+var O = /* @__PURE__ */ function(e) {
 	return e.DEFAULT = "defaults", e.CLASSIC = "classic", e.TRANSVERSE = "transverse", e.COLUMNS = "transverse", e;
-}({}), D = /* @__PURE__ */ function(e) {
-	return e.JIGSAW = "JIGSAW", e.WORD_CLICK = "WORD_CLICK", e.ARITHMETIC = "ARITHMETIC", e.CHINESE = "CHINESE", e.CHINESE_GIF = "CHINESE_GIF", e.SPEC_GIF = "SPEC_GIF", e.SPEC = "SPEC", e.HUTOOL_LINE = "HUTOOL_LINE", e.HUTOOL_CIRCLE = "HUTOOL_CIRCLE", e.HUTOOL_SHEAR = "HUTOOL_SHEAR", e.HUTOOL_GIF = "HUTOOL_GIF", e;
-}({}), O = /* @__PURE__ */ function(e) {
-	return e.INSTITUTION = "INSTITUTION", e.SMS = "SMS", e.WXAPP = "WXAPP", e.QQ = "QQ", e.WEIBO = "WEIBO", e.BAIDU = "BAIDU", e.WECHAT_OPEN = "WECHAT_OPEN", e.WECHAT_MP = "WECHAT_MP", e.WECHAT_ENTERPRISE = "WECHAT_ENTERPRISE", e.WECHAT_ENTERPRISE_WEB = "WECHAT_ENTERPRISE_WEB", e.DINGTALK = "DINGTALK", e.DINGTALK_ACCOUNT = "DINGTALK_ACCOUNT", e.ALIYUN = "ALIYUN", e.TAOBAO = "TAOBAO", e.ALIPAY = "ALIPAY", e.TEAMBITION = "TEAMBITION", e.HUAWEI_V2 = "HUAWEI_V2", e.FEISHU = "FEISHU", e.JD = "JD", e.DOUYIN = "DOUYIN", e.TOUTIAO = "TOUTIAO", e.MI = "MI", e.RENREN = "RENREN", e.MEITUAN = "MEITUAN", e.ELEME = "ELEME", e.KUJIALE = "KUJIALE", e.XMLY = "XMLY", e.GITEE = "GITEE", e.OSCHINA = "OSCHINA", e.CSDN = "CSDN", e.GITHUB = "GITHUB", e.GITLAB = "GITLAB", e.STACK_OVERFLOW = "STACK_OVERFLOW", e.CODING = "CODING", e.GOOGLE = "GOOGLE", e.MICROSOFT = "MICROSOFT", e.FACEBOOK = "FACEBOOK", e.LINKEDIN = "LINKEDIN", e.TWITTER = "TWITTER", e.AMAZON = "AMAZON", e.SLACK = "SLACK", e.LINE = "LINE", e.OKTA = "OKTA", e.PINTEREST = "PINTEREST", e;
 }({}), k = /* @__PURE__ */ function(e) {
-	return e.APP = "APP", e.PERSONAL = "PERSONAL", e.TESTING = "TESTING", e;
+	return e.JIGSAW = "JIGSAW", e.WORD_CLICK = "WORD_CLICK", e.ARITHMETIC = "ARITHMETIC", e.CHINESE = "CHINESE", e.CHINESE_GIF = "CHINESE_GIF", e.SPEC_GIF = "SPEC_GIF", e.SPEC = "SPEC", e.HUTOOL_LINE = "HUTOOL_LINE", e.HUTOOL_CIRCLE = "HUTOOL_CIRCLE", e.HUTOOL_SHEAR = "HUTOOL_SHEAR", e.HUTOOL_GIF = "HUTOOL_GIF", e;
 }({}), A = /* @__PURE__ */ function(e) {
-	return e.LIST = "List", e.CARD = "Card", e;
+	return e.INSTITUTION = "INSTITUTION", e.SMS = "SMS", e.WXAPP = "WXAPP", e.QQ = "QQ", e.WEIBO = "WEIBO", e.BAIDU = "BAIDU", e.WECHAT_OPEN = "WECHAT_OPEN", e.WECHAT_MP = "WECHAT_MP", e.WECHAT_ENTERPRISE = "WECHAT_ENTERPRISE", e.WECHAT_ENTERPRISE_WEB = "WECHAT_ENTERPRISE_WEB", e.DINGTALK = "DINGTALK", e.DINGTALK_ACCOUNT = "DINGTALK_ACCOUNT", e.ALIYUN = "ALIYUN", e.TAOBAO = "TAOBAO", e.ALIPAY = "ALIPAY", e.TEAMBITION = "TEAMBITION", e.HUAWEI_V2 = "HUAWEI_V2", e.FEISHU = "FEISHU", e.JD = "JD", e.DOUYIN = "DOUYIN", e.TOUTIAO = "TOUTIAO", e.MI = "MI", e.RENREN = "RENREN", e.MEITUAN = "MEITUAN", e.ELEME = "ELEME", e.KUJIALE = "KUJIALE", e.XMLY = "XMLY", e.GITEE = "GITEE", e.OSCHINA = "OSCHINA", e.CSDN = "CSDN", e.GITHUB = "GITHUB", e.GITLAB = "GITLAB", e.STACK_OVERFLOW = "STACK_OVERFLOW", e.CODING = "CODING", e.GOOGLE = "GOOGLE", e.MICROSOFT = "MICROSOFT", e.FACEBOOK = "FACEBOOK", e.LINKEDIN = "LINKEDIN", e.TWITTER = "TWITTER", e.AMAZON = "AMAZON", e.SLACK = "SLACK", e.LINE = "LINE", e.OKTA = "OKTA", e.PINTEREST = "PINTEREST", e;
 }({}), j = /* @__PURE__ */ function(e) {
+	return e.APP = "APP", e.PERSONAL = "PERSONAL", e.TESTING = "TESTING", e;
+}({}), M = /* @__PURE__ */ function(e) {
+	return e.LIST = "List", e.CARD = "Card", e;
+}({}), N = /* @__PURE__ */ function(e) {
 	return e.QUASAR = "Quasar", e.VUETIFY = "Vuetify", e;
 }({});
 // src/lib/hooks/useAutocomplete.ts
-function M(e, t) {
+function oe(e, t) {
 	let n = m(""), r = m(!1), i = p([]), a = {}, o = (e) => {
 		i.value = e;
 	}, s = () => {
@@ -38,13 +38,13 @@ function M(e, t) {
 	}, d = (e) => {
 		c(), u(e), t.fetchAll({ ...a }).then((e) => {
 			let t = e.data;
-			y(t) ? s() : o(t), l();
+			b(t) ? s() : o(t), l();
 		}).catch((e) => {
 			l();
 		});
 	};
-	return S(n, (e) => {
-		y(e) ? s() : d(e);
+	return ee(n, (e) => {
+		b(e) ? s() : d(e);
 	}, {
 		debounce: 1e3,
 		maxWait: 1e3,
@@ -56,7 +56,7 @@ function M(e, t) {
 	};
 }
 // src/lib/stores/application.ts
-var ce = C("Application", {
+var se = E("Application", {
 	state: () => ({
 		leftDrawer: !0,
 		rightDrawer: !1,
@@ -82,16 +82,19 @@ var ce = C("Application", {
 	}
 });
 // src/lib/utilities/color.ts
-ae([oe]);
-var N = 2, P = 16, le = 5, F = 5, I = 15, L = 5, R = 4;
+ne([re]);
+var P = 2, F = 16, ce = 5, le = 5, I = 15, L = 5, R = 4;
 function z(e, t) {
 	if (t === 6) return e;
-	let n = t < 6, r = w(e).toHsv(), i = n ? 6 - t : t - L - 1, a = {
+	let n = t < 6, r = D(e).toHsv(), i = n ? 6 - t : t - L - 1, a = {
 		h: V(r, i, n),
 		s: H(r, i, n),
-		v: U(r, i, n)
+		v: function(e, t, n) {
+			let r;
+			return (r = n ? e.v + le * t : e.v - I * t) > 100 && (r = 100), r;
+		}(r, i, n)
 	};
-	return w(a).toHex();
+	return D(a).toHex();
 }
 function B(e) {
 	return [
@@ -109,24 +112,20 @@ function B(e) {
 }
 function V(e, t, n) {
 	let r;
-	return r = e.h >= 60 && e.h <= 240 ? n ? e.h - N * t : e.h + N * t : n ? e.h + N * t : e.h - N * t, r < 0 ? r += 360 : r >= 360 && (r -= 360), r;
+	return (r = e.h >= 60 && e.h <= 240 ? n ? e.h - P * t : e.h + P * t : n ? e.h + P * t : e.h - P * t) < 0 ? r += 360 : r >= 360 && (r -= 360), r;
 }
 function H(e, t, n) {
 	let r;
-	return r = n ? e.s - P * t : t === R ? e.s + P : e.s + le * t, r > 100 && (r = 100), n && t === L && r > 10 && (r = 10), r < 6 && (r = 6), r;
+	return (r = n ? e.s - F * t : t === R ? e.s + F : e.s + ce * t) > 100 && (r = 100), n && t === L && r > 10 && (r = 10), r < 6 && (r = 6), r;
 }
-function U(e, t, n) {
-	let r;
-	return r = n ? e.v + F * t : e.v - I * t, r > 100 && (r = 100), r;
-}
-function ue(e, t) {
-	return w(e).alpha(t).toHex();
+function U(e, t) {
+	return D(e).alpha(t).toHex();
 }
 function W(e, t, n) {
-	return w(e).mix(t, n).toHex();
+	return D(e).mix(t, n).toHex();
 }
-function de(e) {
-	return w(e).isEqual("#ffffff");
+function ue(e) {
+	return D(e).isEqual("#ffffff");
 }
 // src/lib/utilities/options.ts
 var G = class e {
@@ -200,10 +199,10 @@ var G = class e {
 		return this.router;
 	}
 	isRouterExist() {
-		return !y(this.router);
+		return !b(this.router);
 	}
 	hasParameter(e) {
-		return !y(e.params) || !y(e.query);
+		return !b(e.params) || !b(e.query);
 	}
 	isDetailRoute(e) {
 		return !!(e.meta && e.meta.isDetailContent);
@@ -240,8 +239,8 @@ var G = class e {
 		this.isRouterExist() ? this.to(this.options.path.signIn) : this.refresh();
 	}
 	getParent(e) {
-		let t = ne(e, "/"), n = g(t);
-		return te(n, "/");
+		let t = w(e, "/"), n = g(t);
+		return x(n, "/");
 	}
 	toPrev(e) {
 		if (e.path) {
@@ -273,7 +272,7 @@ var G = class e {
 	tokenExpires(e, t, n, r = !1) {
 		u.tokenExpiresNotify(e, t, n, () => this.signOut(r));
 	}
-}, fe = class i {
+}, de = class i {
 	static instance = null;
 	config = {};
 	constructor(e) {
@@ -302,18 +301,18 @@ var G = class e {
 	}
 	createBasicHeader(e = "", n = "") {
 		let r = this.config.getClientId() + ":" + this.config.getClientSecret();
-		return e && n && (r = e + ":" + n), t.BASIC + se.encode(r);
+		return e && n && (r = e + ":" + n), t.BASIC + ie.encode(r);
 	}
 	createClientData(e = "", t = "", n = "") {
 		let r = {
 			client_id: "",
 			client_secret: ""
 		};
-		return e && t ? (r.client_id = e, r.client_secret = t) : (r.client_id = this.config.getClientId(), r.client_secret = this.config.getClientSecret()), n && b(r, { scope: n }), r;
+		return e && t ? (r.client_id = e, r.client_secret = t) : (r.client_id = this.config.getClientId(), r.client_secret = this.config.getClientSecret()), n && S(r, { scope: n }), r;
 	}
 	createOAuth2Data(e, t, n = !1) {
 		let r = { grant_type: e };
-		return y(t) || b(r, t), n && b(r, { scope: "openid" }), r;
+		return b(t) || S(r, t), n && S(r, { scope: "openid" }), r;
 	}
 	signOut(e, t = "", n = "") {
 		return this.config.getHttp().put(this.getOAuth2SignOutAddress(), { accessToken: e }, { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
@@ -331,7 +330,7 @@ var G = class e {
 		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
 	}
 	createAuthorizationCodeAddress(e, t = "") {
-		if (y(t)) {
+		if (b(t)) {
 			let t = this.config.getProject(), n = e;
 			return _(n, "/") && (n = n.substring(0, n.length - 1)), t && (t === "dante" || t === "herodotus") && (n += this.config.getUaa(!1)), n;
 		}
@@ -351,22 +350,22 @@ var G = class e {
 		}, a), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(o, s) } });
 	}
 	clientCredentialsFlow(t = "", n = "", i = "", a) {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.CLIENT_CREDENTIALS, { ...this.createClientData(t, n, i) }), y(a) ? { requestBody: r.FORM_URLENCODED } : a);
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.CLIENT_CREDENTIALS, { ...this.createClientData(t, n, i) }), b(a) ? { requestBody: r.FORM_URLENCODED } : a);
 	}
 	deviceCodeFlow(t, n = "", i = "", a = "", o) {
 		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.DEVICE_CODE, {
 			device_code: t,
 			...this.createClientData(n, i, a)
-		}), y(o) ? { requestBody: r.FORM_URLENCODED } : o);
+		}), b(o) ? { requestBody: r.FORM_URLENCODED } : o);
 	}
 	deviceAuthorizationFlow(e = "", t = "", n = "", i) {
-		return this.config.getHttp().post(this.getOAuth2DeviceAuthorizationAddress(), { ...this.createClientData(e, t, n) }, y(i) ? { requestBody: r.FORM_URLENCODED } : i);
+		return this.config.getHttp().post(this.getOAuth2DeviceAuthorizationAddress(), { ...this.createClientData(e, t, n) }, b(i) ? { requestBody: r.FORM_URLENCODED } : i);
 	}
 	socialCredentialsFlowBySms(t, n, i = !1, a = "", o = "") {
 		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.SOCIAL_CREDENTIALS, {
 			mobile: t,
 			code: n,
-			source: O.SMS
+			source: A.SMS
 		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
 	}
 	socialCredentialsFlowByJustAuth(t, n, i = !1, a = "", o = "") {
@@ -386,7 +385,7 @@ var G = class e {
 			redirect_uris: a,
 			scope: o,
 			token_endpoint_auth_method: n.CLIENT_SECRET_POST
-		}, y(s) ? { requestBody: r.JSON } : s, c);
+		}, b(s) ? { requestBody: r.JSON } : s, c);
 	}
 	clientRegistrationFlow(t, i, a, o, s, c) {
 		return this.config.getHttp().post(this.getOAuth2RegisterAddress(), {
@@ -396,9 +395,9 @@ var G = class e {
 			redirect_uris: a,
 			scope: o,
 			token_endpoint_auth_method: n.CLIENT_SECRET_POST
-		}, y(s) ? { requestBody: r.JSON } : s, c);
+		}, b(s) ? { requestBody: r.JSON } : s, c);
 	}
-}, pe = class e {
+}, et = class e {
 	static instance = null;
 	config = {};
 	constructor(e) {
@@ -444,7 +443,7 @@ var G = class e {
 			coordinates: [],
 			characters: ""
 		};
-		return t === D.WORD_CLICK ? i.coordinates = n : t === D.JIGSAW ? i.coordinate = n : i.characters = n, this.config.getHttp().post(r, i);
+		return t === k.WORD_CLICK ? i.coordinates = n : t === k.JIGSAW ? i.coordinate = n : i.characters = n, this.config.getHttp().post(r, i);
 	}
 	createVerificationCode(e) {
 		let t = this.config.getUpms() + "/open/identity/verification-code";
@@ -454,7 +453,7 @@ var G = class e {
 		let e = this.config.getUpms() + "/open/identity/sources";
 		return this.config.getHttp().get(e);
 	}
-}, me = class e extends o {
+}, tt = class e extends o {
 	static instance = null;
 	constructor(e) {
 		super(e);
@@ -511,15 +510,15 @@ var G = class e {
 		return this.config;
 	}
 	open() {
-		return pe.getInstance(this.config);
+		return et.getInstance(this.config);
 	}
 	oauth2() {
-		return fe.getInstance(this.config);
+		return de.getInstance(this.config);
 	}
 	passkey() {
-		return me.getInstance(this.config);
+		return tt.getInstance(this.config);
 	}
-}, Y = C("Crypto", {
+}, Y = E("Crypto", {
 	state: () => ({
 		sessionId: "",
 		key: "",
@@ -563,7 +562,7 @@ var G = class e {
 		}
 	},
 	persist: { storage: sessionStorage }
-}), X = C("Authentication", {
+}), X = E("Authentication", {
 	state: () => ({
 		access_token: "",
 		expires_in: 0,
@@ -604,7 +603,7 @@ var G = class e {
 		saveAccessToken(e) {
 			if (this.access_token = e.access_token, this.expires_in = e.expires_in, this.refresh_token = e.refresh_token ? e.refresh_token : "", this.license = e.refresh_token ? e.refresh_token : "", this.scope = e.scope, this.token_type = e.token_type, e.id_token) {
 				this.idToken = e.id_token;
-				let t = ie(this.idToken);
+				let t = te(this.idToken);
 				this.userId = t.openid, this.username = t.sub, this.avatar = t.avatar, this.employeeId = t.employeeId, this.roles = t.roles;
 			} else if (e.openid) {
 				let t = Y();
@@ -713,20 +712,20 @@ var G = class e {
 		}
 	},
 	persist: !0
-}), he = () => {
+}), nt = () => {
 	let e = X(), n = Y(), r = e.access_token, i = n.sessionId, a = {};
 	r && (a.Authorization = t.BEARER + r), i && (a["X-Herodotus-Session-Id"] = i);
 	let o = G.getTenantId();
 	return o && (a["X-Herodotus-Tenant-Id"] = o), a["X-Herodotus-Api-Version"] = "v1", a;
-}, Z = C("SystemSettings", {
+}, Z = E("SystemSettings", {
 	state: () => ({
-		library: j.VUETIFY,
+		library: N.VUETIFY,
 		theme: {
 			mode: s.SYSTEM,
 			dark: { primary: "#2563eb" },
 			light: { primary: "#6750A4" }
 		},
-		layout: E.DEFAULT,
+		layout: O.DEFAULT,
 		effect: { isUniqueOpened: !1 },
 		display: {
 			isTabsView: !0,
@@ -735,7 +734,7 @@ var G = class e {
 			showBreadcrumbsIcon: !0,
 			table: {
 				dense: !1,
-				style: A.LIST
+				style: M.LIST
 			}
 		}
 	}),
@@ -747,8 +746,8 @@ var G = class e {
 		isLightenMode: (e) => e.theme.mode === s.LIGHT,
 		density: (e) => e.display.table.dense ? "compact" : "default",
 		densitySwitch: (e) => (t, n) => e.display.table.dense ? t : n,
-		displayAsCard: (e) => e.display.table.style === A.CARD,
-		displayAsList: (e) => e.display.table.style === A.LIST
+		displayAsCard: (e) => e.display.table.style === M.CARD,
+		displayAsList: (e) => e.display.table.style === M.LIST
 	},
 	actions: {
 		toDark() {
@@ -765,7 +764,7 @@ var G = class e {
 		}
 	},
 	persist: !0
-}), Q = C("SystemElement", {
+}), Q = E("SystemElement", {
 	state: () => ({
 		appMenus: [],
 		personalMenus: [],
@@ -776,10 +775,10 @@ var G = class e {
 	}),
 	getters: {
 		isDynamicRouteAdded() {
-			return !y(this.appMenus) || !y(this.personalMenus);
+			return !b(this.appMenus) || !b(this.personalMenus);
 		},
 		supportTesting() {
-			return !y(this.testingMenus);
+			return !b(this.testingMenus);
 		}
 	},
 	actions: {
@@ -800,11 +799,11 @@ var G = class e {
 			t && this.details.set(t, e.component);
 		},
 		addMenus(e, t, n) {
-			y(e) || (this.appMenus = e), y(t) || (this.personalMenus = t), y(n) || (this.testingMenus = n);
+			b(e) || (this.appMenus = e), b(t) || (this.personalMenus = t), b(n) || (this.testingMenus = n);
 		},
 		hasParameter(e) {
 			let t = e.name;
-			return !!(t && ee(this.pushParams, t));
+			return !!(t && y(this.pushParams, t));
 		},
 		isDetailRoute(e) {
 			return !!(e.meta && e.meta.isDetailContent);
@@ -819,7 +818,7 @@ var G = class e {
 			e && delete this.pushParams[e];
 		}
 	}
-}), $ = C("TabsView", {
+}), $ = E("TabsView", {
 	state: () => ({
 		tabs: [],
 		activatedTab: {},
@@ -872,7 +871,7 @@ var G = class e {
 			this.isNotExistInStaticRoute(e) && (this.isTabNotOpened(e) && (t ? this.isLastTabActivated ? this.tabs.splice(this.getActivatedTabIndex, 0, e) : this.tabs.splice(this.getActivatedTabIndex + 1, 0, e) : this.tabs.push(e)), this.setActivatedTab(e));
 		},
 		closeTab(e) {
-			x(this.tabs, (t) => t.name === e.name);
+			C(this.tabs, (t) => t.name === e.name);
 		},
 		smartTab(e) {
 			let t = Q(), n = t.isDetailRoute(e), r = this.convertRouteToTab(e);
@@ -893,37 +892,37 @@ var G = class e {
 			this.closeTab(this.activatedTab);
 		},
 		closeOtherTabs() {
-			x(this.tabs, (e) => e.name !== this.activatedTab.name);
+			C(this.tabs, (e) => e.name !== this.activatedTab.name);
 		},
 		closeLeftTabs() {
 			let e = this.getActivatedTabIndex;
-			x(this.tabs, (t, n) => n < e);
+			C(this.tabs, (t, n) => n < e);
 		},
 		closeRightTabs() {
 			let e = this.getActivatedTabIndex;
-			x(this.tabs, (t, n) => n > e);
+			C(this.tabs, (t, n) => n > e);
 		}
 	},
 	persist: !0
 });
 // src/lib/hooks/useDetailPage.ts
-function ge() {
+function rt() {
 	let e = Q(), t = $();
 	return {
 		parseComponentName: (e, t) => {
 			if (e) return e;
 			{
 				let e = t;
-				return y(e) && (e = re()), e && e.name ? e.name : "";
+				return b(e) && (e = T()), e && e.name ? e.name : "";
 			}
 		},
 		goBack: (n, r) => {
-			!y(n) && !y(r) ? (e.removeRoutePushParam(r), t.deleteTabByName(r), K.getInstance().push({ name: n })) : K.getInstance().goBack();
+			!b(n) && !b(r) ? (e.removeRoutePushParam(r), t.deleteTabByName(r), K.getInstance().push({ name: n })) : K.getInstance().goBack();
 		}
 	};
 }
 // src/lib/hooks/useDeviceAuthorize.ts
-function _e(e, t, n, i = "") {
+function it(e, t, n, i = "") {
 	let a = m(0), o = m(5), s = m(!1), c = m(!1), l = m({}), u = p([]), d = (e, t = !1) => {
 		let n = u.value.length + 1;
 		t ? u.value.push({
@@ -966,7 +965,7 @@ function _e(e, t, n, i = "") {
 	};
 }
 // src/lib/hooks/useFileDownload.ts
-function ve() {
+function at() {
 	let e = m(0), t = m(!1);
 	return {
 		process: (e, t) => {
@@ -984,7 +983,7 @@ function ve() {
 	};
 }
 // src/lib/hooks/usePasskey.ts
-function ye() {
+function ot() {
 	let e = X(), t = null, n = () => {
 		t &&= null;
 	};
@@ -1033,37 +1032,52 @@ function ye() {
 	};
 }
 // src/lib/hooks/useSystemElement.ts
-function be(e, t, n) {
-	let r = (e) => e.meta?.title, i = (e) => e.meta?.icon, a = (e) => e.meta?.isDetailContent, o = (e, n) => {
+function st(e, t, n) {
+	let r = (e) => e.meta?.title, i = (e) => {
+		let t = e.meta?.icon;
+		return {
+			unactivatedIcon: t,
+			activatedIcon: e.meta?.activatedIcon || t
+		};
+	}, a = (e) => e.meta?.isDetailContent, o = (e, n) => {
 		let r = {};
 		return r.path = e.name, r.component = n[t(e.componentPath)], e.componentName && (r.name = e.componentName), e.redirect && (r.redirect = e.redirect), r.meta = {
 			icon: e.meta.icon,
 			title: e.meta.title,
 			...e.meta.sort && { sort: e.meta.sort },
+			...e.meta.activatedIcon && { activatedIcon: e.meta.activatedIcon },
 			...e.meta.isHaveChild && { isHaveChild: e.meta.isHaveChild },
 			...e.meta.isNotKeepAlive && { isNotKeepAlive: e.meta.isNotKeepAlive },
 			...e.meta.isHideAllChild && { isHideAllChild: e.meta.isHideAllChild },
 			...e.meta.isDetailContent && { isDetailContent: e.meta.isDetailContent },
 			...e.meta.isIgnoreAuth && { isIgnoreAuth: e.meta.isIgnoreAuth }
 		}, r;
-	}, s = (e) => ({
-		title: r(e),
-		prependIcon: i(e),
-		to: {
-			name: e.name,
-			path: e.path
-		}
-	}), c = (e) => ({
-		title: r(e),
-		prependIcon: i(e),
-		children: []
-	}), l = (e, t) => {
+	}, s = (e) => {
+		let t = i(e);
+		return {
+			title: r(e),
+			unactivatedIcon: t.unactivatedIcon,
+			activatedIcon: t.activatedIcon,
+			to: {
+				name: e.name,
+				path: e.path
+			}
+		};
+	}, c = (e) => {
+		let t = i(e);
+		return {
+			title: r(e),
+			unactivatedIcon: t.unactivatedIcon,
+			activatedIcon: t.activatedIcon,
+			children: []
+		};
+	}, l = (e, t) => {
 		let n = [];
 		switch (e.scenario) {
-			case k.PERSONAL:
+			case j.PERSONAL:
 				n = t.personalMenus;
 				break;
-			case k.TESTING:
+			case j.TESTING:
 				n = t.testingMenus;
 				break;
 			default: n = t.appMenus;
@@ -1080,14 +1094,14 @@ function be(e, t, n) {
 				if (m.children = r.routeRecords, n) h = s(m);
 				else {
 					let t = l(e, r);
-					y(t) ? h = s(m) : (h = c(m), h.children = t);
+					b(t) ? h = s(m) : (h = c(m), h.children = t);
 				}
 			} else n || (h = s(m));
-			if (i.push(m), !y(h)) switch (e.scenario) {
-				case k.PERSONAL:
+			if (i.push(m), !b(h)) switch (e.scenario) {
+				case j.PERSONAL:
 					f.push(h);
 					break;
-				case k.TESTING:
+				case j.TESTING:
 					p.push(h);
 					break;
 				default: d.push(h);
@@ -1099,7 +1113,7 @@ function be(e, t, n) {
 			testingMenus: p
 		};
 	}, d = (e, t) => {
-		console.log("[Herodotus] |- Begin add dynamic routes"), Q().addMenus(t.appMenus, t.personalMenus, t.testingMenus), y(t.routeRecords) ? console.warn("[Herodotus] |- Dynamic routes is empty, skip!") : (t.routeRecords.forEach((t) => {
+		console.log("[Herodotus] |- Begin add dynamic routes"), Q().addMenus(t.appMenus, t.personalMenus, t.testingMenus), b(t.routeRecords) ? console.warn("[Herodotus] |- Dynamic routes is empty, skip!") : (t.routeRecords.forEach((t) => {
 			e.addRoute(t);
 		}), console.log("[Herodotus] |- Dynamic routes add success!"));
 	};
@@ -1109,7 +1123,7 @@ function be(e, t, n) {
 	} };
 }
 // src/lib/hooks/useSystemTheme.ts
-function xe() {
+function ct() {
 	let e = Z(), t = m(s.DARK), n = f(() => e.isDarkenMode ? e.theme.dark.primary : e.theme.light.primary), r = f(() => z(n.value, 3)), i = f(() => z(n.value, 6)), a = f(() => {
 		let t = e.isDarkenMode ? .5 : .2;
 		return W("#ffffff", n.value, t);
@@ -1162,8 +1176,8 @@ function xe() {
 	};
 }
 // src/lib/main.ts
-var Se = (e) => {
+var lt = (e) => {
 	let t = Z();
 	c(t.theme.mode), G.initialize(e), K.initialize(e.router), J.initialize(e.config), q.initialize(e.signOutExtension);
 };
-export { D as CaptchaCategoryEnum, E as LayoutModeEnum, j as LibraryEnum, k as MenuScenarioEnum, G as OptionsUtilities, K as RouterUtilities, J as SecurityApiResources, q as SignOutUtilities, O as SocialSourceEnum, A as TableStyleEnum, ue as addColorAlpha, B as getAllColorPalette, z as getColorPalette, he as getSystemHeaders, Se as initializer, de as isWhiteColor, W as mixColor, T as piniaPluginPersistedstate, ce as useApplicationStore, X as useAuthenticationStore, M as useAutocomplete, Y as useCryptoStore, ge as useDetailPage, _e as useDeviceAuthorize, Q as useElementStore, ve as useFileDownload, ye as usePasskey, Z as useSettingsStore, be as useSystemElement, xe as useSystemTheme, $ as useTabsViewStore };
+export { k as CaptchaCategoryEnum, O as LayoutModeEnum, N as LibraryEnum, j as MenuScenarioEnum, G as OptionsUtilities, K as RouterUtilities, J as SecurityApiResources, q as SignOutUtilities, A as SocialSourceEnum, M as TableStyleEnum, U as addColorAlpha, B as getAllColorPalette, z as getColorPalette, nt as getSystemHeaders, lt as initializer, ue as isWhiteColor, W as mixColor, ae as piniaPluginPersistedstate, se as useApplicationStore, X as useAuthenticationStore, oe as useAutocomplete, Y as useCryptoStore, rt as useDetailPage, it as useDeviceAuthorize, Q as useElementStore, at as useFileDownload, ot as usePasskey, Z as useSettingsStore, st as useSystemElement, ct as useSystemTheme, $ as useTabsViewStore };

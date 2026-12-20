@@ -248,7 +248,8 @@ void main() {
   }
 }`, s = (e, t, n) => Math.min(n, Math.max(t, e)), c = (e, t, n) => (e ? 4 : 0) + (t ? 2 : 0) + +!!n, p = (e, t, n, r) => {
 			let a = `${t ? "#define PALETTE\n" : ""}${n ? "#define REPEL\n" : ""}${r ? "#define WARP\n" : ""}`, o = e.createProgram(), s = e.createShader(e.VERTEX_SHADER), c = e.createShader(e.FRAGMENT_SHADER);
-			return !o || !s || !c ? null : (e.shaderSource(s, D), e.shaderSource(c, i.replace("\n", `\n${a}`)), e.compileShader(s), e.compileShader(c), e.attachShader(o, s), e.attachShader(o, c), e.bindAttribLocation(o, 0, "aPosition"), e.linkProgram(o), e.deleteShader(s), e.deleteShader(c), o);
+			return !o || !s || !c ? null : (e.shaderSource(s, D), e.shaderSource(c, i.replace("\n", `
+${a}`)), e.compileShader(s), e.compileShader(c), e.attachShader(o, s), e.attachShader(o, c), e.bindAttribLocation(o, 0, "aPosition"), e.linkProgram(o), e.deleteShader(s), e.deleteShader(c), o);
 		}, m = (e, t) => {
 			if (!e.getProgramParameter(t, e.LINK_STATUS)) return null;
 			let n = {}, r = e.getProgramParameter(t, e.ACTIVE_UNIFORMS);
@@ -417,15 +418,15 @@ void main() {
 			}, B = new ResizeObserver(N);
 			B.observe(e);
 			let V = new IntersectionObserver((e) => {
-				k = e.some((e) => e.isIntersecting), k && (O = 0, M());
+				(k = e.some((e) => e.isIntersecting)) && (O = 0, M());
 			});
 			V.observe(e), window.addEventListener("pointermove", F, { passive: !0 }), window.addEventListener("pointerdown", I, { passive: !0 }), window.addEventListener("pointerup", L, { passive: !0 }), window.addEventListener("pointercancel", L, { passive: !0 }), document.documentElement.addEventListener("pointerleave", R), document.addEventListener("visibilitychange", z), N();
-			let ee = l.autoCenterRepulsion > 0 || l.mouseInteraction && l.mouseRepulsion, H = l.palette.length > 0;
-			(l.clickWarp || l.intro) && a(H, !1, !0), ee && a(H, !0, !1), ee && l.clickWarp && a(H, !0, !0);
-			let U = x.value.dpr;
+			let H = l.autoCenterRepulsion > 0 || l.mouseInteraction && l.mouseRepulsion, U = l.palette.length > 0;
+			(l.clickWarp || l.intro) && a(U, !1, !0), H && a(U, !0, !1), H && l.clickWarp && a(U, !0, !0);
+			let W = x.value.dpr;
 			y = () => {
 				let e = x.value;
-				e.dpr === U ? (D || A(), M()) : (U = e.dpr, N());
+				e.dpr === W ? (D || A(), M()) : (W = e.dpr, N());
 			}, b = () => {
 				cancelAnimationFrame(D), y = null, B.disconnect(), V.disconnect(), window.removeEventListener("pointermove", F), window.removeEventListener("pointerdown", I), window.removeEventListener("pointerup", L), window.removeEventListener("pointercancel", L), document.documentElement.removeEventListener("pointerleave", R), document.removeEventListener("visibilitychange", z), i.forEach((e) => e.program && n.deleteProgram(e.program)), n.deleteBuffer(u), n.deleteVertexArray(d), t.isConnected || n.getExtension("WEBGL_lose_context")?.loseContext();
 			};
@@ -949,7 +950,7 @@ void main() {
 			let n = Array(16);
 			for (let r = 0; r < 4; r += 1) for (let i = 0; i < 4; i += 1) n[r * 4 + i] = e[i] * t[r * 4] + e[4 + i] * t[r * 4 + 1] + e[8 + i] * t[r * 4 + 2] + e[12 + i] * t[r * 4 + 3];
 			return n;
-		}, ee = (e, t, n) => {
+		}, H = (e, t, n) => {
 			let r = Math.cos(e), i = Math.sin(e), a = Math.cos(t), o = Math.sin(t), s = Math.cos(n), c = Math.sin(n), l = [
 				r,
 				0,
@@ -986,50 +987,50 @@ void main() {
 				return n;
 			};
 			return f(d, f(u, l));
-		}, H = (e, t) => [
+		}, U = (e, t) => [
 			e[0] * t[0] + e[3] * t[1] + e[6] * t[2],
 			e[1] * t[0] + e[4] * t[1] + e[7] * t[2],
 			e[2] * t[0] + e[5] * t[1] + e[8] * t[2]
-		], U = r, te = f(null), ne = f(null), W = null, G, K = e(() => ({
-			glowColor: String(U.glowColor),
-			lineColor: U.lineColor ? String(U.lineColor) : "",
-			secondaryColor: U.secondaryColor ? String(U.secondaryColor) : "",
-			gradient: s[U.gradient] ?? 0,
-			speed: Math.max(0, U.speed),
-			scale: A(U.scale, .3, 3),
-			rotation: U.rotation * h,
-			rollSpeed: U.rollSpeed,
-			layers: A(Math.round(U.layers), 1, 3),
-			waves: Math.max(0, U.waves),
-			twist: Math.max(0, U.twist),
-			threads: A(Math.round(U.threads), 6, 180),
-			volume: A(U.volume, 0, 2),
-			spread: A(U.spread, .2, 3),
-			density: A(U.density, .2, 3),
-			thickness: A(U.thickness, .2, 4),
-			flow: U.flow,
-			dotLength: o[U.fiberStyle] ?? 0,
-			tips: A(U.tips, 0, 1),
-			foldGlow: A(U.foldGlow, 0, 3),
-			perspective: A(U.perspective, 0, 1),
-			depthOfField: A(U.depthOfField, 0, 2),
-			focusDepth: A(U.focusDepth, -1, 1),
-			particles: A(U.particles, 0, 2),
-			sparkle: A(U.sparkle, 0, 2),
-			glow: Math.max(0, U.glow),
-			brightness: Math.max(0, U.brightness),
-			vignette: A(U.vignette, 0, 1),
-			grain: Math.max(0, U.grain),
-			mouseInteraction: U.mouseInteraction,
-			hover: i[U.hoverEffect] ?? 0,
-			mouseStrength: Math.max(0, U.mouseStrength),
-			pulseOnClick: U.pulseOnClick,
-			intro: U.intro,
-			lightMode: U.lightMode,
-			paused: U.paused,
-			dpr: U.dpr
-		})), q = () => {
-			let e = te.value, t = ne.value, n = t?.getContext("webgl2", {
+		], W = r, ee = f(null), te = f(null), G = null, K, q = e(() => ({
+			glowColor: String(W.glowColor),
+			lineColor: W.lineColor ? String(W.lineColor) : "",
+			secondaryColor: W.secondaryColor ? String(W.secondaryColor) : "",
+			gradient: s[W.gradient] ?? 0,
+			speed: Math.max(0, W.speed),
+			scale: A(W.scale, .3, 3),
+			rotation: W.rotation * h,
+			rollSpeed: W.rollSpeed,
+			layers: A(Math.round(W.layers), 1, 3),
+			waves: Math.max(0, W.waves),
+			twist: Math.max(0, W.twist),
+			threads: A(Math.round(W.threads), 6, 180),
+			volume: A(W.volume, 0, 2),
+			spread: A(W.spread, .2, 3),
+			density: A(W.density, .2, 3),
+			thickness: A(W.thickness, .2, 4),
+			flow: W.flow,
+			dotLength: o[W.fiberStyle] ?? 0,
+			tips: A(W.tips, 0, 1),
+			foldGlow: A(W.foldGlow, 0, 3),
+			perspective: A(W.perspective, 0, 1),
+			depthOfField: A(W.depthOfField, 0, 2),
+			focusDepth: A(W.focusDepth, -1, 1),
+			particles: A(W.particles, 0, 2),
+			sparkle: A(W.sparkle, 0, 2),
+			glow: Math.max(0, W.glow),
+			brightness: Math.max(0, W.brightness),
+			vignette: A(W.vignette, 0, 1),
+			grain: Math.max(0, W.grain),
+			mouseInteraction: W.mouseInteraction,
+			hover: i[W.hoverEffect] ?? 0,
+			mouseStrength: Math.max(0, W.mouseStrength),
+			pulseOnClick: W.pulseOnClick,
+			intro: W.intro,
+			lightMode: W.lightMode,
+			paused: W.paused,
+			dpr: W.dpr
+		})), J = () => {
+			let e = ee.value, t = te.value, n = t?.getContext("webgl2", {
 				alpha: !0,
 				premultipliedAlpha: !0,
 				antialias: !1,
@@ -1051,12 +1052,12 @@ void main() {
 				n.bindTexture(n.TEXTURE_2D, i), n.texStorage2D(n.TEXTURE_2D, 1, d, t, r), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MIN_FILTER, n.LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MAG_FILTER, n.LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_S, n.CLAMP_TO_EDGE), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_T, n.CLAMP_TO_EDGE), n.bindFramebuffer(n.FRAMEBUFFER, e.framebuffer), n.framebufferTexture2D(n.FRAMEBUFFER, n.COLOR_ATTACHMENT0, n.TEXTURE_2D, i, 0), e.texture = i, e.width = t, e.height = r;
 			}, g = f(), _ = Array.from({ length: M }, f), L = n.createVertexArray(), R = document.createElement("canvas");
 			R.width = 1, R.height = 1;
-			let U = R.getContext("2d", { willReadFrequently: !0 }), G = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1, q = {
+			let W = R.getContext("2d", { willReadFrequently: !0 }), K = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1, J = {
 				time: 0,
 				roll: 0,
 				flow: 0,
 				frame: 0,
-				intro: K.value.intro && !G ? 0 : N,
+				intro: q.value.intro && !K ? 0 : N,
 				width: 1,
 				height: 1,
 				fit: 1,
@@ -1093,7 +1094,7 @@ void main() {
 					vx: 0,
 					vy: 0
 				},
-				focus: P + K.value.focusDepth * 3,
+				focus: P + q.value.focusDepth * 3,
 				pulse: {
 					s: 0,
 					age: 9,
@@ -1101,11 +1102,11 @@ void main() {
 					ribbon: 0
 				},
 				camera: null
-			}, J = 0, Y = 0, X = !0, re = !0, Z = (e, t) => {
-				if (!U || !e) return t;
+			}, Y = 0, X = 0, ne = !0, re = !0, Z = (e, t) => {
+				if (!W || !e) return t;
 				let n = /^[0-9a-f]{3,8}$/i.test(e) ? `#${e}` : e;
-				U.clearRect(0, 0, 1, 1), U.fillStyle = "#000000", U.fillStyle = n, U.fillRect(0, 0, 1, 1);
-				let [r, i, a] = U.getImageData(0, 0, 1, 1).data;
+				W.clearRect(0, 0, 1, 1), W.fillStyle = "#000000", W.fillStyle = n, W.fillRect(0, 0, 1, 1);
+				let [r, i, a] = W.getImageData(0, 0, 1, 1).data;
 				return [
 					r / 255,
 					i / 255,
@@ -1113,11 +1114,11 @@ void main() {
 				];
 			}, ie = (e) => {
 				let t = `${e.glowColor}|${e.lineColor}|${e.secondaryColor}|${e.lightMode}`;
-				t !== q.colorKey && (q.colorKey = t, q.glow = Z(e.glowColor, [
+				t !== J.colorKey && (J.colorKey = t, J.glow = Z(e.glowColor, [
 					.26,
 					.72,
 					.51
-				]), q.secondary = e.secondaryColor ? Z(e.secondaryColor, q.glow) : q.glow.map((e) => e * .8), e.lineColor ? q.line = Z(e.lineColor, q.glow) : q.line = e.lightMode ? q.glow : q.glow.map((e) => e + (1 - e) * .72));
+				]), J.secondary = e.secondaryColor ? Z(e.secondaryColor, J.glow) : J.glow.map((e) => e * .8), e.lineColor ? J.line = Z(e.lineColor, J.glow) : J.line = e.lightMode ? J.glow : J.glow.map((e) => e + (1 - e) * .72));
 			}, ae = (e, t, n, r) => {
 				let i = p[n], a = i[3], o = e * I;
 				return [
@@ -1126,7 +1127,7 @@ void main() {
 					r * .65 * Math.sin(o * .33 + t * .19 + .7 + a * 1.3) + i[1]
 				];
 			}, oe = (e) => {
-				let t = q.width / Math.max(q.height, 1), n = [
+				let t = J.width / Math.max(J.height, 1), n = [
 					0,
 					0,
 					P
@@ -1147,7 +1148,7 @@ void main() {
 					-n[1],
 					-n[2],
 					1
-				], a = ee(e.perspective * .85 + q.look.x * .22, .12 - q.look.y * .14, e.rotation);
+				], a = H(e.perspective * .85 + J.look.x * .22, .12 - J.look.y * .14, e.rotation);
 				return {
 					eye: n,
 					viewProj: V(r, i),
@@ -1156,16 +1157,16 @@ void main() {
 			}, se = (e, t) => {
 				let n = e.viewProj, r = n[0] * t[0] + n[4] * t[1] + n[8] * t[2] + n[12], i = n[1] * t[0] + n[5] * t[1] + n[9] * t[2] + n[13], a = n[3] * t[0] + n[7] * t[1] + n[11] * t[2] + n[15];
 				return {
-					x: (r / a * .5 + .5) * q.width,
-					y: (.5 - i / a * .5) * q.height,
+					x: (r / a * .5 + .5) * J.width,
+					y: (.5 - i / a * .5) * J.height,
 					depth: a
 				};
 			}, ce = (e, t, n) => {
-				let r = q.camera;
+				let r = J.camera;
 				if (!r) return null;
 				let i = null;
 				for (let a = 0; a < e.layers; a += 1) for (let o = 0; o <= 96; o += 1) {
-					let s = o / 96 - .5, c = ae(s, q.time, a, e.waves).map((t) => t * e.scale * q.fit), l = H(r.orient, c), u = se(r, l), d = Math.hypot(u.x - t, u.y - n);
+					let s = o / 96 - .5, c = ae(s, J.time, a, e.waves).map((t) => t * e.scale * J.fit), l = U(r.orient, c), u = se(r, l), d = Math.hypot(u.x - t, u.y - n);
 					(!i || d < i.gap) && (i = {
 						gap: d,
 						s,
@@ -1175,21 +1176,21 @@ void main() {
 				}
 				return i;
 			}, le = () => {
-				let n = K.value, r = Math.max(1, e.clientWidth), i = Math.max(1, e.clientHeight), a = Math.min(n.dpr || window.devicePixelRatio || 1, 2), o = Math.max(r, i) * a, s = o > j ? a * j / o : a, c = Math.max(1, Math.round(r * s)), l = Math.max(1, Math.round(i * s));
-				(t.width !== c || t.height !== l) && (t.width = c, t.height = l), q.width = r, q.height = i, q.fit = A(r / i / 1.5, .6, 1), Q();
+				let n = q.value, r = Math.max(1, e.clientWidth), i = Math.max(1, e.clientHeight), a = Math.min(n.dpr || window.devicePixelRatio || 1, 2), o = Math.max(r, i) * a, s = o > j ? a * j / o : a, c = Math.max(1, Math.round(r * s)), l = Math.max(1, Math.round(i * s));
+				(t.width !== c || t.height !== l) && (t.width = c, t.height = l), J.width = r, J.height = i, J.fit = A(r / i / 1.5, .6, 1), Q();
 			}, ue = (e, t, r, i) => {
 				n.bindFramebuffer(n.FRAMEBUFFER, t.framebuffer), n.viewport(0, 0, t.width, t.height), n.useProgram(e.program), n.activeTexture(n.TEXTURE0), n.bindTexture(n.TEXTURE_2D, r.texture), n.uniform1i(e.uniforms.uSource, 0), n.uniform2f(e.uniforms.uTexel, i[0], i[1]), n.drawArrays(n.TRIANGLES, 0, 3);
 			}, Q = () => {
-				let e = K.value;
+				let e = q.value;
 				ie(e);
 				let r = oe(e);
-				q.camera = r;
-				let d = t.height / Math.max(q.height, 1), f = e.paused || G ? 1 : A(q.intro / N, 0, 1), v = 1 - (1 - f) * (1 - f) * (1 - f);
+				J.camera = r;
+				let d = t.height / Math.max(J.height, 1), f = e.paused || K ? 1 : A(J.intro / N, 0, 1), v = 1 - (1 - f) * (1 - f) * (1 - f);
 				h(g, t.width, t.height), n.bindVertexArray(L), n.bindFramebuffer(n.FRAMEBUFFER, g.framebuffer), n.viewport(0, 0, t.width, t.height), n.clearColor(0, 0, 0, 0), n.clear(n.COLOR_BUFFER_BIT), n.enable(n.BLEND), n.blendFunc(n.ONE, n.ONE);
 				let y = Math.round(260 * e.density), b = 22 * A(Math.sqrt(56e3 / (e.threads * y * e.layers)), .45, 1), x = Math.max(.8 * e.thickness, .45) ** 2 / .64, S = (e.threads / 72 * e.density * x) ** -.75;
 				n.useProgram(i.program);
 				let C = i.uniforms;
-				n.uniform1f(C.uTime, q.time), n.uniform1f(C.uTwist, e.twist), n.uniform1f(C.uRoll, q.roll), n.uniform1f(C.uWaves, e.waves), n.uniform1f(C.uWidth, .62 * e.spread), n.uniformMatrix3fv(C.uOrient, !1, r.orient), n.uniform1f(C.uScale, e.scale * q.fit), n.uniformMatrix4fv(C.uViewProj, !1, r.viewProj), n.uniform3f(C.uEye, r.eye[0], r.eye[1], r.eye[2]), n.uniform2f(C.uViewport, t.width, t.height), n.uniform1f(C.uDpr, d), n.uniform1f(C.uFibers, e.threads), n.uniform1f(C.uDots, y), n.uniform1f(C.uFlow, q.flow), n.uniform1f(C.uSize, 1.6 * e.thickness), n.uniform1f(C.uFocus, q.focus), n.uniform1f(C.uDof, e.depthOfField), n.uniform1f(C.uMaxCoc, b), n.uniform1f(C.uFocal, P), n.uniform1f(C.uIntro, v), n.uniform4f(C.uPulse, q.pulse.s, q.pulse.age, q.pulse.strength, q.pulse.ribbon), n.uniform4f(C.uHover, q.hover.x * d, (q.height - q.hover.y) * d, 140 * d, q.hover.presence * e.mouseStrength), n.uniform1f(C.uPart, +(e.hover === 1)), n.uniform1f(C.uDotLength, e.dotLength), n.uniform1f(C.uSparkle, e.sparkle), n.uniform1f(C.uDepthSpread, .12), n.uniform1f(C.uVolume, e.volume), n.uniform3f(C.uGlowColor, q.glow[0], q.glow[1], q.glow[2]), n.uniform3f(C.uLineColor, q.line[0], q.line[1], q.line[2]), n.uniform3f(C.uSecondaryColor, q.secondary[0], q.secondary[1], q.secondary[2]), n.uniform1f(C.uTips, e.tips), n.uniform1f(C.uGradient, e.gradient), n.uniform1f(C.uFold, e.foldGlow);
+				n.uniform1f(C.uTime, J.time), n.uniform1f(C.uTwist, e.twist), n.uniform1f(C.uRoll, J.roll), n.uniform1f(C.uWaves, e.waves), n.uniform1f(C.uWidth, .62 * e.spread), n.uniformMatrix3fv(C.uOrient, !1, r.orient), n.uniform1f(C.uScale, e.scale * J.fit), n.uniformMatrix4fv(C.uViewProj, !1, r.viewProj), n.uniform3f(C.uEye, r.eye[0], r.eye[1], r.eye[2]), n.uniform2f(C.uViewport, t.width, t.height), n.uniform1f(C.uDpr, d), n.uniform1f(C.uFibers, e.threads), n.uniform1f(C.uDots, y), n.uniform1f(C.uFlow, J.flow), n.uniform1f(C.uSize, 1.6 * e.thickness), n.uniform1f(C.uFocus, J.focus), n.uniform1f(C.uDof, e.depthOfField), n.uniform1f(C.uMaxCoc, b), n.uniform1f(C.uFocal, P), n.uniform1f(C.uIntro, v), n.uniform4f(C.uPulse, J.pulse.s, J.pulse.age, J.pulse.strength, J.pulse.ribbon), n.uniform4f(C.uHover, J.hover.x * d, (J.height - J.hover.y) * d, 140 * d, J.hover.presence * e.mouseStrength), n.uniform1f(C.uPart, +(e.hover === 1)), n.uniform1f(C.uDotLength, e.dotLength), n.uniform1f(C.uSparkle, e.sparkle), n.uniform1f(C.uDepthSpread, .12), n.uniform1f(C.uVolume, e.volume), n.uniform3f(C.uGlowColor, J.glow[0], J.glow[1], J.glow[2]), n.uniform3f(C.uLineColor, J.line[0], J.line[1], J.line[2]), n.uniform3f(C.uSecondaryColor, J.secondary[0], J.secondary[1], J.secondary[2]), n.uniform1f(C.uTips, e.tips), n.uniform1f(C.uGradient, e.gradient), n.uniform1f(C.uFold, e.foldGlow);
 				for (let t = 0; t < e.layers; t += 1) {
 					let r = p[t];
 					n.uniform1f(C.uRibbon, t), n.uniform4f(C.uPlace, r[0], r[1], r[2], r[3]), n.uniform1f(C.uGain, m[t] * S), n.uniform1f(C.uTint, u[t]), n.drawArraysInstanced(n.TRIANGLE_STRIP, 0, 4, e.threads * y);
@@ -1198,7 +1199,7 @@ void main() {
 				if (w > 0) {
 					n.useProgram(a.program);
 					let i = a.uniforms;
-					n.uniformMatrix4fv(i.uViewProj, !1, r.viewProj), n.uniform2f(i.uViewport, t.width, t.height), n.uniform1f(i.uDpr, d), n.uniform1f(i.uTime, q.time), n.uniform1f(i.uSize, 2.2 * e.thickness), n.uniform1f(i.uFocus, q.focus), n.uniform1f(i.uDof, e.depthOfField), n.uniform1f(i.uMaxCoc, 22), n.uniform1f(i.uFocal, P), n.uniform1f(i.uIntro, v), n.uniform1f(i.uSparkle, e.sparkle), n.uniform1f(i.uScale, e.scale * q.fit), n.uniform1f(i.uGradient, e.gradient), n.uniform1f(i.uGain, 1 / e.thickness), n.uniform3f(i.uGlowColor, q.glow[0], q.glow[1], q.glow[2]), n.uniform3f(i.uLineColor, q.line[0], q.line[1], q.line[2]), n.uniform3f(i.uSecondaryColor, q.secondary[0], q.secondary[1], q.secondary[2]), n.drawArraysInstanced(n.TRIANGLE_STRIP, 0, 4, w);
+					n.uniformMatrix4fv(i.uViewProj, !1, r.viewProj), n.uniform2f(i.uViewport, t.width, t.height), n.uniform1f(i.uDpr, d), n.uniform1f(i.uTime, J.time), n.uniform1f(i.uSize, 2.2 * e.thickness), n.uniform1f(i.uFocus, J.focus), n.uniform1f(i.uDof, e.depthOfField), n.uniform1f(i.uMaxCoc, 22), n.uniform1f(i.uFocal, P), n.uniform1f(i.uIntro, v), n.uniform1f(i.uSparkle, e.sparkle), n.uniform1f(i.uScale, e.scale * J.fit), n.uniform1f(i.uGradient, e.gradient), n.uniform1f(i.uGain, 1 / e.thickness), n.uniform3f(i.uGlowColor, J.glow[0], J.glow[1], J.glow[2]), n.uniform3f(i.uLineColor, J.line[0], J.line[1], J.line[2]), n.uniform3f(i.uSecondaryColor, J.secondary[0], J.secondary[1], J.secondary[2]), n.drawArraysInstanced(n.TRIANGLE_STRIP, 0, 4, w);
 				}
 				n.disable(n.BLEND);
 				let T = e.glow > .001 && !e.lightMode;
@@ -1213,57 +1214,57 @@ void main() {
 				}
 				n.bindFramebuffer(n.FRAMEBUFFER, null), n.viewport(0, 0, t.width, t.height), n.clearColor(0, 0, 0, 0), n.clear(n.COLOR_BUFFER_BIT), n.useProgram(l.program);
 				let E = l.uniforms;
-				n.activeTexture(n.TEXTURE0), n.bindTexture(n.TEXTURE_2D, g.texture), n.activeTexture(n.TEXTURE1), n.bindTexture(n.TEXTURE_2D, T ? _[0].texture : g.texture), n.uniform1i(E.uScene, 0), n.uniform1i(E.uBloom, 1), n.uniform1f(E.uGlow, T ? e.glow : 0), n.uniform1f(E.uBrightness, e.brightness), n.uniform1f(E.uLightMode, +!!e.lightMode), n.uniform1f(E.uGrain, e.grain), n.uniform1f(E.uVignette, e.vignette), n.uniform1f(E.uFrame, q.frame % 977), n.uniform2f(E.uView, t.width, t.height), n.uniform1f(E.uDpr, d), n.drawArrays(n.TRIANGLES, 0, 3), n.activeTexture(n.TEXTURE1), n.bindTexture(n.TEXTURE_2D, null), n.activeTexture(n.TEXTURE0), n.bindTexture(n.TEXTURE_2D, null), n.bindVertexArray(null);
+				n.activeTexture(n.TEXTURE0), n.bindTexture(n.TEXTURE_2D, g.texture), n.activeTexture(n.TEXTURE1), n.bindTexture(n.TEXTURE_2D, T ? _[0].texture : g.texture), n.uniform1i(E.uScene, 0), n.uniform1i(E.uBloom, 1), n.uniform1f(E.uGlow, T ? e.glow : 0), n.uniform1f(E.uBrightness, e.brightness), n.uniform1f(E.uLightMode, +!!e.lightMode), n.uniform1f(E.uGrain, e.grain), n.uniform1f(E.uVignette, e.vignette), n.uniform1f(E.uFrame, J.frame % 977), n.uniform2f(E.uView, t.width, t.height), n.uniform1f(E.uDpr, d), n.drawArrays(n.TRIANGLES, 0, 3), n.activeTexture(n.TEXTURE1), n.bindTexture(n.TEXTURE_2D, null), n.activeTexture(n.TEXTURE0), n.bindTexture(n.TEXTURE_2D, null), n.bindVertexArray(null);
 			}, de = (e) => {
-				if (J = 0, !re || !X || document.hidden) return;
-				let t = K.value, n = Y ? (e - Y) / 1e3 : 1 / 60, r = Math.min(.05, n);
-				Y = e;
-				let i = !t.paused && !G;
-				i ? (q.frame += 1, q.time += r * t.speed, q.roll += r * t.speed * t.rollSpeed, q.flow += r * t.flow * 12, q.intro += Math.min(n, 1)) : q.intro < N && (q.intro = N), q.pulse.age += r, q.pulse.strength = Math.max(0, 1 - q.pulse.age / 1.8) ** 2;
-				let { pointer: a, hover: o, look: s } = q, c = t.mouseInteraction && a.inside && !G;
+				if (Y = 0, !re || !ne || document.hidden) return;
+				let t = q.value, n = X ? (e - X) / 1e3 : 1 / 60, r = Math.min(.05, n);
+				X = e;
+				let i = !t.paused && !K;
+				i ? (J.frame += 1, J.time += r * t.speed, J.roll += r * t.speed * t.rollSpeed, J.flow += r * t.flow * 12, J.intro += Math.min(n, 1)) : J.intro < N && (J.intro = N), J.pulse.age += r, J.pulse.strength = Math.max(0, 1 - J.pulse.age / 1.8) ** 2;
+				let { pointer: a, hover: o, look: s } = J, c = t.mouseInteraction && a.inside && !K;
 				c && !o.placed && (o.x = a.x, o.y = a.y, o.placed = !0), o.x += (a.x - o.x) * (1 - Math.exp(-r / .08)), o.y += (a.y - o.y) * (1 - Math.exp(-r / .08));
 				let l = +!!c;
 				o.presence += (l - o.presence) * (1 - Math.exp(-r / (l > o.presence ? .3 : .6))), !c && o.presence < .001 && (o.placed = !1);
-				let u = c ? (a.x / q.width - .5) * .5 : 0, d = c ? (.5 - a.y / q.height) * .5 : 0;
+				let u = c ? (a.x / J.width - .5) * .5 : 0, d = c ? (.5 - a.y / J.height) * .5 : 0;
 				s.vx += (30 * (u - s.x) - 11 * s.vx) * r, s.vy += (30 * (d - s.y) - 11 * s.vy) * r, s.x += s.vx * r, s.y += s.vy * r;
 				let f = P + t.focusDepth * 3, p = f;
 				if (c && t.hover === 0) {
 					let e = ce(t, o.x, o.y);
 					e && (p = f + (e.depth - f) * o.presence * Math.min(1, t.mouseStrength));
 				}
-				q.focus += (p - q.focus) * (1 - Math.exp(-r / .35)), Q();
-				let m = Math.abs(l - o.presence) > .002 || Math.abs(u - s.x) > 2e-4 || Math.abs(d - s.y) > 2e-4 || Math.abs(p - q.focus) > .001 || q.pulse.strength > .001;
-				i || m ? J = requestAnimationFrame(de) : Y = 0;
+				J.focus += (p - J.focus) * (1 - Math.exp(-r / .35)), Q();
+				let m = Math.abs(l - o.presence) > .002 || Math.abs(u - s.x) > 2e-4 || Math.abs(d - s.y) > 2e-4 || Math.abs(p - J.focus) > .001 || J.pulse.strength > .001;
+				i || m ? Y = requestAnimationFrame(de) : X = 0;
 			}, $ = () => {
-				!J && re && X && !document.hidden && (J = requestAnimationFrame(de));
-			}, fe = (t) => {
+				!Y && re && ne && !document.hidden && (Y = requestAnimationFrame(de));
+			}, et = (t) => {
 				let n = e.getBoundingClientRect(), r = t.clientX - n.left, i = t.clientY - n.top;
-				q.pointer.x = r, q.pointer.y = i, q.pointer.inside = r >= 0 && i >= 0 && r <= n.width && i <= n.height, $();
-			}, pe = (t) => {
-				let n = K.value;
-				if (!n.mouseInteraction || !n.pulseOnClick || t.button !== 0 || G || t.target instanceof Element && t.target.closest("a, button, input, textarea, select, label, [role=\"button\"]")) return;
+				J.pointer.x = r, J.pointer.y = i, J.pointer.inside = r >= 0 && i >= 0 && r <= n.width && i <= n.height, $();
+			}, tt = (t) => {
+				let n = q.value;
+				if (!n.mouseInteraction || !n.pulseOnClick || t.button !== 0 || K || t.target instanceof Element && t.target.closest("a, button, input, textarea, select, label, [role=\"button\"]")) return;
 				let r = e.getBoundingClientRect(), i = t.clientX - r.left, a = t.clientY - r.top;
 				if (i < 0 || a < 0 || i > r.width || a > r.height) return;
 				let o = ce(n, i, a);
-				o && (q.pulse = {
+				o && (J.pulse = {
 					s: o.s,
 					age: 0,
 					strength: 1,
 					ribbon: o.ribbon
 				}), $();
-			}, me = () => {
-				q.pointer.inside = !1, $();
-			}, he = () => {
-				Y = 0, $();
-			}, ge = new ResizeObserver(le);
-			ge.observe(e);
-			let _e = new IntersectionObserver((e) => {
-				X = e.some((e) => e.isIntersecting), X && (Y = 0, $());
+			}, nt = () => {
+				J.pointer.inside = !1, $();
+			}, rt = () => {
+				X = 0, $();
+			}, it = new ResizeObserver(le);
+			it.observe(e);
+			let at = new IntersectionObserver((e) => {
+				(ne = e.some((e) => e.isIntersecting)) && (X = 0, $());
 			});
-			return _e.observe(e), window.addEventListener("pointermove", fe, { passive: !0 }), window.addEventListener("pointerdown", pe), document.documentElement.addEventListener("pointerleave", me), document.addEventListener("visibilitychange", he), le(), $(), W = () => {
-				J || Q(), $();
+			return at.observe(e), window.addEventListener("pointermove", et, { passive: !0 }), window.addEventListener("pointerdown", tt), document.documentElement.addEventListener("pointerleave", nt), document.addEventListener("visibilitychange", rt), le(), $(), G = () => {
+				Y || Q(), $();
 			}, () => {
-				re = !1, cancelAnimationFrame(J), W = null, ge.disconnect(), _e.disconnect(), window.removeEventListener("pointermove", fe), window.removeEventListener("pointerdown", pe), document.documentElement.removeEventListener("pointerleave", me), document.removeEventListener("visibilitychange", he), n.deleteVertexArray(L), [g, ..._].forEach((e) => {
+				re = !1, cancelAnimationFrame(Y), G = null, it.disconnect(), at.disconnect(), window.removeEventListener("pointermove", et), window.removeEventListener("pointerdown", tt), document.documentElement.removeEventListener("pointerleave", nt), document.removeEventListener("visibilitychange", rt), n.deleteVertexArray(L), [g, ..._].forEach((e) => {
 					e.texture && n.deleteTexture(e.texture), n.deleteFramebuffer(e.framebuffer);
 				}), [
 					i,
@@ -1276,18 +1277,18 @@ void main() {
 			};
 		};
 		return l(() => {
-			G = q();
+			K = J();
 		}), c(() => {
-			G?.(), G = void 0;
-		}), g(K, () => {
-			W?.();
+			K?.(), K = void 0;
+		}), g(q, () => {
+			G?.();
 		}), (e, i) => (d(), t("div", {
 			ref_key: "containerRef",
-			ref: te,
+			ref: ee,
 			class: a(["ghost-fibers-container", r.className])
 		}, [n("canvas", {
 			ref_key: "canvasRef",
-			ref: ne,
+			ref: te,
 			class: "ghost-fibers-canvas",
 			"aria-hidden": "true"
 		}, null, 512)], 2));
@@ -1388,7 +1389,7 @@ void main() {
 				let t = e.clientWidth || 1, i = e.clientHeight || 1;
 				n.setSize(t, i), f.uniforms.uResolution.value = [r.drawingBufferWidth, r.drawingBufferHeight];
 			}, O = null;
-			"ResizeObserver" in window ? (O = new ResizeObserver(D), O.observe(e)) : window.addEventListener("resize", D), D();
+			"ResizeObserver" in window ? (O = new ResizeObserver(D)).observe(e) : window.addEventListener("resize", D), D();
 			let k = (t) => {
 				let n = e.getBoundingClientRect(), r = (t.clientX - n.left) / Math.max(n.width, 1), i = (t.clientY - n.top) / Math.max(n.height, 1);
 				c.value = [Math.min(Math.max(r, 0), 1), Math.min(Math.max(i, 0), 1)];
@@ -1400,7 +1401,7 @@ void main() {
 			}, {
 				root: null,
 				threshold: .01
-			}), A.observe(e));
+			})).observe(e);
 			let j = () => {};
 			document.addEventListener("visibilitychange", j);
 			let M = 0, N = performance.now(), P = 0, F = (e) => {
@@ -1472,7 +1473,7 @@ void main() {
 			ref: a
 		}, null, 512));
 	}
-}), ee = "#version 300 es\nprecision highp float;\nin vec2 aPoint;\nuniform float uTime;\nuniform vec2 uResolution;\nuniform vec2 uFrame;\nuniform float uAmplitude;\nuniform float uDistance;\nuniform vec2 uMouse;\nuniform float uCount;\nuniform float uThickness;\nuniform float uSoftness;\nuniform float uWaves;\nuniform float uSplit;\nuniform float uFray;\nuniform float uSeed;\nuniform vec2 uTurn;\nuniform vec4 uPart;\nuniform float uTaper;\nout float vEdge;\nout float vBand;\nout float vDraw;\nout float vAlpha;\nout float vIndex;\n\nfloat Perlin2D(vec2 P) {\n  vec2 Pi = floor(P);\n  vec4 Pf_Pfmin1 = P.xyxy - vec4(Pi, Pi + 1.0);\n  vec4 Pt = vec4(Pi.xy, Pi.xy + 1.0);\n  Pt = Pt - floor(Pt * (1.0 / 71.0)) * 71.0;\n  Pt += vec2(26.0, 161.0).xyxy;\n  Pt *= Pt;\n  Pt = Pt.xzxz * Pt.yyww;\n  vec4 hash_x = fract(Pt * (1.0 / 951.135664));\n  vec4 hash_y = fract(Pt * (1.0 / 642.949883));\n  vec4 grad_x = hash_x - 0.49999;\n  vec4 grad_y = hash_y - 0.49999;\n  vec4 grad_results = inversesqrt(grad_x * grad_x + grad_y * grad_y) * (grad_x * Pf_Pfmin1.xzxz + grad_y * Pf_Pfmin1.yyww);\n  grad_results *= 1.4142135623730950;\n  vec2 blend = Pf_Pfmin1.xy * Pf_Pfmin1.xy * Pf_Pfmin1.xy * (Pf_Pfmin1.xy * (Pf_Pfmin1.xy * 6.0 - 15.0) + 10.0);\n  vec4 blend2 = vec4(blend, vec2(1.0 - blend));\n  return dot(grad_results, blend2.zxzx * blend2.wwyy);\n}\n\nvoid main() {\n  float perc = float(gl_InstanceID) / uCount;\n  float x = aPoint.x;\n  float pixel = 1.0 / max(uResolution.x, uResolution.y);\n  float splitPoint = uSplit + perc * uFray;\n  float amplitudeNormal = smoothstep(splitPoint, max(0.7, splitPoint + 0.2), x);\n  float finalAmplitude = amplitudeNormal * 0.5 * uAmplitude * (1.0 + (uMouse.y - 0.5) * 0.2);\n  float timeScaled = uTime / 10.0 + (uMouse.x - 0.5);\n  float blur = smoothstep(splitPoint, splitPoint + 0.05, x) * perc;\n  float xnoise = mix(\n    Perlin2D(vec2(timeScaled * 2.5 + uSeed, (x * uWaves + perc) * 2.5)),\n    Perlin2D(vec2(timeScaled * 3.5 + uSeed, (x * uWaves + timeScaled) * 3.5)) / 1.5,\n    x * 0.3\n  );\n  float y = 0.5 + (perc - 0.5) * uDistance + xnoise / 2.0 * finalAmplitude;\n  vec2 local = vec2((x - 0.5) * uFrame.x, (y - 0.5) * uFrame.y);\n  if (uPart.z > 0.0) {\n    vec2 delta = local - uPart.xy;\n    float reach = uPart.w;\n    float pull = exp(-dot(delta, delta) / (reach * reach));\n    local.y += delta.y * pull * uPart.z;\n  }\n  float width = 7.0 * uThickness * pixel * (1.0 - perc);\n  float band = (width / 2.0 + 10.0 * uSoftness * pixel * blur) * uFrame.y;\n  float draw = max(band, 1.0);\n  local.y += aPoint.y * draw;\n  vec2 turned = vec2(local.x * uTurn.x - local.y * uTurn.y, local.x * uTurn.y + local.y * uTurn.x);\n  gl_Position = vec4(turned / (uResolution * 0.5), 0.0, 1.0);\n  vEdge = aPoint.y * draw;\n  vBand = band;\n  vDraw = draw;\n  vAlpha = 1.0 - smoothstep(0.0, 1.0, pow(perc, 0.3)) * uTaper;\n  vIndex = perc;\n}", H = "#version 300 es\nprecision highp float;\nin float vEdge;\nin float vBand;\nin float vDraw;\nin float vAlpha;\nin float vIndex;\nuniform vec3 uColor;\nuniform vec3 uAccent;\nout vec4 outColor;\nvoid main() {\n  float coverage = (1.0 - smoothstep(0.0, vDraw, abs(vEdge))) * (vBand / vDraw) * vAlpha;\n  outColor = vec4(mix(uColor, uAccent, vIndex) * coverage, coverage);\n}", U = "#version 300 es\nin vec2 aPosition;\nout vec2 vUv;\nvoid main() {\n  vUv = aPosition * 0.5 + 0.5;\n  gl_Position = vec4(aPosition, 0.0, 1.0);\n}", te = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nuniform sampler2D uLines;\nuniform vec2 uResolution;\nuniform float uFade;\nuniform float uOpacity;\nuniform float uCurve;\nout vec4 outColor;\n\nfloat smootherstep(float edge, float x) {\n  float t = clamp(x / edge, 0.0, 1.0);\n  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);\n}\n\nvoid main() {\n  vec4 lines = texture(uLines, vUv);\n  float alpha = lines.a;\n  vec3 color = alpha > 0.0001 ? lines.rgb / alpha : vec3(0.0);\n  float mask = uOpacity;\n  if (uFade > 0.0) {\n    vec2 px = vUv * uResolution;\n    float edge = uFade * min(uResolution.x, uResolution.y) * 0.5;\n    mask *= smootherstep(edge, px.x) * smootherstep(edge, uResolution.x - px.x);\n    mask *= smootherstep(edge, px.y) * smootherstep(edge, uResolution.y - px.y);\n  }\n  outColor = vec4(color * pow(alpha, uCurve), alpha) * mask;\n}", ne = 1920, W = /*#__PURE__*/ k(/* @__PURE__ */ i({
+}), H = "#version 300 es\nprecision highp float;\nin vec2 aPoint;\nuniform float uTime;\nuniform vec2 uResolution;\nuniform vec2 uFrame;\nuniform float uAmplitude;\nuniform float uDistance;\nuniform vec2 uMouse;\nuniform float uCount;\nuniform float uThickness;\nuniform float uSoftness;\nuniform float uWaves;\nuniform float uSplit;\nuniform float uFray;\nuniform float uSeed;\nuniform vec2 uTurn;\nuniform vec4 uPart;\nuniform float uTaper;\nout float vEdge;\nout float vBand;\nout float vDraw;\nout float vAlpha;\nout float vIndex;\n\nfloat Perlin2D(vec2 P) {\n  vec2 Pi = floor(P);\n  vec4 Pf_Pfmin1 = P.xyxy - vec4(Pi, Pi + 1.0);\n  vec4 Pt = vec4(Pi.xy, Pi.xy + 1.0);\n  Pt = Pt - floor(Pt * (1.0 / 71.0)) * 71.0;\n  Pt += vec2(26.0, 161.0).xyxy;\n  Pt *= Pt;\n  Pt = Pt.xzxz * Pt.yyww;\n  vec4 hash_x = fract(Pt * (1.0 / 951.135664));\n  vec4 hash_y = fract(Pt * (1.0 / 642.949883));\n  vec4 grad_x = hash_x - 0.49999;\n  vec4 grad_y = hash_y - 0.49999;\n  vec4 grad_results = inversesqrt(grad_x * grad_x + grad_y * grad_y) * (grad_x * Pf_Pfmin1.xzxz + grad_y * Pf_Pfmin1.yyww);\n  grad_results *= 1.4142135623730950;\n  vec2 blend = Pf_Pfmin1.xy * Pf_Pfmin1.xy * Pf_Pfmin1.xy * (Pf_Pfmin1.xy * (Pf_Pfmin1.xy * 6.0 - 15.0) + 10.0);\n  vec4 blend2 = vec4(blend, vec2(1.0 - blend));\n  return dot(grad_results, blend2.zxzx * blend2.wwyy);\n}\n\nvoid main() {\n  float perc = float(gl_InstanceID) / uCount;\n  float x = aPoint.x;\n  float pixel = 1.0 / max(uResolution.x, uResolution.y);\n  float splitPoint = uSplit + perc * uFray;\n  float amplitudeNormal = smoothstep(splitPoint, max(0.7, splitPoint + 0.2), x);\n  float finalAmplitude = amplitudeNormal * 0.5 * uAmplitude * (1.0 + (uMouse.y - 0.5) * 0.2);\n  float timeScaled = uTime / 10.0 + (uMouse.x - 0.5);\n  float blur = smoothstep(splitPoint, splitPoint + 0.05, x) * perc;\n  float xnoise = mix(\n    Perlin2D(vec2(timeScaled * 2.5 + uSeed, (x * uWaves + perc) * 2.5)),\n    Perlin2D(vec2(timeScaled * 3.5 + uSeed, (x * uWaves + timeScaled) * 3.5)) / 1.5,\n    x * 0.3\n  );\n  float y = 0.5 + (perc - 0.5) * uDistance + xnoise / 2.0 * finalAmplitude;\n  vec2 local = vec2((x - 0.5) * uFrame.x, (y - 0.5) * uFrame.y);\n  if (uPart.z > 0.0) {\n    vec2 delta = local - uPart.xy;\n    float reach = uPart.w;\n    float pull = exp(-dot(delta, delta) / (reach * reach));\n    local.y += delta.y * pull * uPart.z;\n  }\n  float width = 7.0 * uThickness * pixel * (1.0 - perc);\n  float band = (width / 2.0 + 10.0 * uSoftness * pixel * blur) * uFrame.y;\n  float draw = max(band, 1.0);\n  local.y += aPoint.y * draw;\n  vec2 turned = vec2(local.x * uTurn.x - local.y * uTurn.y, local.x * uTurn.y + local.y * uTurn.x);\n  gl_Position = vec4(turned / (uResolution * 0.5), 0.0, 1.0);\n  vEdge = aPoint.y * draw;\n  vBand = band;\n  vDraw = draw;\n  vAlpha = 1.0 - smoothstep(0.0, 1.0, pow(perc, 0.3)) * uTaper;\n  vIndex = perc;\n}", U = "#version 300 es\nprecision highp float;\nin float vEdge;\nin float vBand;\nin float vDraw;\nin float vAlpha;\nin float vIndex;\nuniform vec3 uColor;\nuniform vec3 uAccent;\nout vec4 outColor;\nvoid main() {\n  float coverage = (1.0 - smoothstep(0.0, vDraw, abs(vEdge))) * (vBand / vDraw) * vAlpha;\n  outColor = vec4(mix(uColor, uAccent, vIndex) * coverage, coverage);\n}", W = "#version 300 es\nin vec2 aPosition;\nout vec2 vUv;\nvoid main() {\n  vUv = aPosition * 0.5 + 0.5;\n  gl_Position = vec4(aPosition, 0.0, 1.0);\n}", ee = "#version 300 es\nprecision highp float;\nin vec2 vUv;\nuniform sampler2D uLines;\nuniform vec2 uResolution;\nuniform float uFade;\nuniform float uOpacity;\nuniform float uCurve;\nout vec4 outColor;\n\nfloat smootherstep(float edge, float x) {\n  float t = clamp(x / edge, 0.0, 1.0);\n  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);\n}\n\nvoid main() {\n  vec4 lines = texture(uLines, vUv);\n  float alpha = lines.a;\n  vec3 color = alpha > 0.0001 ? lines.rgb / alpha : vec3(0.0);\n  float mask = uOpacity;\n  if (uFade > 0.0) {\n    vec2 px = vUv * uResolution;\n    float edge = uFade * min(uResolution.x, uResolution.y) * 0.5;\n    mask *= smootherstep(edge, px.x) * smootherstep(edge, uResolution.x - px.x);\n    mask *= smootherstep(edge, px.y) * smootherstep(edge, uResolution.y - px.y);\n  }\n  outColor = vec4(color * pow(alpha, uCurve), alpha) * mask;\n}", te = 1920, G = /*#__PURE__*/ k(/* @__PURE__ */ i({
 	name: "HBitsThreads",
 	__name: "HBitsThreads",
 	props: {
@@ -1556,7 +1557,7 @@ void main() {
 				stencil: !1
 			});
 			if (!e || !t || !n) return;
-			let r = s(n, ee, H), a = s(n, U, te);
+			let r = s(n, H, U), a = s(n, W, ee);
 			if (!r || !a) return;
 			let o = c(n, r, [
 				"uTime",
@@ -1659,7 +1660,7 @@ void main() {
 				}
 				n.bindBuffer(n.ARRAY_BUFFER, d), n.bufferData(n.ARRAY_BUFFER, t, n.STATIC_DRAW);
 			}, P = () => {
-				let r = Math.max(1, e.clientWidth), a = Math.max(1, e.clientHeight), o = Math.min(window.devicePixelRatio || 1, 2), s = Math.max(r, a) * o, c = s > ne ? o * ne / s : o;
+				let r = Math.max(1, e.clientWidth), a = Math.max(1, e.clientHeight), o = Math.min(window.devicePixelRatio || 1, 2), s = Math.max(r, a) * o, c = s > te ? o * te / s : o;
 				t.width = Math.max(1, Math.round(r * c)), t.height = Math.max(1, Math.round(a * c)), E.width = r, E.height = a, n.bindTexture(n.TEXTURE_2D, x), n.texImage2D(n.TEXTURE_2D, 0, n.RGBA, t.width, t.height, 0, n.RGBA, n.UNSIGNED_BYTE, null), n.bindFramebuffer(n.FRAMEBUFFER, S), n.framebufferTexture2D(n.FRAMEBUFFER, n.COLOR_ATTACHMENT0, n.TEXTURE_2D, x, 0), n.bindFramebuffer(n.FRAMEBUFFER, null), N(i(Math.round(r / 3), 96, 640)), F();
 			}, F = () => {
 				let e = y.value;
@@ -1689,13 +1690,13 @@ void main() {
 				O = 0, L();
 			}, V = new ResizeObserver(P);
 			V.observe(e);
-			let W = new IntersectionObserver((e) => {
-				k = e.some((e) => e.isIntersecting), k && (O = 0, L());
+			let G = new IntersectionObserver((e) => {
+				(k = e.some((e) => e.isIntersecting)) && (O = 0, L());
 			});
-			W.observe(e), window.addEventListener("pointermove", R, { passive: !0 }), document.documentElement.addEventListener("pointerleave", z), document.addEventListener("visibilitychange", B), P(), _ = () => {
+			G.observe(e), window.addEventListener("pointermove", R, { passive: !0 }), document.documentElement.addEventListener("pointerleave", z), document.addEventListener("visibilitychange", B), P(), _ = () => {
 				D || F(), L();
 			}, v = () => {
-				A = !1, cancelAnimationFrame(D), _ = null, V.disconnect(), W.disconnect(), window.removeEventListener("pointermove", R), document.documentElement.removeEventListener("pointerleave", z), document.removeEventListener("visibilitychange", B), n.deleteFramebuffer(S), n.deleteTexture(x), n.deleteBuffer(d), n.deleteBuffer(g), n.deleteVertexArray(u), n.deleteVertexArray(p), n.deleteProgram(r), n.deleteProgram(a);
+				A = !1, cancelAnimationFrame(D), _ = null, V.disconnect(), G.disconnect(), window.removeEventListener("pointermove", R), document.documentElement.removeEventListener("pointerleave", z), document.removeEventListener("visibilitychange", B), n.deleteFramebuffer(S), n.deleteTexture(x), n.deleteBuffer(d), n.deleteBuffer(g), n.deleteVertexArray(u), n.deleteVertexArray(p), n.deleteProgram(r), n.deleteProgram(a);
 			};
 		}), u(() => {
 			v?.(), v = null;
@@ -1710,7 +1711,7 @@ void main() {
 			"aria-hidden": "true"
 		}, null, 512)], 2));
 	}
-}), [["__scopeId", "data-v-193aa158"]]), G = { particles: {
+}), [["__scopeId", "data-v-193aa158"]]), K = { particles: {
 	number: {
 		density: {
 			enable: !0,
@@ -1733,7 +1734,7 @@ void main() {
 	},
 	size: { value: 1 },
 	shape: { type: "circle" }
-} }, K = ["id"], q = /* @__PURE__ */ i({
+} }, q = ["id"], J = /* @__PURE__ */ i({
 	name: "HParticles",
 	__name: "HParticles",
 	setup(e) {
@@ -1742,7 +1743,7 @@ void main() {
 		}, o = async () => {
 			r?.destroy(), r = await S.load({
 				id: n.value,
-				options: G
+				options: K
 			});
 		}, c = async () => {
 			r?.destroy();
@@ -1753,7 +1754,7 @@ void main() {
 			o();
 		}), u(() => {
 			c();
-		}), (e, r) => (d(), t("div", { id: n.value }, [p(e.$slots, "default")], 8, K));
+		}), (e, r) => (d(), t("div", { id: n.value }, [p(e.$slots, "default")], 8, q));
 	}
 });
 A.install = (e) => {
@@ -1762,25 +1763,25 @@ A.install = (e) => {
 	e.component(R.name, R);
 }, V.install = (e) => {
 	e.component(V.name, V);
-}, W.install = (e) => {
-	e.component(W.name, W);
-}, q.install = (e) => {
-	e.component(q.name, q);
+}, G.install = (e) => {
+	e.component(G.name, G);
+}, J.install = (e) => {
+	e.component(J.name, J);
 };
 // src/HSignIn/HSignInCornerBottom.vue?vue&type=script&setup=true&lang.ts
-var J = {
+var Y = {
 	version: "1.1",
 	xmlns: "http://www.w3.org/2000/svg",
 	"xmlns:xlink": "http://www.w3.org/1999/xlink",
 	height: "896",
 	width: "967.8852157128662"
-}, Y = {
+}, X = {
 	id: "linearGradient-3",
 	x1: "0.5",
 	y1: "0",
 	x2: "0.5",
 	y2: "1"
-}, X = ["stop-color"], re = ["stop-color"], Z = /* @__PURE__ */ i({
+}, ne = ["stop-color"], re = ["stop-color"], Z = /* @__PURE__ */ i({
 	name: "HSignInCornerBottom",
 	__name: "HSignInCornerBottom",
 	props: {
@@ -1788,16 +1789,16 @@ var J = {
 		endColor: {}
 	},
 	setup(e) {
-		return (r, i) => (d(), t("svg", J, [n("defs", null, [i[0] ||= n("path", {
+		return (r, i) => (d(), t("svg", Y, [n("defs", null, [i[0] ||= n("path", {
 			id: "path-2",
 			opacity: "1",
 			"fill-rule": "evenodd",
 			d: "M896,448 C1142.6325445712241,465.5747656464056 695.2579309733121,896 448,896\n			C200.74206902668806,896 5.684341886080802e-14,695.2579309733121 0,448.0000000000001 C0,200.74206902668806\n			200.74206902668791,5.684341886080802e-14 447.99999999999994,0 C695.2579309733121,0 475,418 896,448Z"
-		}, null, -1), n("linearGradient", Y, [n("stop", {
+		}, null, -1), n("linearGradient", X, [n("stop", {
 			offset: "0",
 			"stop-color": e.startColor,
 			"stop-opacity": "1"
-		}, null, 8, X), n("stop", {
+		}, null, 8, ne), n("stop", {
 			offset: "1",
 			"stop-color": e.endColor,
 			"stop-opacity": "1"
@@ -1873,10 +1874,10 @@ var de = [
 	A,
 	R,
 	V,
-	W,
-	q,
+	G,
+	J,
 	Q
 ], $ = { install: (e) => {
 	de.map((t) => t.install(e));
 } };
-export { A as HBitsGalaxy, R as HBitsGhostFibers, V as HBitsPrismaticBurst, W as HBitsThreads, q as HParticles, Q as HSignInBackground, $ as default };
+export { A as HBitsGalaxy, R as HBitsGhostFibers, V as HBitsPrismaticBurst, G as HBitsThreads, J as HParticles, Q as HSignInBackground, $ as default };

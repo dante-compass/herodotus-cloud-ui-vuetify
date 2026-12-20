@@ -16,8 +16,13 @@ export default function useSystemElement(
     return item.meta?.title as string;
   };
 
-  const getIcon = (item: RouteRecordRaw): string => {
-    return item.meta?.icon as string;
+  const getIcon = (item: RouteRecordRaw): Record<string, string> => {
+    const unactivatedIcon = item.meta?.icon as string;
+    const activatedIcon = item.meta?.activatedIcon as string;
+    return {
+      unactivatedIcon: unactivatedIcon,
+      activatedIcon: activatedIcon ? activatedIcon : unactivatedIcon,
+    };
   };
 
   /**
@@ -51,6 +56,7 @@ export default function useSystemElement(
       icon: item.meta.icon,
       title: item.meta.title,
       ...(item.meta.sort && { sort: item.meta.sort }),
+      ...(item.meta.activatedIcon && { activatedIcon: item.meta.activatedIcon }),
       ...(item.meta.isHaveChild && { isHaveChild: item.meta.isHaveChild }),
       ...(item.meta.isNotKeepAlive && { isNotKeepAlive: item.meta.isNotKeepAlive }),
       ...(item.meta.isHideAllChild && { isHideAllChild: item.meta.isHideAllChild }),
@@ -62,17 +68,21 @@ export default function useSystemElement(
   };
 
   const convertToMenuLeaf = (item: RouteRecordRaw): MenuItem => {
+    const icon = getIcon(item);
     return {
       title: getTitle(item),
-      prependIcon: getIcon(item),
+      unactivatedIcon: icon.unactivatedIcon,
+      activatedIcon: icon.activatedIcon,
       to: { name: item.name, path: item.path },
     } as MenuItem;
   };
 
   const convertToMenuNode = (item: RouteRecordRaw): MenuItem => {
+    const icon = getIcon(item);
     return {
       title: getTitle(item),
-      prependIcon: getIcon(item),
+      unactivatedIcon: icon.unactivatedIcon,
+      activatedIcon: icon.activatedIcon,
       children: [],
     } as MenuItem;
   };
