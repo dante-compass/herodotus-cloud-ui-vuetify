@@ -1,10 +1,10 @@
-import { defineStore } from "pinia";
+import { defineStore } from 'pinia';
 
-import type { RouteLocationNormalizedLoadedGeneric, Tab, TabName } from "@/declarations";
+import type { RouteLocationNormalizedLoadedGeneric, Tab, TabName } from '@/declarations';
 
-import { findIndex, remove } from "lodash-es";
-import { RouterUtilities, OptionsUtilities } from "../utilities";
-import { useElementStore } from "./element";
+import { findIndex, remove } from 'lodash-es';
+import { RouterUtilities, OptionsUtilities } from '../utilities';
+import { useElementStore } from './element';
 
 /**
  * TabView 目前完全基于 Quasar 的 QRouteTab 进行构建。
@@ -16,11 +16,11 @@ import { useElementStore } from "./element";
  * 思考下来发现这个逻辑也符合常理，因为界面上还是始终要留一个Tab才好。
  */
 
-export const useTabsViewStore = defineStore("TabsView", {
+export const useTabsViewStore = defineStore('TabsView', {
   state: () => ({
     tabs: [] as Array<Tab>,
     activatedTab: {} as Tab,
-    activatedTabName: "" as TabName,
+    activatedTabName: '' as TabName,
   }),
 
   getters: {
@@ -145,7 +145,7 @@ export const useTabsViewStore = defineStore("TabsView", {
 
     deleteTabByName(name: string) {
       if (name) {
-        this.closeTab({ name: name, path: "", meta: {} });
+        this.closeTab({ name: name, path: '', meta: {} });
       }
     },
 
