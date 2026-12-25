@@ -22,7 +22,7 @@
 
     <template #item.clientType="{ value }">
       <v-chip v-if="value" density="compact" rounded="lg" color="teal" label>
-        {{ getDictionaryItemDisplay("ClientType", value) }}
+        {{ getDictionaryItemDisplay('ClientType', value) }}
       </v-chip>
     </template>
 
@@ -32,12 +32,16 @@
 
     <template #item.menuScenario="{ value }">
       <v-chip v-if="value" density="compact" rounded="lg" color="cyan" label>
-        {{ getDictionaryItemDisplay("MenuScenario", value) }}
+        {{ getDictionaryItemDisplay('MenuScenario', value) }}
       </v-chip>
     </template>
 
     <template #item.icon="{ item }">
       <h-action-button :icon="item.icon" :tooltip="item.icon"></h-action-button>
+    </template>
+
+    <template #item.activatedIcon="{ item }">
+      <h-action-button :icon="item.activatedIcon" :tooltip="item.activatedIcon"></h-action-button>
     </template>
 
     <template #item.isHaveChild="{ item }">
@@ -69,38 +73,39 @@
 </template>
 
 <script setup lang="ts">
-import type { SysElementEntity, SysElementConditions, SysElementProps } from "@herodotus/api";
-import type { VDataTableHeaders } from "@/composables/declarations";
+import type { SysElementEntity, SysElementConditions, SysElementProps } from '@herodotus/api';
+import type { VDataTableHeaders } from '@/composables/declarations';
 
-import { useTable, useDictionary, useDateTime } from "@/composables/hooks";
-import { API, PAGE_NAME } from "@/configurations";
+import { useTable, useDictionary, useDateTime } from '@/composables/hooks';
+import { API, PAGE_NAME } from '@/configurations';
 
-import Search from "./Search.vue";
+import Search from './Search.vue';
 
 defineOptions({ name: PAGE_NAME.SYS_ELEMENT, components: { Search } });
 
 const headers = ref([
-  { key: "title", align: "center", title: "标题" },
-  { key: "name", align: "center", title: "组件名称" },
-  { key: "path", align: "center", title: "请求路径" },
-  { key: "clientType", align: "center", title: "客户端类型" },
-  { key: "menuScenario", align: "center", title: "菜单场景" },
-  { key: "icon", align: "center", title: "图标" },
-  { key: "isHaveChild", align: "center", title: "有子节点" },
-  { key: "isHideAllChild", align: "center", title: "隐藏下级节点" },
-  { key: "isDetailContent", align: "center", title: "三级路由" },
-  { key: "isNotKeepAlive", align: "center", title: "不缓存" },
-  { key: "isIgnoreAuth", align: "center", title: "忽略认证" },
-  { key: "updateBy", align: "center", title: "最后修改人" },
-  { key: "updateTime", align: "center", title: "修改时间", value: (item) => defaultFormat(item.updateTime) },
-  { key: "reserved", align: "center", title: "保留数据" },
-  { key: "status", align: "center", title: "状态" },
-  { key: "actions", align: "center", title: "操作" },
+  { key: 'title', align: 'center', title: '标题' },
+  { key: 'name', align: 'center', title: '组件名称' },
+  { key: 'path', align: 'center', title: '请求路径' },
+  { key: 'clientType', align: 'center', title: '客户端类型' },
+  { key: 'menuScenario', align: 'center', title: '菜单场景' },
+  { key: 'icon', align: 'center', title: '图标' },
+  { key: 'activatedIcon', align: 'center', title: '激活图标' },
+  { key: 'isHaveChild', align: 'center', title: '有子节点' },
+  { key: 'isHideAllChild', align: 'center', title: '隐藏下级节点' },
+  { key: 'isDetailContent', align: 'center', title: '三级路由' },
+  { key: 'isNotKeepAlive', align: 'center', title: '不缓存' },
+  { key: 'isIgnoreAuth', align: 'center', title: '忽略认证' },
+  { key: 'updateBy', align: 'center', title: '最后修改人' },
+  { key: 'updateTime', align: 'center', title: '修改时间', value: (item) => defaultFormat(item.updateTime) },
+  { key: 'reserved', align: 'center', title: '保留数据' },
+  { key: 'status', align: 'center', title: '状态' },
+  { key: 'actions', align: 'center', title: '操作' },
 ]) as Ref<Array<VDataTableHeaders>>;
 
-const rowKey: SysElementProps = "elementId";
+const rowKey: SysElementProps = 'elementId';
 
-const { getDictionaryItemDisplay } = useDictionary("ClientType", "ElementCategory", "MenuScenario");
+const { getDictionaryItemDisplay } = useDictionary('ClientType', 'ElementCategory', 'MenuScenario');
 
 const { defaultFormat } = useDateTime();
 const {
@@ -120,7 +125,7 @@ const {
   API.core.sysElement(),
   PAGE_NAME.SYS_ELEMENT,
   false,
-  ["path"],
-  "ASC",
+  ['path'],
+  'ASC',
 );
 </script>

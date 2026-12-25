@@ -1,26 +1,36 @@
 <template>
   <v-list
-    v-model:activated="active"
+    v-model:activated="activated"
+    v-model:opened="opened"
     :lines="false"
     :items="items"
+    density="comfortable"
     active-strategy="single-leaf"
     open-strategy="multiple"
     select-strategy="classic"
-    item-props
     activatable
+    item-props
+    return-object
     border
     mandatory
     slim
     nav
-    density="comfortable"
     active-class="active_item_border"
     class="pa-0"
   >
-    <template #header="{ props }">
-      <v-list-item v-bind="props" class="rounded-e-xl"></v-list-item>
+    <template #header="{ props: { activatedIcon, unactivatedIcon, ...originalProps } }">
+      <v-list-item v-bind="originalProps" class="rounded-e-xl">
+        <template #prepend="{ isOpen }">
+          <v-icon :icon="isOpen ? activatedIcon : unactivatedIcon"></v-icon>
+        </template>
+      </v-list-item>
     </template>
-    <template #item="{ props }">
-      <v-list-item v-bind="props" class="rounded-e-xl rounded-s-0"></v-list-item>
+    <template #item="{ props: { activatedIcon, unactivatedIcon, ...originalProps } }">
+      <v-list-item v-bind="originalProps" class="rounded-e-xl rounded-s-0">
+        <template #prepend="{ isActive }">
+          <v-icon :icon="isActive ? activatedIcon : unactivatedIcon"></v-icon>
+        </template>
+      </v-list-item>
     </template>
 
     <template #subheader="{ props: subheaderProps }">
@@ -34,9 +44,9 @@
 </template>
 
 <script setup lang="ts">
-import type { MenuItem } from "@herodotus/framework";
+import type { MenuItem } from '@herodotus/framework';
 
-defineOptions({ name: "LayoutMenu" });
+defineOptions({ name: 'LayoutMenu' });
 
 interface Props {
   items: MenuItem[];
@@ -44,12 +54,12 @@ interface Props {
 
 defineProps<Props>();
 
-const active = ref([]);
+const opened = ref([]);
+const activated = ref([]);
 </script>
 
 <style lang="scss" scoped>
 .active_item_border {
-  border-left: 4px solid rgb(var(--v-theme-on-surface-variant));
-  border-left-color: currentColor;
+  box-shadow: inset 4px 0 0 0 currentColor;
 }
 </style>

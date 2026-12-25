@@ -3,6 +3,7 @@ import type { Tree, Entity } from '../application';
 export interface ElementRouteMeta {
   title: string;
   icon: string;
+  activatedIcon?: string;
   sort: number;
   isHaveChild?: boolean;
   isNotKeepAlive?: boolean;

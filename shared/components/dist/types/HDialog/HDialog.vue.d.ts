@@ -5,23 +5,21 @@ interface Props {
     maxWidth?: string | number;
     confirmLabel?: string;
 }
-type __VLS_Props = Props;
 type __VLS_ModelProps = {
     modelValue: boolean;
 };
-type __VLS_PublicProps = __VLS_Props & __VLS_ModelProps;
 declare const __VLS_template: () => {
     __VLS_Slots: {
         default?: (props: {}) => any;
     };
 };
 type __VLS_Slots = ReturnType<typeof __VLS_template>['__VLS_Slots'];
-declare const __VLS_base: import('vue').DefineComponent<__VLS_PublicProps, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
+declare const __VLS_base: import('vue').DefineComponent<Props & __VLS_ModelProps, {}, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {
     "update:modelValue": (value: boolean) => any;
     close: () => any;
     cancel: () => any;
     confirm: () => any;
-}, string, import('vue').PublicProps, Readonly<__VLS_PublicProps> & Readonly<{
+}, string, import('vue').PublicProps, Readonly<Props & __VLS_ModelProps> & Readonly<{
     "onUpdate:modelValue"?: ((value: boolean) => any) | undefined;
     onClose?: (() => any) | undefined;
     onCancel?: (() => any) | undefined;

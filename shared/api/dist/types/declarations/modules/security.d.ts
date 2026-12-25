@@ -15,6 +15,7 @@ export interface SysElementEntity extends AbstractSysEntity {
     redirect: string;
     type: string;
     icon: string;
+    activatedIcon: string;
     isHaveChild: boolean;
     isNotKeepAlive: boolean;
     isHideAllChild: boolean;

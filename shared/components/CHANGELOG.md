@@ -1,5 +1,21 @@
 # @herodotus/components
 
+## 3.2.2
+
+### Patch Changes
+
+- 版本发布
+- Updated dependencies
+  - @herodotus/core@3.2.2
+
+## 3.2.1
+
+### Patch Changes
+
+- [新增] 增加激活状态 Icon 配置和管理，增加前端菜单及 Tab 展开和选中 Icon 切换效果
+- Updated dependencies
+  - @herodotus/core@3.2.1
+
 ## 3.2.0
 
 ### Minor Changes

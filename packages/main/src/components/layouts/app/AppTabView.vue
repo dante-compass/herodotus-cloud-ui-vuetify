@@ -9,10 +9,12 @@
           :value="tab.name"
           class="font-weight-bold"
           :text="getTitle(tab)"
-          :prepend-icon="getIcon(tab)"
           :to="tab.path"
           exact
         >
+          <template #prepend>
+            <v-icon :icon="getIcon(tab)" />
+          </template>
           <template #append>
             <v-icon v-if="isNotLastTab(i)" icon="mdi-close-circle" end @click="onCloseTab(tab)" />
             <v-icon v-else icon="mdi-lock" />
@@ -121,7 +123,14 @@ const onCloseRightTabs = () => {
 };
 
 const getIcon = (tab: Tab): string => {
-  return tab.meta.icon as string;
+  const unactivatedIcon = tab.meta.icon as string;
+  const activatedIcon = tab.meta.activatedIcon as string;
+  if (current.value == tab.name) {
+    if (activatedIcon) {
+      return activatedIcon;
+    }
+  }
+  return unactivatedIcon;
 };
 
 const getTitle = (tab: Tab): string => {
@@ -129,6 +138,8 @@ const getTitle = (tab: Tab): string => {
 };
 
 const onRefresh = () => {
-  refreshTab && refreshTab();
+  if (refreshTab) {
+    refreshTab();
+  }
 };
 </script>

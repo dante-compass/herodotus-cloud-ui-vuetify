@@ -6,9 +6,9 @@ import type {
   RouteRecordNameGeneric,
   RouteLocationAsRelativeGeneric,
   RouteLocationAsPathGeneric,
-} from "vue-router";
+} from 'vue-router';
 
-import type { OperationEnum } from "@herodotus/core";
+import type { OperationEnum } from '@herodotus/core';
 
 export interface RouterOptions {
   instance: Router;
@@ -28,7 +28,7 @@ export interface RouterOptions {
  */
 export interface TabMeta extends Record<PropertyKey, unknown> {}
 
-export interface Tab extends Pick<MatcherLocation, "name" | "path"> {
+export interface Tab extends Pick<MatcherLocation, 'name' | 'path'> {
   meta: TabMeta;
 }
 
@@ -56,12 +56,13 @@ export interface PushParam {
 export type RoutePushParam = Record<string, PushParam>;
 
 export type ModuleNamespace = Record<string, any> & {
-  [Symbol.toStringTag]: "Module";
+  [Symbol.toStringTag]: 'Module';
 };
 
 export interface MenuItem {
   title: string;
-  prependIcon: string;
+  unactivatedIcon: string;
+  activatedIcon?: string;
   to?: string | RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric;
   value?: string;
   children?: MenuItem[];
@@ -74,4 +75,4 @@ export interface ElementMeta {
   testingMenus: MenuItem[];
 }
 
-export type { RouteLocationNormalizedLoadedGeneric } from "vue-router";
+export type { RouteLocationNormalizedLoadedGeneric } from 'vue-router';

@@ -17,7 +17,7 @@ export interface RouterOptions {
  */
 export interface TabMeta extends Record<PropertyKey, unknown> {
 }
-export interface Tab extends Pick<MatcherLocation, "name" | "path"> {
+export interface Tab extends Pick<MatcherLocation, 'name' | 'path'> {
     meta: TabMeta;
 }
 export type TabName = RouteRecordNameGeneric | null | undefined;
@@ -41,11 +41,12 @@ export interface PushParam {
 }
 export type RoutePushParam = Record<string, PushParam>;
 export type ModuleNamespace = Record<string, any> & {
-    [Symbol.toStringTag]: "Module";
+    [Symbol.toStringTag]: 'Module';
 };
 export interface MenuItem {
     title: string;
-    prependIcon: string;
+    unactivatedIcon: string;
+    activatedIcon?: string;
     to?: string | RouteLocationAsRelativeGeneric | RouteLocationAsPathGeneric;
     value?: string;
     children?: MenuItem[];
