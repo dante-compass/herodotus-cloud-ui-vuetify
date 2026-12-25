@@ -1,7 +1,7 @@
-import e from "axios";
-import t from "qs";
-import { isEmpty as n, isFunction as r, merge as i, replace as a } from "lodash-es";
-import o from "moment";
+import o from "axios";
+import p from "qs";
+import { isEmpty as m, isFunction as _, merge as i, replace as a } from "lodash-es";
+import e from "moment";
 import "moment/dist/locale/zh-cn";
 import { generateFromString as s } from "generate-avatar";
 import { sm2 as c, sm4 as l } from "sm-crypto-v2";
@@ -10,38 +10,46 @@ import d from "sweetalert2";
 // src/enums/base.ts
 var f = /* @__PURE__ */ function(e) {
 	return e.DARK = "dark", e.LIGHT = "light", e.SYSTEM = "system", e;
-}({}), p = /* @__PURE__ */ function(e) {
+}({}), t = /* @__PURE__ */ function(e) {
 	return e[e.FORBIDDEN = 0] = "FORBIDDEN", e[e.ENABLE = 1] = "ENABLE", e[e.LOCKING = 2] = "LOCKING", e[e.EXPIRED = 3] = "EXPIRED", e;
-}({}), m = /* @__PURE__ */ function(e) {
+}({}), n = /* @__PURE__ */ function(e) {
 	return e.ALLOCATABLE = "Allocatable", e.AUTHORIZE = "Authorize", e.CREATE = "Create", e.CONTENT = "Content", e.EDIT = "Edit", e.FILE = "File", e.INFO = "Info", e.INVOKE = "Invoke", e.REVOCATION = "Revocation", e.SETUP = "Setup", e;
-}({}), h = /* @__PURE__ */ function(e) {
+}({}), 
+// src/enums/http.ts
+h = /* @__PURE__ */ function(e) {
 	return e.GET = "GET", e.POST = "POST", e.PUT = "PUT", e.DELETE = "DELETE", e.PATCH = "PATCH", e;
 }({}), g = /* @__PURE__ */ function(e) {
 	return e.NONE = "none", e.FORM_DATA = "form-data", e.FORM_URLENCODED = "x-www-form-urlencoded", e.TEXT = "text", e.JSON = "json", e.HTML = "html", e.XML = "xml", e;
-}({}), ee = /* @__PURE__ */ function(e) {
+}({}), 
+// src/enums/oauth2.ts
+r = /* @__PURE__ */ function(e) {
 	return e.BASIC = "Basic ", e.BEARER = "Bearer ", e;
-}({}), te = /* @__PURE__ */ function(e) {
+}({}), ee = /* @__PURE__ */ function(e) {
 	return e.AUTHORIZATION_CODE = "authorization_code", e.REFRESH_TOKEN = "refresh_token", e.CLIENT_CREDENTIALS = "client_credentials", e.PASSWORD = "password", e.SOCIAL_CREDENTIALS = "social_credentials", e.WEBAUTHN_CREDENTIALS = "webauthn_credentials", e.DEVICE_CODE = "urn:ietf:params:oauth:grant-type:device_code", e.JWT_BEARER = "urn:ietf:params:oauth:grant-type:jwt-bearer", e.TOKEN_EXCHANGE = "urn:ietf:params:oauth:grant-type:token-exchange", e;
-}({}), ne = /* @__PURE__ */ function(e) {
+}({}), te = /* @__PURE__ */ function(e) {
 	return e.CLIENT_SECRET_BASIC = "client_secret_basic", e.CLIENT_SECRET_POST = "client_secret_post", e.CLIENT_SECRET_JWT = "client_secret_jwt", e.PRIVATE_KEY_JWT = "private_key_jwt", e.NONE = "none", e.TLS_CLIENT_AUTH = "tls_client_auth", e.SELF_SIGNED_TLS_CLIENT_AUTH = "self_signed_tls_client_auth", e;
-}({}), re = /* @__PURE__ */ function(e) {
+}({}), ne = /* @__PURE__ */ function(e) {
 	return e.OPENID = "openid", e.EMAIL = "email", e.PROFILE = "profile", e.PHONE = "phone", e.ADDRESS = "address", e.ROLES = "roles", e.CLIENT_CREATE = "client.create", e.CLIENT_READ = "client.read", e;
-}({}), ie = typeof window < "u", _ = {
+}({}), 
+// src/constants/index.ts
+re = typeof window < "u", v = {
 	[g.FORM_DATA]: "multipart/form-data",
 	[g.FORM_URLENCODED]: "application/x-www-form-urlencoded",
 	[g.JSON]: "application/json",
 	[g.XML]: "application/xml"
-}, v = {
-	[g.FORM_DATA]: { "Content-Type": _[g.FORM_DATA] },
-	[g.FORM_URLENCODED]: { "Content-Type": _[g.FORM_URLENCODED] },
-	[g.JSON]: { "Content-Type": _[g.JSON] },
-	[g.XML]: { "Content-Type": _[g.XML] }
-}, y = /* @__PURE__ */ new Map(), ae = (e) => {
-	let n = "";
-	return e && (n = typeof e == "string" ? e : e instanceof URLSearchParams ? e.toString() : typeof e == "object" ? t.stringify(e, { sort: (e, t) => e.localeCompare(t) }) : String(e)), n;
-}, b = (e) => {
-	if (!n(e.params)) {
-		let t = ae(e.params);
+}, y = {
+	[g.FORM_DATA]: { "Content-Type": v[g.FORM_DATA] },
+	[g.FORM_URLENCODED]: { "Content-Type": v[g.FORM_URLENCODED] },
+	[g.JSON]: { "Content-Type": v[g.JSON] },
+	[g.XML]: { "Content-Type": v[g.XML] }
+}, 
+// src/lib/definitions/axios/canceler.ts
+b = /* @__PURE__ */ new Map(), ie = (e) => {
+	let t = "";
+	return e && (t = typeof e == "string" ? e : e instanceof URLSearchParams ? e.toString() : typeof e == "object" ? p.stringify(e, { sort: (e, t) => e.localeCompare(t) }) : String(e)), t;
+}, ae = (e) => {
+	if (!m(e.params)) {
+		let t = ie(e.params);
 		return [
 			e.method,
 			e.url,
@@ -50,29 +58,31 @@ var f = /* @__PURE__ */ function(e) {
 	}
 	return [e.method, e.url].join("|");
 }, oe = class {
-	addPending(t) {
-		this.removePending(t);
-		let n = b(t);
-		t.cancelToken = t.cancelToken || new e.CancelToken((e) => {
-			y.has(n) || y.set(n, e);
+	addPending(e) {
+		this.removePending(e);
+		let t = ae(e);
+		e.cancelToken = e.cancelToken || new o.CancelToken((e) => {
+			b.has(t) || b.set(t, e);
 		});
 	}
 	removeAllPending() {
-		y.forEach((e) => {
-			e && r(e) && e();
-		}), y.clear();
+		b.forEach((e) => {
+			e && _(e) && e();
+		}), b.clear();
 	}
 	removePending(e) {
-		let t = b(e);
-		if (y.has(t)) {
-			let e = y.get(t);
-			e && e(t), y.delete(t);
+		let t = ae(e);
+		if (b.has(t)) {
+			let e = b.get(t);
+			e && e(t), b.delete(t);
 		}
 	}
 	reset() {
-		y = /* @__PURE__ */ new Map();
+		b = /* @__PURE__ */ new Map();
 	}
-}, se = class {
+}, 
+// src/lib/definitions/axios/core.ts
+se = class {
 	axiosInstance;
 	defaultAxiosRequestConfig;
 	defaultRequestOptions;
@@ -80,8 +90,8 @@ var f = /* @__PURE__ */ function(e) {
 	constructor(e, t, n) {
 		this.defaultAxiosRequestConfig = e, this.defaultRequestOptions = n, this.axiosInstanceHooks = t, this.axiosInstance = this.createAxiosInstance(e), this.setupInterceptors();
 	}
-	createAxiosInstance(t) {
-		return e.create(t);
+	createAxiosInstance(e) {
+		return o.create(e);
 	}
 	getDefaultAxiosRequestConfig() {
 		return this.defaultAxiosRequestConfig;
@@ -106,46 +116,46 @@ var f = /* @__PURE__ */ function(e) {
 	}
 	mergeWithDefaultOptions(e) {
 		let t = this.getDefaultRequestOptions();
-		return n(e) ? t : i({}, t, e);
+		return m(e) ? t : i({}, t, e);
 	}
 	mergeWithDefaultConfig(e) {
-		let r = this.getDefaultAxiosRequestConfig(), a = i({}, r, { paramsSerializer: { serialize(e) {
-			return t.stringify(e, { arrayFormat: "brackets" });
+		let t = this.getDefaultAxiosRequestConfig(), n = i({}, t, { paramsSerializer: { serialize(e) {
+			return p.stringify(e, { arrayFormat: "brackets" });
 		} } });
-		return n(e) ? a : i({}, a, e);
+		return m(e) ? n : i({}, n, e);
 	}
 	createHttpHeaderPolicy(e) {
 		switch (e) {
 			case g.FORM_URLENCODED: return {
-				headers: v[g.FORM_URLENCODED],
-				dataConvert: (e) => t.stringify(e, { arrayFormat: "brackets" })
+				headers: y[g.FORM_URLENCODED],
+				dataConvert: (e) => p.stringify(e, { arrayFormat: "brackets" })
 			};
 			case g.FORM_DATA: return {
-				headers: v[g.FORM_DATA],
+				headers: y[g.FORM_DATA],
 				dataConvert: (e) => e
 			};
 			default: return {
-				headers: v[g.JSON],
+				headers: y[g.JSON],
 				dataConvert: (e) => JSON.stringify(e)
 			};
 		}
 	}
-	setupRequest(e, t, a) {
-		let { onRequestHook: o } = this.getAxiosInstanceHooks(), s = this.mergeWithDefaultOptions(a), c = this.mergeWithDefaultConfig(t);
-		o && r(o) && (c = o(c, s));
-		let l = this.createHttpHeaderPolicy(s.requestBody);
-		return c.headers ? c.headers = i(c.headers, l.headers) : c.headers = l.headers, n(c.data) || (c.data = l.dataConvert(c.data)), c.url = e, c.effectiveOptions = s, {
-			config: c,
-			options: s
+	setupRequest(e, t, n) {
+		let { onRequestHook: r } = this.getAxiosInstanceHooks(), a = this.mergeWithDefaultOptions(n), o = this.mergeWithDefaultConfig(t);
+		r && _(r) && (o = r(o, a));
+		let s = this.createHttpHeaderPolicy(a.requestBody);
+		return o.headers ? o.headers = i(o.headers, s.headers) : o.headers = s.headers, m(o.data) || (o.data = s.dataConvert(o.data)), o.url = e, o.effectiveOptions = a, {
+			config: o,
+			options: a
 		};
 	}
 	request(e, t) {
-		return new Promise((n, i) => {
-			let { onResponseErrorHook: a, onResponseSuccessHook: o } = this.getAxiosInstanceHooks();
+		return new Promise((n, r) => {
+			let { onResponseErrorHook: i, onResponseSuccessHook: a } = this.getAxiosInstanceHooks();
 			this.getAxiosInstance().request(e).then((e) => {
-				o && r(o) ? n(o(e, t)) : n(e);
+				a && _(a) ? n(a(e, t)) : n(e);
 			}).catch((e) => {
-				a && r(a) ? i(a(e, t)) : i(e);
+				i && _(i) ? r(i(e, t)) : r(e);
 			});
 		});
 	}
@@ -202,7 +212,9 @@ var f = /* @__PURE__ */ function(e) {
 			method: h.DELETE
 		}, r);
 	}
-}, ce = (e, t) => {
+}, 
+// src/lib/definitions/axios/response.ts
+ce = (e, t) => {
 	let n = {};
 	n = "statusText" in e ? e.data : e;
 	let r = {
@@ -212,9 +224,11 @@ var f = /* @__PURE__ */ function(e) {
 	};
 	return r.code = n && n.code ? n.code : 0, r.detail = n.error && n.error.detail ? n.error.detail : "", n.message ? r.message = n.message : n.error && n.error.message ? r.message = n.error.message : t && (r.message = t), r;
 }, le = (e) => {
-	let n = `rgba(${Math.round(Math.random() * 255)},${Math.round(Math.random() * 255)},${Math.round(Math.random() * 255)})`;
-	console.log("%c┍------------------------------------------------------------------------------------------┑", `color:${n};`), "config" in e ? (console.log("| 请求地址：", e.config.url), console.log("| 请求类型：", e.config.method ? e.config.method.toUpperCase() : ""), console.log("| 请求参数：", t.parse(e.config.params)), console.log("| 响应数据：", e.data)) : "status" in e ? console.log("| 响应数据：", e.data) : console.log("| 响应数据：", e), console.log("%c┕------------------------------------------------------------------------------------------┙", `color:${n};`);
-}, ue = (e) => e && "statusText" in e ? /^(2|3)\d{2}$/.test(String(e.status)) : !1, de = class {
+	let t = `rgba(${Math.round(Math.random() * 255)},${Math.round(Math.random() * 255)},${Math.round(Math.random() * 255)})`;
+	console.log("%c┍------------------------------------------------------------------------------------------┑", `color:${t};`), "config" in e ? (console.log("| 请求地址：", e.config.url), console.log("| 请求类型：", e.config.method ? e.config.method.toUpperCase() : ""), console.log("| 请求参数：", p.parse(e.config.params)), console.log("| 响应数据：", e.data)) : "status" in e ? console.log("| 响应数据：", e.data) : console.log("| 响应数据：", e), console.log("%c┕------------------------------------------------------------------------------------------┙", `color:${t};`);
+}, ue = (e) => e && "statusText" in e ? /^(2|3)\d{2}$/.test(String(e.status)) : !1, 
+// src/lib/definitions/config.ts
+de = class {
 	http = {};
 	project = "";
 	clientId = "";
@@ -289,7 +303,9 @@ var f = /* @__PURE__ */ function(e) {
 	getManage(e = !0) {
 		return this.processProxy(this.manageAddress, e);
 	}
-}, x = class {
+}, 
+// src/lib/definitions/crud.ts
+x = class {
 	config;
 	constructor(e) {
 		this.config = e;
@@ -317,7 +333,7 @@ var f = /* @__PURE__ */ function(e) {
 		return this.getConfig().getHttp().get(this.getBaseAddress(), e);
 	}
 	fetchByPage(e, t = {}) {
-		if (n(t)) return this.getConfig().getHttp().get(this.getBaseAddress(), e);
+		if (m(t)) return this.getConfig().getHttp().get(this.getBaseAddress(), e);
 		{
 			let n = Object.assign(e, t);
 			return this.getConfig().getHttp().get(this.getConditionAddress(), n);
@@ -340,7 +356,7 @@ var f = /* @__PURE__ */ function(e) {
 	}
 };
 // src/lib/utils/moment.ts
-o.locale("zh-cn");
+e.locale("zh-cn");
 var tt = class e {
 	static instance = new e();
 	constructor() {}
@@ -350,7 +366,9 @@ var tt = class e {
 	generate(e) {
 		return `data:image/svg+xml;utf8,${s(e)}`;
 	}
-}.getInstance(), nt = class e {
+}.getInstance(), 
+// src/lib/plugins/secure/crypto.ts
+nt = class e {
 	static instance = new e();
 	cipherMode = 1;
 	constructor() {}
@@ -404,11 +422,6 @@ function E(e, t, n = "") {
 	let r = S(e), i = t === void 0 ? "" : ` of length ${t}`, a = r ? `length=${e.length}` : `type=${typeof e}`, o = C(n) + "expected Uint8Array" + i + ", got " + a;
 	throw r ? RangeError(o) : TypeError(o);
 }
-function st(e) {
-	if (typeof e != "function" || typeof e.create != "function") throw TypeError("expected hash wrapped by utils.createHasher");
-	if (Object.prototype.hasOwnProperty.call(e, "tupleMode") && e.tupleMode) throw TypeError("expected a byte-stream hash");
-	if (w(e.outputLen), w(e.blockLen), e.outputLen < 1 || e.blockLen < 1) throw Error("hash blockLen / outputLen must be >= 1");
-}
 function D(e, t = !0) {
 	if (t !== !0 && t !== !1) throw TypeError("\"checkFinished\" expected boolean, got type=" + typeof t);
 	if (e.destroyed) throw Error("hash was destroyed");
@@ -425,13 +438,7 @@ function k(...e) {
 function A(e) {
 	return new DataView(e.buffer, e.byteOffset, e.byteLength);
 }
-var ct = typeof Uint8Array.from([]).toHex == "function" && typeof Uint8Array.fromHex == "function", lt = /* @__PURE__ */ Array.from({ length: 256 }, (e, t) => t.toString(16).padStart(2, "0"));
-function ut(e) {
-	if (E(e), ct) return e.toHex();
-	let t = [], n = "";
-	for (let r of e) t.push(lt[r]), t.length === 4096 && (n += t.join(""), t.length = 0);
-	return n + t.join("");
-}
+var st = typeof Uint8Array.from([]).toHex == "function" && typeof Uint8Array.fromHex == "function", ct = /* @__PURE__ */ Array.from({ length: 256 }, (e, t) => t.toString(16).padStart(2, "0"));
 function j(e) {
 	if (typeof e != "string") throw TypeError("string expected");
 	let t = new TextEncoder().encode(e);
@@ -441,15 +448,7 @@ function j(e) {
 		k(t);
 	}
 }
-function dt(e) {
-	let t;
-	try {
-		return t = new Uint8Array(T(e.outputLen)), e.digestInto(t), t;
-	} catch (n) {
-		throw t && k(t), e.destroy(), n;
-	}
-}
-function en(e, t, n, r = !1) {
+function lt(e, t, n, r = !1) {
 	let i = Uint8Array.prototype, a = Object.getPrototypeOf, o = ArrayBuffer.isView, s = Object.prototype.hasOwnProperty, c = Object.getOwnPropertyDescriptor(a(i), Symbol.toStringTag).get;
 	return Object.freeze(Object.assign((l, u) => r && u !== void 0 || !o(l) || a(l) !== i || c.call(l) !== "Uint8Array" || s.call(l, "length") || s.call(l, "buffer") || s.call(l, "byteOffset") || s.call(l, "byteLength") || l.length > t ? e(l, u) : n(l, l.length), e));
 }
@@ -466,26 +465,15 @@ function M(e, t) {
 		}
 	}, e, t);
 }
-function tn(e = 32) {
+function ut(e = 32) {
 	w(e, "bytesLength");
 	let t = typeof globalThis == "object" ? globalThis.crypto : null;
 	if (typeof t?.getRandomValues != "function") throw Error("crypto.getRandomValues must be defined");
 	if (e > 65536) throw RangeError(`"bytesLength" expected <= 65536, got ${e}`);
 	return t.getRandomValues(new Uint8Array(e));
 }
-var nn = (e) => ({ oid: Uint8Array.from([
-	6,
-	9,
-	96,
-	134,
-	72,
-	1,
-	101,
-	3,
-	4,
-	2,
-	e
-]) }), N = class {
+// ../../node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/hmac.js
+var N = class {
 	oHash;
 	iHash;
 	blockLen;
@@ -494,7 +482,11 @@ var nn = (e) => ({ oid: Uint8Array.from([
 	finished = !1;
 	destroyed = !1;
 	constructor(e, t) {
-		if (st(e), E(t, void 0, "key"), this.iHash = e.create(), typeof this.iHash.update != "function") throw Error("expected Hash instance");
+		if (function(e) {
+			if (typeof e != "function" || typeof e.create != "function") throw TypeError("expected hash wrapped by utils.createHasher");
+			if (Object.prototype.hasOwnProperty.call(e, "tupleMode") && e.tupleMode) throw TypeError("expected a byte-stream hash");
+			if (w(e.outputLen), w(e.blockLen), e.outputLen < 1 || e.blockLen < 1) throw Error("hash blockLen / outputLen must be >= 1");
+		}(e), E(t, void 0, "key"), this.iHash = e.create(), typeof this.iHash.update != "function") throw Error("expected Hash instance");
 		this.blockLen = this.iHash.blockLen, this.outputLen = this.iHash.outputLen;
 		let n = this.blockLen, r = new Uint8Array(n), i, a;
 		try {
@@ -526,7 +518,14 @@ var nn = (e) => ({ oid: Uint8Array.from([
 		this.iHash.digestInto(t), this.oHash.update(t), this.oHash.digestInto(t), this.destroy();
 	}
 	digest() {
-		return D(this), dt(this);
+		return D(this), function(e) {
+			let t;
+			try {
+				return t = new Uint8Array(T(e.outputLen)), e.digestInto(t), t;
+			} catch (n) {
+				throw t && k(t), e.destroy(), n;
+			}
+		}(this);
 	}
 	_cloneInto(e) {
 		let t = e;
@@ -549,13 +548,11 @@ var nn = (e) => ({ oid: Uint8Array.from([
 		}
 	}(new N(e, t), n));
 	return e.create = (e, t) => new N(e, t), e;
-})(), rn = (e) => e / 2 ** 32 | 0, an = (e) => e >>> 0;
-function on(e, t, n, r) {
-	let i = rn(n), a = an(n);
-	e.setUint32(t, r ? a : i, r), e.setUint32(t + 4, r ? i : a, r);
-}
+})(), 
+// ../../node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/_u64.js
+dt = (e) => e / 2 ** 32 | 0, en = (e) => e >>> 0, 
 // ../../node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/_md.js
-var F = class {
+F = class {
 	blockLen;
 	outputLen;
 	canXOF = !1;
@@ -590,7 +587,10 @@ var F = class {
 	digestInto(e) {
 		D(this), O(e, this), this.finished = !0;
 		let { buffer: t, view: n, blockLen: r, isLE: i } = this, { pos: a } = this;
-		t[a++] = 128, t.fill(0, a), this.padOffset > r - a && (this.process(n, 0), t.fill(0)), on(n, r - 8, this.length * 8, i), this.process(n, 0), this.roundClean();
+		t[a++] = 128, t.fill(0, a), this.padOffset > r - a && (this.process(n, 0), t.fill(0)), function(e, t, n, r) {
+			let i = dt(n), a = en(n);
+			e.setUint32(t, r ? a : i, r), e.setUint32(t + 4, r ? i : a, r);
+		}(n, r - 8, this.length * 8, i), this.process(n, 0), this.roundClean();
 		let o = this.outputLen, s = o / 4, c = this.get();
 		if (o % 4 || s > c.length) throw Error("invalid outputLen");
 		for (let t = 0, n = 0; t < s; t++, n += 4) {
@@ -625,11 +625,13 @@ function I(e, t, n) {
 	if (r !== n) throw Error("invalid SHA2 constants");
 	return e;
 }
-var L = /* @__PURE__ */ I(/* @__PURE__ */ new Uint32Array(8), Math.sqrt, -0x5a65adff), R = /* @__PURE__ */ I(/* @__PURE__ */ new Int32Array(64), Math.cbrt, -366505483), z = /* @__PURE__ */ new Int32Array(/* @__PURE__ */ new ArrayBuffer(64)), B = !1;
-function sn(e, t, n) {
+var L = /* @__PURE__ */ I(/* @__PURE__ */ new Uint32Array(8), Math.sqrt, -0x5a65adff), 
+// ../../node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/sha2.js
+R = /* @__PURE__ */ I(/* @__PURE__ */ new Int32Array(64), Math.cbrt, -366505483), z = /* @__PURE__ */ new Int32Array(/* @__PURE__ */ new ArrayBuffer(64)), B = !1;
+function tn(e, t, n) {
 	e[t] = n >>> 24, e[t + 1] = n >>> 16, e[t + 2] = n >>> 8, e[t + 3] = n;
 }
-var cn = /* @__PURE__ */ new Int32Array(8);
+var nn = /* @__PURE__ */ new Int32Array(8);
 function V(e, t) {
 	let n = e[0], r = e[1], i = e[2], a = e[3], o = e[4], s = e[5], c = e[6], l = e[7], u = 0, d = 0;
 	for (let e = 0; e < 64; e += 2) {
@@ -648,7 +650,7 @@ function V(e, t) {
 	}
 	e[0] = n + e[0] | 0, e[1] = r + e[1] | 0, e[2] = i + e[2] | 0, e[3] = a + e[3] | 0, e[4] = o + e[4] | 0, e[5] = s + e[5] | 0, e[6] = c + e[6] | 0, e[7] = l + e[7] | 0;
 }
-function ln(e, t, n, r, i, a) {
+function rn(e, t, n, r, i, a) {
 	a.set(n);
 	for (let n = 0;; n += 64) {
 		let r = Math.min(64, Math.max(0, t - n)), o = 0;
@@ -664,21 +666,10 @@ function ln(e, t, n, r, i, a) {
 		if (l && (i[15] = t * 8), V(a, i), l) break;
 	}
 	let o = new Uint8Array(r);
-	for (let e = 0; e < r; e += 4) sn(o, e, a[e >>> 2]);
+	for (let e = 0; e < r; e += 4) tn(o, e, a[e >>> 2]);
 	return o;
 }
-function un(e, t, n, r) {
-	let i = !B, a = i ? z : /* @__PURE__ */ new Int32Array(16), o = i ? cn : /* @__PURE__ */ new Int32Array(8);
-	i && (B = !0);
-	try {
-		return ln(e, t, n, r, a, o);
-	} finally {
-		for (let e = 0; e < 16; e++) a[e] = 0;
-		for (let e = 0; e < 8; e++) o[e] = 0;
-		i && (B = !1);
-	}
-}
-var dn = class extends F {
+var an = class extends F {
 	S;
 	constructor(e, t) {
 		super(64, e, 8, !1);
@@ -702,20 +693,44 @@ var dn = class extends F {
 		this.destroyed = !0, this.buffer.fill(0);
 		for (let e = 0; e < 8; e++) this.S[e] = 0;
 	}
-}, er = class extends dn {
+}, on = class extends an {
 	constructor() {
 		super(32, L);
 	}
 }, H = /* @__PURE__ */ function(e, t) {
 	let n = e.outputLen;
-	return en(e, 119, (e, r) => un(e, r, t, n));
-}(/* @__PURE__ */ M(() => new er(), /* @__PURE__ */ nn(1)), L), U = /* @__PURE__ */ Uint32Array.from([
+	return lt(e, 119, (e, r) => function(e, t, n, r) {
+		let i = !B, a = i ? z : /* @__PURE__ */ new Int32Array(16), o = i ? nn : /* @__PURE__ */ new Int32Array(8);
+		i && (B = !0);
+		try {
+			return rn(e, t, n, r, a, o);
+		} finally {
+			for (let e = 0; e < 16; e++) a[e] = 0;
+			for (let e = 0; e < 8; e++) o[e] = 0;
+			i && (B = !1);
+		}
+	}(e, r, t, n));
+}(/* @__PURE__ */ M(() => new on(), { oid: Uint8Array.from([
+	6,
+	9,
+	96,
+	134,
+	72,
+	1,
+	101,
+	3,
+	4,
+	2,
+	1
+]) }), L), 
+// ../../node_modules/.pnpm/@noble+hashes@2.5.1/node_modules/@noble/hashes/legacy.js
+U = /* @__PURE__ */ Uint32Array.from([
 	0x67452301,
 	0xefcdab89,
 	0x98badcfe,
 	271733878,
 	0xc3d2e1f0
-]), W = /* @__PURE__ */ new Int32Array(/* @__PURE__ */ new ArrayBuffer(64)), tr = class extends F {
+]), W = /* @__PURE__ */ new Int32Array(/* @__PURE__ */ new ArrayBuffer(64)), sn = class extends F {
 	A = U[0] | 0;
 	B = U[1] | 0;
 	C = U[2] | 0;
@@ -756,7 +771,7 @@ var dn = class extends F {
 	destroy() {
 		this.destroyed = !0, this.set(0, 0, 0, 0, 0), this.buffer.fill(0);
 	}
-}, nr = /* @__PURE__ */ M(() => new tr()), G = /* @__PURE__ */ new Int32Array([
+}, cn = /* @__PURE__ */ M(() => new sn()), G = /* @__PURE__ */ new Int32Array([
 	0xd76aa478,
 	0xe8c7b756,
 	606105819,
@@ -833,7 +848,7 @@ var dn = class extends F {
 }, Y = (e, t, n, r, i, a) => {
 	let o = (e + i | 0) + (n ^ (t | ~r)) | 0;
 	return t + (o << a | o >>> 32 - a) | 0;
-}, X = /* @__PURE__ */ U.slice(0, 4), Z = /* @__PURE__ */ new Int32Array(/* @__PURE__ */ new ArrayBuffer(64)), rr = class extends F {
+}, X = /* @__PURE__ */ U.slice(0, 4), Z = /* @__PURE__ */ new Int32Array(/* @__PURE__ */ new ArrayBuffer(64)), ln = class extends F {
 	A = X[0] | 0;
 	B = X[1] | 0;
 	C = X[2] | 0;
@@ -871,7 +886,7 @@ var dn = class extends F {
 	destroy() {
 		this.destroyed = !0, this.set(0, 0, 0, 0), this.buffer.fill(0);
 	}
-}, ir = /* @__PURE__ */ M(() => new rr()), ar = class e {
+}, un = /* @__PURE__ */ M(() => new ln()), dn = class e {
 	static instance = new e();
 	constructor() {}
 	static getInstance() {
@@ -881,16 +896,21 @@ var dn = class extends F {
 		let r = j(t), i = j(n), a;
 		switch (e) {
 			case "hmacsha1":
-				a = P(nr, r, i);
+				a = P(cn, r, i);
 				break;
 			case "hmacsha256":
 				a = P(H, r, i);
 				break;
-			default: a = P(ir, r, i);
+			default: a = P(un, r, i);
 		}
-		return ut(a);
+		return function(e) {
+			if (E(e), st) return e.toHex();
+			let t = [], n = "";
+			for (let r of e) t.push(ct[r]), t.length === 4096 && (n += t.join(""), t.length = 0);
+			return n + t.join("");
+		}(a);
 	}
-}.getInstance(), or = class e {
+}.getInstance(), er = class e {
 	static instance = new e();
 	constructor() {}
 	static getInstance() {
@@ -902,7 +922,7 @@ var dn = class extends F {
 		return t;
 	}
 	generateVerifier(e) {
-		let t = tn(e);
+		let t = ut(e);
 		return this.bytesToVerifierString(t);
 	}
 	generateChallenge(e) {
@@ -920,7 +940,9 @@ var dn = class extends F {
 	verifyChallenge(e, t) {
 		return this.generateChallenge(e) === t;
 	}
-}.getInstance(), sr = d.mixin({
+}.getInstance(), 
+// src/lib/plugins/message.ts
+tr = d.mixin({
 	toast: !0,
 	position: "top",
 	showConfirmButton: !1,
@@ -929,7 +951,7 @@ var dn = class extends F {
 	didOpen: (e) => {
 		e.addEventListener("mouseenter", d.stopTimer), e.addEventListener("mouseleave", d.resumeTimer);
 	}
-}), Q = (e) => e === f.SYSTEM ? "auto" : e, cr = class e {
+}), Q = (e) => e === f.SYSTEM ? "auto" : e, nr = class e {
 	static _instance = null;
 	static _initialized = !1;
 	theme;
@@ -1041,7 +1063,7 @@ var dn = class extends F {
 		this.theme = Q(e);
 	}
 	information(e, t) {
-		return sr.fire({
+		return tr.fire({
 			icon: t,
 			title: e,
 			theme: this.theme
@@ -1062,7 +1084,7 @@ var dn = class extends F {
 	question(e) {
 		return this.information(e, "question");
 	}
-}.initialize(f.LIGHT), lr = (e) => {
-	cr.setTheme(e), $.setTheme(e);
+}.initialize(f.LIGHT), rr = (e) => {
+	nr.setTheme(e), $.setTheme(e);
 };
-export { et as AbstractService, te as AuthorizationGrantTypeEnum, ee as AuthorizationTokenEnum, tt as AvatarUtils, se as Axios, re as BuildInScopeEnum, ne as ClientAuthenticationMethodEnum, v as ContentTypes, de as HttpConfig, h as HttpMethodEnum, ie as IN_BROWSER, _ as MediaTypes, m as OperationEnum, or as PKCE, g as RequestBodyEnum, it as SM2Utils, at as SM4Utils, x as Service, ar as SignatureUtils, p as StatusEnum, d as Swal, f as ThemeModeEnum, lr as changeSwalTheme, ue as isSuccess, le as logResponse, o as moment, cr as notify, ce as parseResponseStatus, $ as toast };
+export { et as AbstractService, ee as AuthorizationGrantTypeEnum, r as AuthorizationTokenEnum, tt as AvatarUtils, se as Axios, ne as BuildInScopeEnum, te as ClientAuthenticationMethodEnum, y as ContentTypes, de as HttpConfig, h as HttpMethodEnum, re as IN_BROWSER, v as MediaTypes, n as OperationEnum, er as PKCE, g as RequestBodyEnum, it as SM2Utils, at as SM4Utils, x as Service, dn as SignatureUtils, t as StatusEnum, d as Swal, f as ThemeModeEnum, rr as changeSwalTheme, ue as isSuccess, le as logResponse, e as moment, nr as notify, ce as parseResponseStatus, $ as toast };

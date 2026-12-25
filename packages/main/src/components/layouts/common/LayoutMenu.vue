@@ -19,7 +19,7 @@
     class="pa-0"
   >
     <template #header="{ props: { activatedIcon, unactivatedIcon, ...originalProps } }">
-      <v-list-item v-bind="originalProps" class="rounded-e-xl" prepend-icon="aa">
+      <v-list-item v-bind="originalProps" class="rounded-e-xl">
         <template #prepend="{ isOpen }">
           <v-icon :icon="isOpen ? activatedIcon : unactivatedIcon"></v-icon>
         </template>

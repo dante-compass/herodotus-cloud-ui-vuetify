@@ -1,6 +1,6 @@
 {
   "name": "@herodotus/framework",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "",
   "keywords": [],
   "author": "",
@@ -36,7 +36,7 @@
   "dependencies": {
     "@herodotus/core": "workspace:^",
     "colord": "^2.14.1",
-    "js-base64": "^3.9.10",
+    "js-base64": "^3.9.11",
     "jwt-decode": "^4.0.0"
   }
 }

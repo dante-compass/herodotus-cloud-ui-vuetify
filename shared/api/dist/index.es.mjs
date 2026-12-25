@@ -4,7 +4,9 @@ var i = /* @__PURE__ */ function(e) {
 	return e[e.OTHERS = 0] = "OTHERS", e[e.MAN = 1] = "MAN", e[e.WOMAN = 2] = "WOMAN", e;
 }({}), a = /* @__PURE__ */ function(e) {
 	return e[e.ANNOUNCEMENT = 0] = "ANNOUNCEMENT", e[e.DIALOGUE = 1] = "DIALOGUE", e;
-}({}), o = class t extends e {
+}({}), 
+// src/lib/modules/authorize.ts
+o = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -127,7 +129,9 @@ var i = /* @__PURE__ */ function(e) {
 	fetchByScopeCode(e) {
 		return this.getConfig().getHttp().get(this.getScopeCodePath(e));
 	}
-}, h = class t extends e {
+}, 
+// src/lib/modules/hr.ts
+h = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -196,7 +200,9 @@ var i = /* @__PURE__ */ function(e) {
 	getBaseAddress() {
 		return this.getConfig().getUpms() + "/";
 	}
-}, y = class t extends e {
+}, 
+// src/lib/modules/security.ts
+y = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -346,7 +352,9 @@ var i = /* @__PURE__ */ function(e) {
 	getBaseAddress() {
 		return this.getConfig().getUpms() + "/security/social/binding";
 	}
-}, O = class t extends e {
+}, 
+// src/lib/modules/workflow.ts
+O = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -371,7 +379,9 @@ var i = /* @__PURE__ */ function(e) {
 		let n = Object.assign(e, t);
 		return this.getConfig().getHttp().get(this.getCompletedTasksAddress(), n);
 	}
-}, k = class t extends e {
+}, 
+// src/lib/modules/manage.ts
+k = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -442,7 +452,9 @@ var i = /* @__PURE__ */ function(e) {
 	getBaseAddress() {
 		return this.getConfig().getManage() + "/manage/task/execution-history";
 	}
-}, N = class t extends e {
+}, 
+// src/lib/modules/message.ts
+N = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -505,7 +517,9 @@ var i = /* @__PURE__ */ function(e) {
 	fetchAllStat() {
 		return this.config.getHttp().get(this.getStatAddress());
 	}
-}, L = class e extends r {
+}, 
+// src/lib/oss.ts
+L = class e extends r {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -629,7 +643,9 @@ var i = /* @__PURE__ */ function(e) {
 	completeChunkUpload(e) {
 		return this.getConfig().getHttp().post(this.getCompleteMultipartUploadAddress(), e);
 	}
-}, B = class t extends e {
+}, 
+// src/lib/iot.ts
+B = class t extends e {
 	static instance;
 	constructor(e) {
 		super(e);
@@ -758,7 +774,9 @@ var i = /* @__PURE__ */ function(e) {
 	getBaseAddress() {
 		return this.getConfig().getIot() + "/iot/mqtt/account";
 	}
-}, Y = class e {
+}, 
+// src/lib/main.ts
+Y = class e {
 	static instance;
 	config = {};
 	constructor(e) {

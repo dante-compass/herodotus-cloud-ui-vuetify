@@ -1,14 +1,14 @@
-import { AuthorizationGrantTypeEnum as e, AuthorizationTokenEnum as t, ClientAuthenticationMethodEnum as n, RequestBodyEnum as r, SM2Utils as i, SM4Utils as a, Service as o, ThemeModeEnum as s, changeSwalTheme as c, moment as l, notify as u, toast as d } from "@herodotus/core";
+import { AuthorizationGrantTypeEnum as C, AuthorizationTokenEnum as T, ClientAuthenticationMethodEnum as E, RequestBodyEnum as D, SM2Utils as i, SM4Utils as a, Service as o, ThemeModeEnum as s, changeSwalTheme as c, moment as l, notify as u, toast as d } from "@herodotus/core";
 import { computed as f, ref as p, shallowRef as m, watch as h } from "vue";
-import { dropRight as g, endsWith as _, findIndex as v, has as y, isEmpty as b, join as x, merge as S, remove as C, split as w } from "lodash-es";
-import { watchDebounced as ee } from "@vueuse/core";
-import { useRoute as T } from "vue-router";
-import { defineStore as E } from "pinia";
-import { jwtDecode as te } from "jwt-decode";
-import { colord as D, extend as ne } from "colord";
-import re from "colord/plugins/mix";
-import { Base64 as ie } from "js-base64";
-import ae from "pinia-plugin-persistedstate";
+import { dropRight as g, endsWith as _, findIndex as v, has as y, isEmpty as b, join as ee, merge as x, remove as S, split as te } from "lodash-es";
+import { watchDebounced as ne } from "@vueuse/core";
+import { useRoute as re } from "vue-router";
+import { defineStore as e } from "pinia";
+import { jwtDecode as ie } from "jwt-decode";
+import { colord as w, extend as t } from "colord";
+import n from "colord/plugins/mix";
+import { Base64 as ae } from "js-base64";
+import r from "pinia-plugin-persistedstate";
 // src/declarations/enums.ts
 var O = /* @__PURE__ */ function(e) {
 	return e.DEFAULT = "defaults", e.CLASSIC = "classic", e.TRANSVERSE = "transverse", e.COLUMNS = "transverse", e;
@@ -24,7 +24,7 @@ var O = /* @__PURE__ */ function(e) {
 	return e.QUASAR = "Quasar", e.VUETIFY = "Vuetify", e;
 }({});
 // src/lib/hooks/useAutocomplete.ts
-function oe(e, t) {
+function P(e, t) {
 	let n = m(""), r = m(!1), i = p([]), a = {}, o = (e) => {
 		i.value = e;
 	}, s = () => {
@@ -43,7 +43,7 @@ function oe(e, t) {
 			l();
 		});
 	};
-	return ee(n, (e) => {
+	return ne(n, (e) => {
 		b(e) ? s() : d(e);
 	}, {
 		debounce: 1e3,
@@ -56,7 +56,7 @@ function oe(e, t) {
 	};
 }
 // src/lib/stores/application.ts
-var se = E("Application", {
+var F = e("Application", {
 	state: () => ({
 		leftDrawer: !0,
 		rightDrawer: !1,
@@ -82,21 +82,27 @@ var se = E("Application", {
 	}
 });
 // src/lib/utilities/color.ts
-ne([re]);
-var P = 2, F = 16, ce = 5, le = 5, I = 15, L = 5, R = 4;
-function z(e, t) {
+t([n]);
+var I = 2, L = 16, oe = 5, se = 5, ce = 15, R = 5, z = 4;
+function B(e, t) {
 	if (t === 6) return e;
-	let n = t < 6, r = D(e).toHsv(), i = n ? 6 - t : t - L - 1, a = {
-		h: V(r, i, n),
-		s: H(r, i, n),
+	let n = t < 6, r = w(e).toHsv(), i = n ? 6 - t : t - R - 1, a = {
+		h: function(e, t, n) {
+			let r;
+			return (r = e.h >= 60 && e.h <= 240 ? n ? e.h - I * t : e.h + I * t : n ? e.h + I * t : e.h - I * t) < 0 ? r += 360 : r >= 360 && (r -= 360), r;
+		}(r, i, n),
+		s: function(e, t, n) {
+			let r;
+			return (r = n ? e.s - L * t : t === z ? e.s + L : e.s + oe * t) > 100 && (r = 100), n && t === R && r > 10 && (r = 10), r < 6 && (r = 6), r;
+		}(r, i, n),
 		v: function(e, t, n) {
 			let r;
-			return (r = n ? e.v + le * t : e.v - I * t) > 100 && (r = 100), r;
+			return (r = n ? e.v + se * t : e.v - ce * t) > 100 && (r = 100), r;
 		}(r, i, n)
 	};
-	return D(a).toHex();
+	return w(a).toHex();
 }
-function B(e) {
+function V(e) {
 	return [
 		1,
 		2,
@@ -108,24 +114,16 @@ function B(e) {
 		8,
 		9,
 		10
-	].map((t) => z(e, t));
+	].map((t) => B(e, t));
 }
-function V(e, t, n) {
-	let r;
-	return (r = e.h >= 60 && e.h <= 240 ? n ? e.h - P * t : e.h + P * t : n ? e.h + P * t : e.h - P * t) < 0 ? r += 360 : r >= 360 && (r -= 360), r;
+function H(e, t) {
+	return w(e).alpha(t).toHex();
 }
-function H(e, t, n) {
-	let r;
-	return (r = n ? e.s - F * t : t === R ? e.s + F : e.s + ce * t) > 100 && (r = 100), n && t === L && r > 10 && (r = 10), r < 6 && (r = 6), r;
+function U(e, t, n) {
+	return w(e).mix(t, n).toHex();
 }
-function U(e, t) {
-	return D(e).alpha(t).toHex();
-}
-function W(e, t, n) {
-	return D(e).mix(t, n).toHex();
-}
-function ue(e) {
-	return D(e).isEqual("#ffffff");
+function W(e) {
+	return w(e).isEqual("#ffffff");
 }
 // src/lib/utilities/options.ts
 var G = class e {
@@ -176,7 +174,9 @@ var G = class e {
 	static getTenantId() {
 		return this.getInstance().getOptions().variables.tenantId;
 	}
-}, K = class e {
+}, 
+// src/lib/utilities/router.ts
+K = class e {
 	static _instance = null;
 	static _initialized = !1;
 	options;
@@ -239,8 +239,8 @@ var G = class e {
 		this.isRouterExist() ? this.to(this.options.path.signIn) : this.refresh();
 	}
 	getParent(e) {
-		let t = w(e, "/"), n = g(t);
-		return x(n, "/");
+		let t = te(e, "/"), n = g(t);
+		return ee(n, "/");
 	}
 	toPrev(e) {
 		if (e.path) {
@@ -248,7 +248,9 @@ var G = class e {
 			this.to({ path: t });
 		} else this.goBack();
 	}
-}, q = class e {
+}, 
+// src/lib/utilities/signout.ts
+q = class e {
 	static _instance = null;
 	static _initialized = !1;
 	extension;
@@ -272,14 +274,16 @@ var G = class e {
 	tokenExpires(e, t, n, r = !1) {
 		u.tokenExpiresNotify(e, t, n, () => this.signOut(r));
 	}
-}, de = class i {
+}, 
+// src/lib/api/authentication.ts
+le = class e {
 	static instance = null;
 	config = {};
 	constructor(e) {
 		this.config = e;
 	}
-	static getInstance(e) {
-		return this.instance ??= new i(e), this.instance;
+	static getInstance(t) {
+		return this.instance ??= new e(t), this.instance;
 	}
 	getOAuth2TokenAddress() {
 		return this.config.getUaa() + "/oauth2/token";
@@ -299,35 +303,35 @@ var G = class e {
 	getOIDCConnectRegisterAddress() {
 		return this.config.getUaa() + "/connect/register";
 	}
-	createBasicHeader(e = "", n = "") {
-		let r = this.config.getClientId() + ":" + this.config.getClientSecret();
-		return e && n && (r = e + ":" + n), t.BASIC + ie.encode(r);
+	createBasicHeader(e = "", t = "") {
+		let n = this.config.getClientId() + ":" + this.config.getClientSecret();
+		return e && t && (n = e + ":" + t), T.BASIC + ae.encode(n);
 	}
 	createClientData(e = "", t = "", n = "") {
 		let r = {
 			client_id: "",
 			client_secret: ""
 		};
-		return e && t ? (r.client_id = e, r.client_secret = t) : (r.client_id = this.config.getClientId(), r.client_secret = this.config.getClientSecret()), n && S(r, { scope: n }), r;
+		return e && t ? (r.client_id = e, r.client_secret = t) : (r.client_id = this.config.getClientId(), r.client_secret = this.config.getClientSecret()), n && x(r, { scope: n }), r;
 	}
 	createOAuth2Data(e, t, n = !1) {
 		let r = { grant_type: e };
-		return b(t) || S(r, t), n && S(r, { scope: "openid" }), r;
+		return b(t) || x(r, t), n && x(r, { scope: "openid" }), r;
 	}
 	signOut(e, t = "", n = "") {
-		return this.config.getHttp().put(this.getOAuth2SignOutAddress(), { accessToken: e }, { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
+		return this.config.getHttp().put(this.getOAuth2SignOutAddress(), { accessToken: e }, { requestBody: D.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
 	}
 	revoke(e, t = "", n = "") {
-		return this.config.getHttp().post(this.getOAuth2RevokeAddress(), { token: e }, { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
+		return this.config.getHttp().post(this.getOAuth2RevokeAddress(), { token: e }, { requestBody: D.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(t, n) } });
 	}
-	refreshTokenFlow(t, n = !1, i = "", a = "") {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.REFRESH_TOKEN, { refresh_token: t }, n), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(i, a) } });
+	refreshTokenFlow(e, t = !1, n = "", r = "") {
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.REFRESH_TOKEN, { refresh_token: e }, t), { requestBody: D.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(n, r) } });
 	}
-	passwordFlow(t, n, i = !1, a = "", o = "") {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.PASSWORD, {
-			username: t,
-			password: n
-		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
+	passwordFlow(e, t, n = !1, r = "", i = "") {
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.PASSWORD, {
+			username: e,
+			password: t
+		}, n), { requestBody: D.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(r, i) } });
 	}
 	createAuthorizationCodeAddress(e, t = "") {
 		if (b(t)) {
@@ -342,62 +346,64 @@ var G = class e {
 	authorizationCodeRequestFlow(e, t, n = "openid", r = "") {
 		return this.createAuthorizationCodeAddress(e, r) + "/oauth2/authorize" + this.createAuthorizationCodeParams(t, n);
 	}
-	authorizationCodeFlow(t, n, i = "", a = !1, o = "", s = "") {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.AUTHORIZATION_CODE, {
+	authorizationCodeFlow(e, t, n = "", r = !1, i = "", a = "") {
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.AUTHORIZATION_CODE, {
+			code: e,
+			state: n,
+			redirect_uri: t
+		}, r), { requestBody: D.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(i, a) } });
+	}
+	clientCredentialsFlow(e = "", t = "", n = "", r) {
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.CLIENT_CREDENTIALS, { ...this.createClientData(e, t, n) }), b(r) ? { requestBody: D.FORM_URLENCODED } : r);
+	}
+	deviceCodeFlow(e, t = "", n = "", r = "", i) {
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.DEVICE_CODE, {
+			device_code: e,
+			...this.createClientData(t, n, r)
+		}), b(i) ? { requestBody: D.FORM_URLENCODED } : i);
+	}
+	deviceAuthorizationFlow(e = "", t = "", n = "", r) {
+		return this.config.getHttp().post(this.getOAuth2DeviceAuthorizationAddress(), { ...this.createClientData(e, t, n) }, b(r) ? { requestBody: D.FORM_URLENCODED } : r);
+	}
+	socialCredentialsFlowBySms(e, t, n = !1, r = "", i = "") {
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.SOCIAL_CREDENTIALS, {
+			mobile: e,
 			code: t,
-			state: i,
-			redirect_uri: n
-		}, a), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(o, s) } });
-	}
-	clientCredentialsFlow(t = "", n = "", i = "", a) {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.CLIENT_CREDENTIALS, { ...this.createClientData(t, n, i) }), b(a) ? { requestBody: r.FORM_URLENCODED } : a);
-	}
-	deviceCodeFlow(t, n = "", i = "", a = "", o) {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.DEVICE_CODE, {
-			device_code: t,
-			...this.createClientData(n, i, a)
-		}), b(o) ? { requestBody: r.FORM_URLENCODED } : o);
-	}
-	deviceAuthorizationFlow(e = "", t = "", n = "", i) {
-		return this.config.getHttp().post(this.getOAuth2DeviceAuthorizationAddress(), { ...this.createClientData(e, t, n) }, b(i) ? { requestBody: r.FORM_URLENCODED } : i);
-	}
-	socialCredentialsFlowBySms(t, n, i = !1, a = "", o = "") {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.SOCIAL_CREDENTIALS, {
-			mobile: t,
-			code: n,
 			source: A.SMS
-		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
+		}, n), { requestBody: D.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(r, i) } });
 	}
-	socialCredentialsFlowByJustAuth(t, n, i = !1, a = "", o = "") {
-		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.SOCIAL_CREDENTIALS, {
-			...n,
-			source: t
-		}, i), { requestBody: r.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(a, o) } });
+	socialCredentialsFlowByJustAuth(e, t, n = !1, r = "", i = "") {
+		return this.config.getHttp().post(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.SOCIAL_CREDENTIALS, {
+			...t,
+			source: e
+		}, n), { requestBody: D.FORM_URLENCODED }, { headers: { Authorization: this.createBasicHeader(r, i) } });
 	}
-	webAuthnCredentialsFlow(t, n = !1, i = "", a = "") {
-		return this.config.getHttp().postWithParams(this.getOAuth2TokenAddress(), this.createOAuth2Data(e.WEBAUTHN_CREDENTIALS, {}, n), { ...t }, { requestBody: r.JSON }, { headers: { Authorization: this.createBasicHeader(i, a) } });
+	webAuthnCredentialsFlow(e, t = !1, n = "", r = "") {
+		return this.config.getHttp().postWithParams(this.getOAuth2TokenAddress(), this.createOAuth2Data(C.WEBAUTHN_CREDENTIALS, {}, t), { ...e }, { requestBody: D.JSON }, { headers: { Authorization: this.createBasicHeader(n, r) } });
 	}
-	oidcClientRegistrationFlow(t, i, a, o, s, c) {
+	oidcClientRegistrationFlow(e, t, n, r, i, a) {
 		return this.config.getHttp().post(this.getOIDCConnectRegisterAddress(), {
-			product_key: t,
-			grant_types: [e.CLIENT_CREDENTIALS, e.DEVICE_CODE],
-			client_name: i,
-			redirect_uris: a,
-			scope: o,
-			token_endpoint_auth_method: n.CLIENT_SECRET_POST
-		}, b(s) ? { requestBody: r.JSON } : s, c);
+			product_key: e,
+			grant_types: [C.CLIENT_CREDENTIALS, C.DEVICE_CODE],
+			client_name: t,
+			redirect_uris: n,
+			scope: r,
+			token_endpoint_auth_method: E.CLIENT_SECRET_POST
+		}, b(i) ? { requestBody: D.JSON } : i, a);
 	}
-	clientRegistrationFlow(t, i, a, o, s, c) {
+	clientRegistrationFlow(e, t, n, r, i, a) {
 		return this.config.getHttp().post(this.getOAuth2RegisterAddress(), {
-			product_key: t,
-			grant_types: [e.CLIENT_CREDENTIALS, e.DEVICE_CODE],
-			client_name: i,
-			redirect_uris: a,
-			scope: o,
-			token_endpoint_auth_method: n.CLIENT_SECRET_POST
-		}, b(s) ? { requestBody: r.JSON } : s, c);
+			product_key: e,
+			grant_types: [C.CLIENT_CREDENTIALS, C.DEVICE_CODE],
+			client_name: t,
+			redirect_uris: n,
+			scope: r,
+			token_endpoint_auth_method: E.CLIENT_SECRET_POST
+		}, b(i) ? { requestBody: D.JSON } : i, a);
 	}
-}, et = class e {
+}, 
+// src/lib/api/open.ts
+ue = class e {
 	static instance = null;
 	config = {};
 	constructor(e) {
@@ -447,13 +453,15 @@ var G = class e {
 	}
 	createVerificationCode(e) {
 		let t = this.config.getUpms() + "/open/identity/verification-code";
-		return this.config.getHttp().post(t, { mobile: e }, { requestBody: r.FORM_URLENCODED });
+		return this.config.getHttp().post(t, { mobile: e }, { requestBody: D.FORM_URLENCODED });
 	}
 	getSocialList() {
 		let e = this.config.getUpms() + "/open/identity/sources";
 		return this.config.getHttp().get(e);
 	}
-}, tt = class e extends o {
+}, 
+// src/lib/api/passkey.ts
+de = class e extends o {
 	static instance = null;
 	constructor(e) {
 		super(e);
@@ -491,7 +499,9 @@ var G = class e {
 	delete(e) {
 		return this.getConfig().getHttp().delete(this.getIdPath(e));
 	}
-}, J = class e {
+}, 
+// src/lib/api/index.ts
+J = class e {
 	static _instance = null;
 	static _initialized = !1;
 	config = {};
@@ -510,15 +520,17 @@ var G = class e {
 		return this.config;
 	}
 	open() {
-		return et.getInstance(this.config);
+		return ue.getInstance(this.config);
 	}
 	oauth2() {
-		return de.getInstance(this.config);
+		return le.getInstance(this.config);
 	}
 	passkey() {
-		return tt.getInstance(this.config);
+		return de.getInstance(this.config);
 	}
-}, Y = E("Crypto", {
+}, 
+// src/lib/stores/crypto.ts
+Y = e("Crypto", {
 	state: () => ({
 		sessionId: "",
 		key: "",
@@ -562,7 +574,9 @@ var G = class e {
 		}
 	},
 	persist: { storage: sessionStorage }
-}), X = E("Authentication", {
+}), 
+// src/lib/stores/authentication.ts
+X = e("Authentication", {
 	state: () => ({
 		access_token: "",
 		expires_in: 0,
@@ -592,7 +606,7 @@ var G = class e {
 	},
 	actions: {
 		getBearerToken() {
-			return t.BEARER + this.token;
+			return T.BEARER + this.token;
 		},
 		getAuthorizationHeader() {
 			return {
@@ -603,7 +617,7 @@ var G = class e {
 		saveAccessToken(e) {
 			if (this.access_token = e.access_token, this.expires_in = e.expires_in, this.refresh_token = e.refresh_token ? e.refresh_token : "", this.license = e.refresh_token ? e.refresh_token : "", this.scope = e.scope, this.token_type = e.token_type, e.id_token) {
 				this.idToken = e.id_token;
-				let t = te(this.idToken);
+				let t = ie(this.idToken);
 				this.userId = t.openid, this.username = t.sub, this.avatar = t.avatar, this.employeeId = t.employeeId, this.roles = t.roles;
 			} else if (e.openid) {
 				let t = Y();
@@ -627,11 +641,7 @@ var G = class e {
 			let n = Y();
 			return G.isUseCrypto() && (e = n.encrypt(e), t = n.encrypt(t)), new Promise((n, r) => {
 				J.getInstance().oauth2().passwordFlow(e, t, G.isUseCrypto()).then((e) => {
-					if (e) {
-						let t = e;
-						this.saveAccessToken(t);
-					}
-					this.access_token ? n(!0) : n(!1);
+					e && this.saveAccessToken(e), this.access_token ? n(!0) : n(!1);
 				}).catch((t) => {
 					this.setErrorPrompt(t, e), r(t);
 				});
@@ -640,11 +650,7 @@ var G = class e {
 		refreshToken() {
 			return new Promise((e, t) => {
 				J.getInstance().oauth2().refreshTokenFlow(this.refresh_token, G.isUseCrypto()).then((t) => {
-					if (t) {
-						let e = t;
-						this.saveAccessToken(e);
-					}
-					this.access_token ? e(!0) : e(!1);
+					t && this.saveAccessToken(t), this.access_token ? e(!0) : e(!1);
 				}).catch((e) => {
 					t(e);
 				});
@@ -660,11 +666,7 @@ var G = class e {
 		authorizationCode(e, t = "") {
 			return new Promise((n, r) => {
 				J.getInstance().oauth2().authorizationCodeFlow(e, G.getRedirectUri(), t, G.isUseCrypto()).then((e) => {
-					if (e) {
-						let t = e;
-						this.saveAccessToken(t);
-					}
-					this.access_token ? n(!0) : n(!1);
+					e && this.saveAccessToken(e), this.access_token ? n(!0) : n(!1);
 				}).catch((e) => {
 					r(e);
 				});
@@ -674,11 +676,7 @@ var G = class e {
 			let n = Y();
 			return G.isUseCrypto() && (e = n.encrypt(e), t = n.encrypt(t)), new Promise((n, r) => {
 				J.getInstance().oauth2().socialCredentialsFlowBySms(e, t, G.isUseCrypto()).then((e) => {
-					if (e) {
-						let t = e;
-						this.saveAccessToken(t);
-					}
-					this.access_token ? n(!0) : n(!1);
+					e && this.saveAccessToken(e), this.access_token ? n(!0) : n(!1);
 				}).catch((t) => {
 					this.setErrorPrompt(t, e), r(t);
 				});
@@ -687,11 +685,7 @@ var G = class e {
 		socialSignIn(e, t) {
 			return new Promise((n, r) => {
 				J.getInstance().oauth2().socialCredentialsFlowByJustAuth(e, t, G.isUseCrypto()).then((e) => {
-					if (e) {
-						let t = e;
-						this.saveAccessToken(t);
-					}
-					this.access_token ? n(!0) : n(!1);
+					e && this.saveAccessToken(e), this.access_token ? n(!0) : n(!1);
 				}).catch((e) => {
 					e.code && [40106, 40111].includes(e.code) && r(e);
 				});
@@ -700,11 +694,7 @@ var G = class e {
 		passkey(e) {
 			return new Promise((t, n) => {
 				J.getInstance().oauth2().webAuthnCredentialsFlow(e, G.isUseCrypto()).then((e) => {
-					if (e) {
-						let t = e;
-						this.saveAccessToken(t);
-					}
-					this.access_token ? t(!0) : t(!1);
+					e && this.saveAccessToken(e), this.access_token ? t(!0) : t(!1);
 				}).catch((e) => {
 					e.code && [40106, 40111].includes(e.code) && n(e);
 				});
@@ -712,12 +702,16 @@ var G = class e {
 		}
 	},
 	persist: !0
-}), nt = () => {
-	let e = X(), n = Y(), r = e.access_token, i = n.sessionId, a = {};
-	r && (a.Authorization = t.BEARER + r), i && (a["X-Herodotus-Session-Id"] = i);
-	let o = G.getTenantId();
-	return o && (a["X-Herodotus-Tenant-Id"] = o), a["X-Herodotus-Api-Version"] = "v1", a;
-}, Z = E("SystemSettings", {
+}), 
+// src/lib/stores/helper.ts
+et = () => {
+	let e = X(), t = Y(), n = e.access_token, r = t.sessionId, i = {};
+	n && (i.Authorization = T.BEARER + n), r && (i["X-Herodotus-Session-Id"] = r);
+	let a = G.getTenantId();
+	return a && (i["X-Herodotus-Tenant-Id"] = a), i["X-Herodotus-Api-Version"] = "v1", i;
+}, 
+// src/lib/stores/settings.ts
+Z = e("SystemSettings", {
 	state: () => ({
 		library: N.VUETIFY,
 		theme: {
@@ -764,13 +758,15 @@ var G = class e {
 		}
 	},
 	persist: !0
-}), Q = E("SystemElement", {
+}), 
+// src/lib/stores/element.ts
+Q = e("SystemElement", {
 	state: () => ({
 		appMenus: [],
 		personalMenus: [],
 		testingMenus: [],
 		cachedRoutes: [],
-		details: /* @__PURE__ */ new Map(/* @__PURE__ */ new Map()),
+		details: new Map(/* @__PURE__ */ new Map()),
 		pushParams: {}
 	}),
 	getters: {
@@ -818,7 +814,9 @@ var G = class e {
 			e && delete this.pushParams[e];
 		}
 	}
-}), $ = E("TabsView", {
+}), 
+// src/lib/stores/tab-view.ts
+$ = e("TabsView", {
 	state: () => ({
 		tabs: [],
 		activatedTab: {},
@@ -871,7 +869,7 @@ var G = class e {
 			this.isNotExistInStaticRoute(e) && (this.isTabNotOpened(e) && (t ? this.isLastTabActivated ? this.tabs.splice(this.getActivatedTabIndex, 0, e) : this.tabs.splice(this.getActivatedTabIndex + 1, 0, e) : this.tabs.push(e)), this.setActivatedTab(e));
 		},
 		closeTab(e) {
-			C(this.tabs, (t) => t.name === e.name);
+			S(this.tabs, (t) => t.name === e.name);
 		},
 		smartTab(e) {
 			let t = Q(), n = t.isDetailRoute(e), r = this.convertRouteToTab(e);
@@ -892,28 +890,28 @@ var G = class e {
 			this.closeTab(this.activatedTab);
 		},
 		closeOtherTabs() {
-			C(this.tabs, (e) => e.name !== this.activatedTab.name);
+			S(this.tabs, (e) => e.name !== this.activatedTab.name);
 		},
 		closeLeftTabs() {
 			let e = this.getActivatedTabIndex;
-			C(this.tabs, (t, n) => n < e);
+			S(this.tabs, (t, n) => n < e);
 		},
 		closeRightTabs() {
 			let e = this.getActivatedTabIndex;
-			C(this.tabs, (t, n) => n > e);
+			S(this.tabs, (t, n) => n > e);
 		}
 	},
 	persist: !0
 });
 // src/lib/hooks/useDetailPage.ts
-function rt() {
+function tt() {
 	let e = Q(), t = $();
 	return {
 		parseComponentName: (e, t) => {
 			if (e) return e;
 			{
 				let e = t;
-				return b(e) && (e = T()), e && e.name ? e.name : "";
+				return b(e) && (e = re()), e && e.name ? e.name : "";
 			}
 		},
 		goBack: (n, r) => {
@@ -922,50 +920,50 @@ function rt() {
 	};
 }
 // src/lib/hooks/useDeviceAuthorize.ts
-function it(e, t, n, i = "") {
-	let a = m(0), o = m(5), s = m(!1), c = m(!1), l = m({}), u = p([]), d = (e, t = !1) => {
-		let n = u.value.length + 1;
-		t ? u.value.push({
+function nt(e, t, n, r = "") {
+	let i = m(0), a = m(5), o = m(!1), s = m(!1), c = m({}), l = p([]), u = (e, t = !1) => {
+		let n = l.value.length + 1;
+		t ? l.value.push({
 			id: n,
 			icon: "mdi-information",
 			color: "green",
 			text: e
-		}) : u.value.push({
+		}) : l.value.push({
 			id: n,
 			icon: "mdi-alert-circle",
 			color: "error",
 			text: e
 		});
-	}, f = (e) => {
-		e === "authorization_pending" ? d("Authorization pending, continuing to poll...") : e === "slow_down" ? (d("Slowing down..."), v()) : e === "token_expired" ? (d("Token expired, stopping..."), _(), c.value = !0) : e === "access_denied" && (d("Access denied, stopping..."), _(), c.value = !0);
-	}, h = () => {
-		J.getInstance().oauth2().deviceCodeFlow(e.value, t.value, n.value, i, {
-			requestBody: r.FORM_URLENCODED,
+	}, d = (e) => {
+		e === "authorization_pending" ? u("Authorization pending, continuing to poll...") : e === "slow_down" ? (u("Slowing down..."), _()) : e === "token_expired" ? (u("Token expired, stopping..."), g(), s.value = !0) : e === "access_denied" && (u("Access denied, stopping..."), g(), s.value = !0);
+	}, f = () => {
+		J.getInstance().oauth2().deviceCodeFlow(e.value, t.value, n.value, r, {
+			requestBody: D.FORM_URLENCODED,
 			withToken: !1
 		}).then((e) => {
-			d("Authorization successful", !0), _(), s.value = !0, l.value = e;
+			u("Authorization successful", !0), g(), o.value = !0, c.value = e;
 		}).catch((e) => {
-			f(e.error);
+			d(e.error);
 		});
+	}, h = () => {
+		i.value = window.setInterval(f, a.value * 1e3);
 	}, g = () => {
-		a.value = window.setInterval(h, o.value * 1e3);
+		window.clearInterval(i.value);
 	}, _ = () => {
-		window.clearInterval(a.value);
-	}, v = () => {
-		o.value += 5, _(), g();
+		a.value += 5, g(), h();
 	};
 	return {
-		pullingResponse: u,
-		successResponse: l,
-		isFailed: c,
-		isSuccess: s,
-		schedule: g,
-		clear: _,
-		slowDown: v
+		pullingResponse: l,
+		successResponse: c,
+		isFailed: s,
+		isSuccess: o,
+		schedule: h,
+		clear: g,
+		slowDown: _
 	};
 }
 // src/lib/hooks/useFileDownload.ts
-function at() {
+function rt() {
 	let e = m(0), t = m(!1);
 	return {
 		process: (e, t) => {
@@ -983,7 +981,7 @@ function at() {
 	};
 }
 // src/lib/hooks/usePasskey.ts
-function ot() {
+function it() {
 	let e = X(), t = null, n = () => {
 		t &&= null;
 	};
@@ -1014,14 +1012,7 @@ function ot() {
 					publicKey: n,
 					signal: t?.signal
 				});
-			}).then((n) => {
-				if (t?.signal.aborted) return !1;
-				if (n) {
-					let t = n;
-					return e.passkey(t.toJSON());
-				}
-				return !1;
-			}).then((e) => {
+			}).then((n) => t?.signal.aborted ? !1 : n ? e.passkey(n.toJSON()) : !1).then((e) => {
 				r(e);
 			}).catch((e) => {
 				i(e);
@@ -1032,14 +1023,14 @@ function ot() {
 	};
 }
 // src/lib/hooks/useSystemElement.ts
-function st(e, t, n) {
+function at(e, t, n) {
 	let r = (e) => e.meta?.title, i = (e) => {
 		let t = e.meta?.icon;
 		return {
 			unactivatedIcon: t,
 			activatedIcon: e.meta?.activatedIcon || t
 		};
-	}, a = (e) => e.meta?.isDetailContent, o = (e, n) => {
+	}, a = (e, n) => {
 		let r = {};
 		return r.path = e.name, r.component = n[t(e.componentPath)], e.componentName && (r.name = e.componentName), e.redirect && (r.redirect = e.redirect), r.meta = {
 			icon: e.meta.icon,
@@ -1052,7 +1043,7 @@ function st(e, t, n) {
 			...e.meta.isDetailContent && { isDetailContent: e.meta.isDetailContent },
 			...e.meta.isIgnoreAuth && { isIgnoreAuth: e.meta.isIgnoreAuth }
 		}, r;
-	}, s = (e) => {
+	}, o = (e) => {
 		let t = i(e);
 		return {
 			title: r(e),
@@ -1063,7 +1054,7 @@ function st(e, t, n) {
 				path: e.path
 			}
 		};
-	}, c = (e) => {
+	}, s = (e) => {
 		let t = i(e);
 		return {
 			title: r(e),
@@ -1071,7 +1062,7 @@ function st(e, t, n) {
 			activatedIcon: t.activatedIcon,
 			children: []
 		};
-	}, l = (e, t) => {
+	}, c = (e, t) => {
 		let n = [];
 		switch (e.scenario) {
 			case j.PERSONAL:
@@ -1083,50 +1074,50 @@ function st(e, t, n) {
 			default: n = t.appMenus;
 		}
 		return n;
-	}, u = (e, t, n = !1) => {
-		let r = Q(), i = [], d = [], f = [], p = [];
+	}, l = (e, t, n = !1) => {
+		let r = Q(), i = [], u = [], d = [], f = [];
 		return e.forEach((e) => {
-			let m = o(e, t);
-			a(m) && r.addDetailRoute(m);
-			let h = {};
+			let p = a(e, t);
+			((e) => e.meta?.isDetailContent)(p) && r.addDetailRoute(p);
+			let m = {};
 			if (e.children && e.children.length > 0) {
-				let r = u(e.children, t, e.meta.isHideAllChild);
-				if (m.children = r.routeRecords, n) h = s(m);
+				let r = l(e.children, t, e.meta.isHideAllChild);
+				if (p.children = r.routeRecords, n) m = o(p);
 				else {
-					let t = l(e, r);
-					b(t) ? h = s(m) : (h = c(m), h.children = t);
+					let t = c(e, r);
+					b(t) ? m = o(p) : (m = s(p), m.children = t);
 				}
-			} else n || (h = s(m));
-			if (i.push(m), !b(h)) switch (e.scenario) {
+			} else n || (m = o(p));
+			if (i.push(p), !b(m)) switch (e.scenario) {
 				case j.PERSONAL:
-					f.push(h);
+					d.push(m);
 					break;
 				case j.TESTING:
-					p.push(h);
+					f.push(m);
 					break;
-				default: d.push(h);
+				default: u.push(m);
 			}
 		}), {
 			routeRecords: i,
-			appMenus: d,
-			personalMenus: f,
-			testingMenus: p
+			appMenus: u,
+			personalMenus: d,
+			testingMenus: f
 		};
-	}, d = (e, t) => {
+	}, u = (e, t) => {
 		console.log("[Herodotus] |- Begin add dynamic routes"), Q().addMenus(t.appMenus, t.personalMenus, t.testingMenus), b(t.routeRecords) ? console.warn("[Herodotus] |- Dynamic routes is empty, skip!") : (t.routeRecords.forEach((t) => {
 			e.addRoute(t);
 		}), console.log("[Herodotus] |- Dynamic routes add success!"));
 	};
 	return { initBackendSecurity: async (t, r) => {
-		let i = (await n(r)).data.menus, a = u(i, e);
-		d(t, a);
+		let i = (await n(r)).data.menus, a = l(i, e);
+		u(t, a);
 	} };
 }
 // src/lib/hooks/useSystemTheme.ts
-function ct() {
-	let e = Z(), t = m(s.DARK), n = f(() => e.isDarkenMode ? e.theme.dark.primary : e.theme.light.primary), r = f(() => z(n.value, 3)), i = f(() => z(n.value, 6)), a = f(() => {
+function ot() {
+	let e = Z(), t = m(s.DARK), n = f(() => e.isDarkenMode ? e.theme.dark.primary : e.theme.light.primary), r = f(() => B(n.value, 3)), i = f(() => B(n.value, 6)), a = f(() => {
 		let t = e.isDarkenMode ? .5 : .2;
-		return W("#ffffff", n.value, t);
+		return U("#ffffff", n.value, t);
 	}), o = () => {
 		e.isDark ? e.toSystem() : e.isSystem ? e.toLight() : e.isLight && e.toDark();
 	}, c = f({
@@ -1176,8 +1167,8 @@ function ct() {
 	};
 }
 // src/lib/main.ts
-var lt = (e) => {
+var st = (e) => {
 	let t = Z();
 	c(t.theme.mode), G.initialize(e), K.initialize(e.router), J.initialize(e.config), q.initialize(e.signOutExtension);
 };
-export { k as CaptchaCategoryEnum, O as LayoutModeEnum, N as LibraryEnum, j as MenuScenarioEnum, G as OptionsUtilities, K as RouterUtilities, J as SecurityApiResources, q as SignOutUtilities, A as SocialSourceEnum, M as TableStyleEnum, U as addColorAlpha, B as getAllColorPalette, z as getColorPalette, nt as getSystemHeaders, lt as initializer, ue as isWhiteColor, W as mixColor, ae as piniaPluginPersistedstate, se as useApplicationStore, X as useAuthenticationStore, oe as useAutocomplete, Y as useCryptoStore, rt as useDetailPage, it as useDeviceAuthorize, Q as useElementStore, at as useFileDownload, ot as usePasskey, Z as useSettingsStore, st as useSystemElement, ct as useSystemTheme, $ as useTabsViewStore };
+export { k as CaptchaCategoryEnum, O as LayoutModeEnum, N as LibraryEnum, j as MenuScenarioEnum, G as OptionsUtilities, K as RouterUtilities, J as SecurityApiResources, q as SignOutUtilities, A as SocialSourceEnum, M as TableStyleEnum, H as addColorAlpha, V as getAllColorPalette, B as getColorPalette, et as getSystemHeaders, st as initializer, W as isWhiteColor, U as mixColor, r as piniaPluginPersistedstate, F as useApplicationStore, X as useAuthenticationStore, P as useAutocomplete, Y as useCryptoStore, tt as useDetailPage, nt as useDeviceAuthorize, Q as useElementStore, rt as useFileDownload, it as usePasskey, Z as useSettingsStore, at as useSystemElement, ot as useSystemTheme, $ as useTabsViewStore };

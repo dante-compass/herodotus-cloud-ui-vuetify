@@ -1,6 +1,6 @@
 {
   "name": "@herodotus/core",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "",
   "keywords": [],
   "author": "",
@@ -36,12 +36,12 @@
   "dependencies": {
     "@noble/hashes": "^2.5.1",
     "@scure/base": "^2.5.1",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "generate-avatar": "^1.4.10",
     "moment": "^2.31.0",
     "qs": "^6.17.2",
     "sm-crypto-v2": "^2.0.2",
-    "sweetalert2": "^11.26.28"
+    "sweetalert2": "^11.26.29"
   },
   "devDependencies": {
     "@types/qs": "^6.15.1"

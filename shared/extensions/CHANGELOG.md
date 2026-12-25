@@ -1,5 +1,11 @@
 # @herodotus/extensions
 
+## 3.2.2
+
+### Patch Changes
+
+- 版本发布
+
 ## 3.2.1
 
 ### Patch Changes

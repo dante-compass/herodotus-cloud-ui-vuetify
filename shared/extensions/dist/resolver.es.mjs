@@ -14,11 +14,11 @@ function t() {
 			if (t.startsWith("H") && function(t) {
 				return e.includes(t);
 			}(t)) {
-				let e = t, n = ["@herodotus/extensions/style.css"];
+				let e = ["@herodotus/extensions/style.css"];
 				return {
-					name: e,
+					name: t,
 					from: "@herodotus/extensions",
-					sideEffects: n.length > 0 ? n : void 0
+					sideEffects: e.length > 0 ? e : void 0
 				};
 			}
 		}

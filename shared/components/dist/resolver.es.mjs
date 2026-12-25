@@ -20,11 +20,11 @@ function t() {
 			if (t.startsWith("H") && function(t) {
 				return e.includes(t);
 			}(t)) {
-				let e = t, n = [];
+				let e = [];
 				return {
-					name: e,
+					name: t,
 					from: "@herodotus/components",
-					sideEffects: n.length > 0 ? n : void 0
+					sideEffects: e.length > 0 ? e : void 0
 				};
 			}
 		}
